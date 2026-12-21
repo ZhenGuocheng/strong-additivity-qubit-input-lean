@@ -357,3 +357,17 @@ run_cmd do
 #check Regulation.Samples.Central.root_left
 #check Regulation.Samples.row_root
 #check Regulation.Samples.col_root
+
+#print axioms root_exponential
+#print axioms exp_comm_bound
+#print axioms LogBound.comm_weighted
+#print axioms LogLink.step
+#print axioms polar_right_seq
+#print axioms Regulation.Samples.Hypotheses.col_rel
+#print axioms Regulation.Samples.Compatible.unit_col
+#print axioms Regulation.Samples.UnitTransport.central
+#print axioms Regulation.Samples.UnitTransport.loop
+#check root_exponential
+#check LogLink.step
+#check Regulation.Samples.Compatible.unit_col
+#check Regulation.Samples.UnitTransport.loop

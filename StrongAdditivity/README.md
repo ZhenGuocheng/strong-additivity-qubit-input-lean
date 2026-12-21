@@ -183,12 +183,23 @@ In the [`SquareFrame`](./SquareFrame.lean#L14) of each invertible block, partiti
 
 For $A=XX^*$, [`log_root_bound`](./LogRootBound.lean#L30) and [`ip_double`](./CommutatorTrace.lean#L13) give the dimension-independent [`root_trace`](./RootTrace.lean#L27) inequality
 
-$
+$$
 4\|[A^{1/2},M]\|_{\mathrm{HS}}^2
 \le \operatorname{Re}\operatorname{Tr}\bigl(A[[\log A,M],M^*]\bigr).
-$
+$$
 
 [`Central.root_left`](./CentralRoots.lean#L32) and [`Central.root_right`](./CentralRoots.lean#L42) apply the compatible derivative to a central action whose adjoint also has a central representative. The opposite directions of a link supply this pair by [`Bridge.source_adj_L`](./BridgeLog.lean#L31) and [`Bridge.source_adj_R`](./BridgeLog.lean#L40). [`Regulation.Samples.row_root`](./LocalRoot.lean#L29) and [`Regulation.Samples.col_root`](./LocalRoot.lean#L48) conclude that the positive square root at each endpoint commutes, up to rapidly vanishing Hilbert–Schmidt error, with the log difference on that link.
+
+### Unitary transport along each link
+
+For positive definite $A,B$ with $rA\le B$ and $rB\le A$, where $0<r\le1$, put $D=\log A-\log B$. Integrating the derivative of the path in [`blendPath`](./BlendPath.lean#L15) gives [`root_exponential`](./BlendEstimate.lean#L28)
+
+$$
+\left\|A^{1/2}-e^{D/2}B^{1/2}\right\|_{\mathrm{HS}}
+\le \frac{1}{2r^{3/2}}\left\|[A^{1/2},D]\right\|_{\mathrm{HS}}.
+$$
+
+The bound on the right is independent of the matrix size. [`LogBound.comm_weighted`](./WeightedStep.lean#L12) controls the error when the exponential passes through an action under a weight. For polar decompositions $X_i=H_iU_i$, the left change of coordinates from $i$ to $k$ is the identity along rows and $U_kU_i^*$ along columns. [`Compatible.unit_col`](./ColumnTransport.lean#L15) verifies the column case. [`UnitTransport.central`](./UnitTransport.lean#L49) transports central actions along arbitrary paths. [`UnitTransport.loop`](./UnitTransport.lean#L53) proves that the action of a closed path is itself central.
 
 ## Classification of supports of upper rank at most two
 
