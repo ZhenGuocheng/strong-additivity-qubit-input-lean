@@ -252,3 +252,23 @@ run_cmd do
 #print axioms SVDBasis.kernel_moment_integral
 #check SVDBasis.expansion
 #check SVDBasis.kernel_moment_integral
+
+#print axioms G_combine_trial
+#print axioms GainMap.expansion
+#print axioms GainMap.quadratic_pair
+#print axioms GainMap.profile_integral
+#print axioms centered_direction
+#print axioms GainMap.left_small
+#print axioms logDiff_small
+#print axioms labelOp_bound
+#print axioms Respects.combine_act
+#print axioms GainMap.right_velocity
+#print axioms GainMap.left_velocity
+#print axioms GramLowerBound.transfer
+#print axioms Respects.right_gram
+#print axioms Regulation.Samples.Cut.moderate_window
+#print axioms GainMap.flux_change
+#print axioms Regulation.area_upper
+#print axioms GainMap.area_estimate
+#check GainMap.area_estimate
+#check Regulation.area_upper

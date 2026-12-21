@@ -141,6 +141,14 @@ For a rectangular matrix $V$ the perturbation has diagonal blocks $V,bV$ and upp
 
 The coefficient uses the kernel $k(z)=z/(1-e^{-z})$ with $k(0)=1$. [`SVDBasis.moment_abs_exp`](./FrequencyMoment.lean#L46) controls the exponential moment of the absolute log difference. [`kernel_integral`](./KernelIntegral.lean#L22) retains a common constant for the integration interval. [`SVDBasis.kernel_moment_integral`](./MomentIntegral.lean#L39) recovers the quadratic and linear moments with an error at most $24e^{-R/2}r\operatorname{Tr}(VV^*)$ on $[-R,R]$.
 
+### Second variation for block maps
+
+[`G_combine_trial`](./TrialCombine.lean#L25) regroups the two copies by isometries. [`GainMap.expansion`](./GainExpansion.lean#L40) subtracts the single-block values with their exact weights. Orthogonality cancels the common mass terms. [`GainMap.quadratic_pair`](./LogResidual.lean#L42) separates the squared norm of the logarithmic residual from a cross term. [`GainMap.profile_integral`](./GainProfile.lean#L68) includes both terms and the linear moment.
+
+[`centered_direction`](./CenteredDirection.lean#L23) and [`GainMap.left_small`](./CenterGain.lean#L40) control the action of a difference of logarithms on a small direction. [`logDiff_small`](./LogDirection.lean#L49) gives a second-moment bound under two relative Gram inequalities. [`GramLowerBound.transfer`](./CombinedGram.lean#L18) transfers the left inequality to an assembled matrix. [`Respects.combine_act`](./LabelAction.lean#L41) and [`Respects.right_gram`](./CombinedGram.lean#L44) give the module identity and the opposite inequality for a label action. The gradient pairings are [`GainMap.right_velocity`](./ActVelocity.lean#L50) and [`GainMap.left_velocity`](./ActVelocity.lean#L55).
+
+Put $r=q^N$, $R=-6\log r$ and $h=r^{24}$. [`Regulation.Samples.Cut.moderate_window`](./CutWindow.lean#L57) bounds $R$ on the chosen sequence. [`Regulation.area_upper`](./AreaUpper.lean#L46) bounds the integral of the actual finite difference divided by $h^2$ after summing over all components, with the shifted cost kept explicit. [`GainMap.area_estimate`](./AreaEstimate.lean#L16) compares a single such integral with the integrated quadratic form. It allows a change of direction of Hilbert–Schmidt size at most $r^{128}$ to obtain the relative Gram inequalities.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

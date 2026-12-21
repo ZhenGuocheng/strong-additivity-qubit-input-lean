@@ -12,3 +12,8 @@ import StrongAdditivity.ScalarCycles
 import StrongAdditivity.Stationary
 import StrongAdditivity.TrialZero
 import StrongAdditivity.MomentIntegral
+import StrongAdditivity.ActVelocity
+import StrongAdditivity.CombinedGram
+import StrongAdditivity.CutWindow
+import StrongAdditivity.AreaUpper
+import StrongAdditivity.AreaEstimate
