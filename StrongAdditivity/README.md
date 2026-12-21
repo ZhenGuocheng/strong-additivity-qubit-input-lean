@@ -157,6 +157,12 @@ For a sequence of tuples $Y$, [`Probe`](./Probe.lean#L17) uses actions $N$ and $
 
 Write $L_S(T)$ and $R_S(D)$ for the differences between applying the left and right Gram logarithms before and after assembly, in the order defined in [`leftLog`](./LogResidual.lean#L19) and [`rightLog`](./LogResidual.lean#L22). [`Regulation.model_cost`](./ModelCost.lean#L61) separates the sum of $\|L_S(T)-R_S(D)\|_{\mathrm{HS}}^2$ from the first variations and cost errors. [`Regulation.Samples.Probe.fast_sum`](./ProbeSum.lean#L46) proves rapid decay of this weighted sum for $p\le q^{128}$. [`Regulation.Samples.Probe.fast_jump`](./ProbeJump.lean#L29) extracts every fixed component, including each horizontal and vertical pair.
 
+### Commutators on row and column links
+
+At weight one, [`linkBlock_leftLog`](./PairLog.lean#L19) and [`linkBlock_rightLog`](./PairLog.lean#L31) express the two blocks through the logarithm of the sum of the two row Grams. [`link_log_bound`](./LinkControl.lean#L31) controls the error from replacing $T$ by $D$, and [`gram_transfer`](./LinkControl.lean#L14) compares the weights. Subtraction eliminates the common logarithm in [`link_comm`](./LinkCommutator.lean#L41).
+
+With $A_i=Y_iY_i^*$ and $B_i=Y_i^*Y_i$, [`Probe.row_comm`](./ProbeLinks.lean#L17) gives rapid decay of $\|[\log A_i-\log A_k,N_i]Y_i\|_{\mathrm{HS}}$ for a row pair $i,k$. The identity [`GainMap.dual_jump`](./DualJump.lean#L38) interchanges the two actions under adjunction. For a column pair, [`Probe.col_comm`](./ProbeLinks.lean#L24) then gives rapid decay of $\|[\log B_i-\log B_k,W_i]Y_i^*\|_{\mathrm{HS}}$.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

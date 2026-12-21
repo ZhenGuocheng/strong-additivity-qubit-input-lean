@@ -291,3 +291,17 @@ run_cmd do
 #print axioms Regulation.Samples.Probe.col_jump
 #check Regulation.Samples.Probe.fast_sum
 #check Regulation.Samples.Probe.fast_jump
+
+#print axioms HS_linkBlock
+#print axioms gram_transfer
+#print axioms link_log_bound
+#print axioms linkBlock_leftLog
+#print axioms linkBlock_rightLog
+#print axioms link_comm
+#print axioms GainMap.dual_jump
+#print axioms Regulation.Samples.fast_link
+#print axioms Regulation.Samples.Probe.row_comm
+#print axioms Regulation.Samples.Probe.col_comm
+#check link_comm
+#check Regulation.Samples.Probe.row_comm
+#check Regulation.Samples.Probe.col_comm
