@@ -36,3 +36,16 @@ run_cmd do
 #print axioms EF_add_of_strong
 #check strong_of_pure
 #check EF_add_of_strong
+#print axioms strong_rank_one
+#print axioms strong_upper_one
+#print axioms msw
+#print axioms kl_bound
+#print axioms strong_rank_two_of_scalar
+#print axioms qubit_minimum_of_scalar
+#print axioms necessary_pure
+#print axioms necessary_mixed
+#print axioms fixedChi_on_support
+#check qubit_minimum_of_scalar
+#check low_output_minimum
+#print TwoBlockEstimate
+#print UpperTwoPure

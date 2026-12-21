@@ -1,2 +1,2 @@
-import StrongAdditivity.Strong
-import StrongAdditivity.EntropyBounds
+import StrongAdditivity.Witness
+import StrongAdditivity.Choi

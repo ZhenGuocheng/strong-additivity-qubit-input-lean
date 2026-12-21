@@ -31,11 +31,36 @@ All names below are in `StrongAdditivity`. Each link opens the proof.
 | Convexity and pure-state value of entanglement of formation | [`EF_convex`](./Formation.lean#L58), [`EF_pure`](./Formation.lean#L64) |
 | Upper bound on products in Corollary 3 | [`EF_subadditive`](./Strong.lean#L98) |
 
-## Implications and remaining estimates
+| Further unconditional result | Lean declaration |
+| --- | --- |
+| Theorem 1 when the joint marginal has rank one | [`strong_rank_one`](./RankOne.lean#L51) |
+| Local discarding, zero formation and the case $u\le1$ | [`EF_discard`](./Discard.lean#L63), [`strong_of_zero`](./Discard.lean#L84), [`strong_upper_one`](./Discard.lean#L108) |
+| Existence of a pure minimizer and characterization of failure | [`pure_minimizer`](./Inputs.lean#L65), [`failure_iff`](./Inputs.lean#L79) |
+| Exact support of a dilation and pullback of ensembles | [`supp_lift`](./Isometry.lean#L73), [`pullback_ensemble`](./Isometry.lean#L107) |
+| Fixed-average Matsumoto–Shimono–Winter formula | [`msw`](./Inputs.lean#L117) |
+| Pure-output ranks on an arbitrary input subspace | [`upperRank_image_iff`](./Criteria.lean#L90) |
+| Pure output as a compression of the Choi matrix | [`output_is_choi_slice`](./Choi.lean#L21) |
 
-| Target | Lean declaration | Hypothesis still required |
+## Proof of the reduction for a qubit input
+
+1. [`rank_expansion`](./Expansion.lean#L107) writes a pure input in an orthonormal frame with as many columns as the rank of the marginal. [`EF_le_retained`](./Branches.lean#L108) identifies the mean entanglement after measuring in this frame as an upper bound on the second roof.
+2. The remaining analytic input is [`TwoBlockEstimate`](./Scalar.lean#L45), the normalized two-block comparison of Lemma S1(i). It compares the objective at an arbitrary pair of rectangular blocks with some scalar pair, for each Hermitian cost. A normalized tuple has type `PureVector (Fin 2 × (D × F))`.
+3. [`hermitian_cost`](./Costs.lean#L43) represents each separating real linear functional by a Hermitian trace cost. [`kl_bound`](./Scalar.lean#L104) absorbs the diagonal logarithms and retains the classical relative entropy. This step uses separation of a point below the roof.
+4. [`rank_two_retained`](./RankTwo.lean#L20) removes the nonnegative KL term. [`strong_of_pure`](./Strong.lean#L74) lifts a pure-state estimate to a mixed-state estimate.
+5. [`Parallel.lean`](./Parallel.lean) transports the state inequality through two Stinespring isometries on arbitrary joint inputs.
+
+## Main results with explicit hypotheses
+
+**A** denotes [`TwoBlockEstimate`](./Scalar.lean#L45). **B** denotes [`UpperTwoPure`](./Criteria.lean#L41), the pure-state problem for supports of upper rank at most two. Both are open in this formalization.
+
+| Paper | Checked implication | Required input |
 | --- | --- | --- |
-| Theorem 1 for mixed states | [`strong_of_pure`](./Strong.lean#L74) | The pure-state inequality under the stated rank conditions |
-| Corollary 3 | [`EF_add_of_strong`](./Strong.lean#L108) | Theorem 1 on the given product |
+| Theorem 1A | [`strong_rank_two_of_scalar`](./RankTwo.lean#L39) | A |
+| Corollary 2, qubit input | [`qubit_minimum_of_scalar`](./Channels.lean#L85) | A |
+| Corollary 2, pure-output rank at most two | [`low_output_minimum`](./Channels.lean#L90) | B |
+| Necessary conditions on the two Schmidt supports | [`necessary_pure`](./Witness.lean#L45), [`dimensions_of_high_rank`](./Choi.lean#L44) | A, B |
+| Necessary Schmidt number for mixed inputs | [`necessary_mixed`](./Witness.lean#L81) | A |
+| Corollary 3 for rank-two states | [`EF_add_rank_two_of_scalar`](./RankTwo.lean#L46) | A |
+| Corollary 5 at a fixed average, with the mutual-information correction | [`fixedChi_on_support`](./Channels.lean#L97) | A, B for the disjunction |
 
-The distinguishing step of the manuscript is the lower bound for pure states. Its rank-two and bounded-Schmidt-rank cases are not yet closed. [Build and verification commands](../README.md#verification).
+[Build and verification commands](../README.md#verification) · [Inspect assumptions](../verification/Axioms.lean)
