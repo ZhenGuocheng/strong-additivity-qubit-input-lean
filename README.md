@@ -25,5 +25,3 @@ lake env lean verification/Axioms.lean
 ```
 
 The toolchain is Lean 4.34.0. The [manifest](./lake-manifest.json) pins [Lean-QIT](https://github.com/QuAIR/Lean-QIT/tree/8a931d4bda61ba503cfc0728704cfef5dedf2cff) and mathlib. The audit checks the transitive axioms of the project declarations. Explicit hypotheses are visible in the theorem types.
-
-The presentation follows the [Lean result guides by Cheng, Lovitz and Wu](https://github.com/pxwu24/superadditivity-of-classical-communication).
