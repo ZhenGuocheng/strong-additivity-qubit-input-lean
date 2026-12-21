@@ -7,4 +7,5 @@ import StrongAdditivity.BlockTaylor
 import StrongAdditivity.TraceTaylor
 import StrongAdditivity.HessianGap
 import StrongAdditivity.FiniteBands
-import StrongAdditivity.NearPeak
+import StrongAdditivity.ComparableApprox
+import StrongAdditivity.ScalarCycles

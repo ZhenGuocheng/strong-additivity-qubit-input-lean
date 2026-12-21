@@ -205,3 +205,19 @@ run_cmd do
 #print axioms Regulation.score_le
 #print axioms Regulation.near_peak_tails
 #check Regulation.near_peak_tails
+
+#print axioms gram_repair
+#print axioms repair_blocks
+#print axioms Regulation.Tails.repair
+#print axioms objective_change
+#print axioms Regulation.comparable_approx
+#print axioms OrthogonalMap.regular_flag
+#print axioms remove_flags
+#print axioms near_diagonal_upper
+#print axioms Regulation.remove_penalty
+#print axioms scalar_of_cycle
+#print axioms twoBlock_of_cycle
+#print axioms sixBlock_of_cycle
+#check Regulation.comparable_approx
+#check twoBlock_of_cycle
+#check sixBlock_of_cycle

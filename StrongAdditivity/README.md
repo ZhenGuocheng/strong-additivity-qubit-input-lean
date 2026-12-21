@@ -62,9 +62,9 @@ All names below are in `StrongAdditivity`. Each link opens the proof.
 
 The matrix proof uses $g(P)=\operatorname{Tr}(P\log P)$ via continuous functional calculus for $t\log t$ and $G(X)=g(XX^*)$. With $\mathcal K Y=\sum_i K_i\otimes Y_i$, the objective is
 
-$
+$$
 J_0(Y)=G(\mathcal K Y)-\sum_iG(Y_i)-\operatorname{Re}\sum_{i,j}C_{ij}\operatorname{Tr}(Y_i^*Y_j).
-$
+$$
 
 | Step | Verified declaration |
 | --- | --- |
@@ -114,6 +114,16 @@ For $Y\mapsto Y(I+itP)$ with $P=P^*$, [`phase_left`](./PhaseGram.lean#L32) and [
 [`Regulation.optimum`](./ScoreSupremum.lean#L17) takes the supremum over unit mass tuples of all finite square sizes and all finite cutoffs. [`Regulation.unit_bound`](./ScoreScale.lean#L87) bounds this supremum, and [`Regulation.score_le`](./ScoreSupremum.lean#L38) extends the bound by homogeneity. At a fixed size [`gramFloor_near`](./PolarFloor.lean#L59) uses polar factors to approximate any tuple by blocks with both Gram matrices above a common positive floor. [`isCompact_gramDomain`](./PeakCompact.lean#L29) gives compactness with this floor and a mass bound. A squared penalty on the mass allows small phase variations without renormalization.
 
 [`objective_phase`](./PhaseTuple.lean#L72) handles the full Hermitian cost. [`Regulation.penalty_phase`](./LinkPhase.lean#L56) treats the affected pair on each side. At a constrained maximum, [`Regulation.Peak.phaseBound`](./OptimalPhaseBound.lean#L62) yields the phase inequality. Taking adjoints exchanges the two matchings. [`Regulation.near_peak_tails`](./NearPeak.lean#L43) gives arbitrarily accurate near-maximizers with a common family of trace-tail bounds under the regular coefficient hypotheses.
+
+### Comparable Grams and removal of the perturbations
+
+[`gram_repair`](./GramRepair.lean#L20) uses a contraction to meet the inequalities on both sides at once. [`repair_blocks`](./RepairLift.lean#L40) realizes the corrected Grams with fixed polar unitaries. [`Regulation.Tails.repair`](./PeakRepair.lean#L33) bounds the increase in mass and the squared Hilbert–Schmidt displacement. The penalty increases weakly. [`objective_change`](./ScoreDisplacement.lean#L30) bounds the change in the original objective independently of block size.
+
+[`Regulation.comparable_approx`](./ComparableApprox.lean#L15) gives near-extremizers with the comparison factor $p^n$. For any $r>0$, at all sufficiently large $n$ the errors in mass and score are at most $r^n$, and the cutoff can be chosen arbitrarily large.
+
+[`OrthogonalMap.regular_flag`](./FlagRegular.lean#L38) obtains both Gram lower bounds from private coordinates. At zero weight the extra coordinates act by isometries. [`remove_flags`](./FlagContinuous.lean#L76) passes to zero weight by projecting a closed set along the compact space of scalar witnesses.
+
+[`near_diagonal_upper`](./ShiftedCost.lean#L45) works with diagonal approximants of arbitrary mass. [`Regulation.remove_penalty`](./DiagonalLimit.lean#L48) takes the penalty weight to zero under [`Regulation.Approximable`](./DiagonalLimit.lean#L14), which requires near-optimal tuples at arbitrarily small distance from diagonal tuples. [`twoBlock_of_cycle`](./ScalarCycles.lean#L40) and [`sixBlock_of_cycle`](./ScalarCycles.lean#L44) reduce the two parts of Lemma S1 to [`PairApprox`](./ScalarCycles.lean#L32) and [`HexagonApprox`](./ScalarCycles.lean#L37), respectively. Both approximation statements remain open.
 
 ## Classification of supports of upper rank at most two
 
