@@ -191,3 +191,17 @@ run_cmd do
 #check rapid_of_link
 #check linkPenalty_variation
 #check phase_base
+
+#print axioms blockCost_step
+#print axioms J₀_adj
+#print axioms Matching.sumPairs_change
+#print axioms objective_phase
+#print axioms Regulation.penalty_phase
+#print axioms Regulation.Peak.phaseBound
+#print axioms Regulation.peak_tail
+#print axioms gramFloor_near
+#print axioms isCompact_gramDomain
+#print axioms Regulation.unit_bound
+#print axioms Regulation.score_le
+#print axioms Regulation.near_peak_tails
+#check Regulation.near_peak_tails

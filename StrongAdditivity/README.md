@@ -91,7 +91,7 @@ The proof centers every logarithm at a common reference. [`gamma_shift`](./LogSh
 
 ### From logarithm bounds on spectral bands to trace tails
 
-For positive definite $X$ and positive semidefinite $E$, [`BandControl`](./BandPressure.lean#L18) bounds the compression of $\log(X+p^k E)-\log X$ to each band $[\ell,\ell/p]$ by $Cq^k I$. With a fixed positive lower bound for $X$, [`choose_band_cutoff`](./FiniteBands.lean#L63) and [`band_of_finite`](./FiniteBands.lean#L36) reduce this condition to finitely many tests on a common upper bound. Obtaining these tests from optimality remains a separate step.
+For positive definite $X$ and positive semidefinite $E$, [`BandControl`](./BandPressure.lean#L18) bounds the compression of $\log(X+p^k E)-\log X$ to each band $[\ell,\ell/p]$ by $Cq^k I$. With a fixed positive lower bound for $X$, [`choose_band_cutoff`](./FiniteBands.lean#L63) and [`band_of_finite`](./FiniteBands.lean#L36) reduce this condition to finitely many tests on a common upper bound. The constrained maxima below satisfy these tests.
 
 [`middle_compressed_le`](./BandResolvent.lean#L47) converts a logarithm bound into an estimate for a parallel sum. [`BandControl.above`](./BandPressure.lean#L59) and [`BandControl.below`](./BandPressure.lean#L85) give distinct geometric rates on opposite sides of the resolvent shift. [`sum_compressions`](./BandSum.lean#L19) combines the bounds even when bands overlap, yielding [`BandControl.green`](./BandTail.lean#L24).
 
@@ -106,6 +106,14 @@ For positive definite $X$ and positive semidefinite $E$, [`BandControl`](./BandP
 For $Y\mapsto Y(I+itP)$ with $P=P^*$, [`phase_left`](./PhaseGram.lean#L32) and [`phase_preserves`](./PhaseGram.lean#L72) preserve a fixed positive lower bound on both Gram matrices. [`phase_base`](./PhaseBase.lean#L47) bounds the loss from the full matrix and the varied block under the stated lower bound on the full Gram matrix. The argument allows the latter to have a kernel.
 
 [`PhaseBound`](./PhaseBand.lean#L15) expresses the second variation inequality for the gradient on one link. [`quadratic_loss`](./BandQuadratic.lean#L64) controls the commutator term on a band. [`PhaseBound.band`](./PhaseBand.lean#L20) then tests the top eigenvalue of the compression. [`rapid_of_link`](./LinkPenalty.lean#L87) gives the uniform trace-tail estimate under this variation inequality and the finite cutoff condition.
+
+### Approaching the supremum in arbitrary dimensions
+
+[`Matching`](./Matching.lean#L8) records the partner of each block on one side. [`Regulation`](./Regulation.lean#L12) specifies both matchings and the geometric parameters. [`RegularCoefficients`](./OptimalPhaseBound.lean#L18) requires orthonormality and a lower Gram inequality on each side.
+
+[`Regulation.optimum`](./ScoreSupremum.lean#L17) takes the supremum over unit mass tuples of all finite square sizes and all finite cutoffs. [`Regulation.unit_bound`](./ScoreScale.lean#L87) bounds this supremum, and [`Regulation.score_le`](./ScoreSupremum.lean#L38) extends the bound by homogeneity. At a fixed size [`gramFloor_near`](./PolarFloor.lean#L59) uses polar factors to approximate any tuple by blocks with both Gram matrices above a common positive floor. [`isCompact_gramDomain`](./PeakCompact.lean#L29) gives compactness with this floor and a mass bound. A squared penalty on the mass allows small phase variations without renormalization.
+
+[`objective_phase`](./PhaseTuple.lean#L72) handles the full Hermitian cost. [`Regulation.penalty_phase`](./LinkPhase.lean#L56) treats the affected pair on each side. At a constrained maximum, [`Regulation.Peak.phaseBound`](./OptimalPhaseBound.lean#L62) yields the phase inequality. Taking adjoints exchanges the two matchings. [`Regulation.near_peak_tails`](./NearPeak.lean#L43) gives arbitrarily accurate near-maximizers with a common family of trace-tail bounds under the regular coefficient hypotheses.
 
 ## Classification of supports of upper rank at most two
 
