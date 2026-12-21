@@ -133,6 +133,14 @@ For $Y\mapsto Y(I+itP)$ with $P=P^*$, [`phase_left`](./PhaseGram.lean#L32) and [
 
 [`rowLink_gain`](./RowGain.lean#L21) rewrites a horizontal mixing term as a gain and a scalar quadratic correction. [`Regulation.split_score`](./ScaleScore.lean#L51) includes both orientations and the original coefficient map. [`Regulation.first_abs`](./FirstVariation.lean#L69) bounds the first variation in absolute value using the two opposite directions. Under $p\leq q^{128}$, [`Regulation.Samples.first_rate`](./FirstRate.lean#L34) uses the step $q^{32N}$. [`Regulation.Samples.stationary`](./Stationary.lean#L35) proves rapid decay for every sequence of directions of polynomially bounded total squared norm.
 
+### Two-copy variation and spectral moments
+
+For a rectangular matrix $V$ the perturbation has diagonal blocks $V,bV$ and upper off-diagonal block $hZ$. [`svd_exists`](./SVDBasis.lean#L58) uses the positive singular values, allowing an empty support. If both Grams of $Z$ are bounded by $r$ times the corresponding Grams of $V$, [`SVDBasis.compress_trial`](./SVDGrams.lean#L80) preserves the entropy functional under restriction to those supports.
+
+[`cubic_trace`](./CubicTrace.lean#L26) controls the Taylor remainder by a relative order bound. [`SVDBasis.expansion`](./TrialExpansion.lean#L44) gives the quadratic coefficient for $b>0$, $0<\eta\leq 1/6$ and $h^2r\leq\eta^2b^2$. The absolute error is at most $28\eta^3(1+b^2)\operatorname{Tr}(VV^*)$. [`twoCopy_zero`](./TrialZero.lean#L20) and [`cost_trial`](./TrialZero.lean#L39) give the unperturbed value and the exact quadratic cost.
+
+The coefficient uses the kernel $k(z)=z/(1-e^{-z})$ with $k(0)=1$. [`SVDBasis.moment_abs_exp`](./FrequencyMoment.lean#L46) controls the exponential moment of the absolute log difference. [`kernel_integral`](./KernelIntegral.lean#L22) retains a common constant for the integration interval. [`SVDBasis.kernel_moment_integral`](./MomentIntegral.lean#L39) recovers the quadratic and linear moments with an error at most $24e^{-R/2}r\operatorname{Tr}(VV^*)$ on $[-R,R]$.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

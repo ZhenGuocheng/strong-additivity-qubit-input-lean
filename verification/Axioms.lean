@@ -236,3 +236,19 @@ run_cmd do
 #print axioms Regulation.Samples.first_rate
 #print axioms Regulation.Samples.stationary
 #check Regulation.Samples.stationary
+
+#print axioms svd_exists
+#print axioms SVDBasis.compress_trial
+#print axioms logForm_relative
+#print axioms cubic_trace
+#print axioms trial_cubic
+#print axioms trial_hessian
+#print axioms log_slope_kernel
+#print axioms SVDBasis.expansion
+#print axioms twoCopy_zero
+#print axioms cost_trial
+#print axioms SVDBasis.moment_abs_exp
+#print axioms kernel_integral
+#print axioms SVDBasis.kernel_moment_integral
+#check SVDBasis.expansion
+#check SVDBasis.kernel_moment_integral

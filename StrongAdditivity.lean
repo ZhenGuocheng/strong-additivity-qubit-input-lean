@@ -10,3 +10,5 @@ import StrongAdditivity.FiniteBands
 import StrongAdditivity.ComparableApprox
 import StrongAdditivity.ScalarCycles
 import StrongAdditivity.Stationary
+import StrongAdditivity.TrialZero
+import StrongAdditivity.MomentIntegral
