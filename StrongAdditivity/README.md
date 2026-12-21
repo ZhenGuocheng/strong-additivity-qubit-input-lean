@@ -58,6 +58,28 @@ All names below are in `StrongAdditivity`. Each link opens the proof.
 4. [`rank_two_retained`](./RankTwo.lean#L20) removes the nonnegative KL term. [`strong_of_pure`](./Strong.lean#L74) lifts a pure-state estimate to a mixed-state estimate.
 5. [`Parallel.lean`](./Parallel.lean) transports the state inequality through two Stinespring isometries on arbitrary joint inputs.
 
+## Matrix formulation of Lemma S1
+
+The matrix proof uses $g(P)=\operatorname{Tr}(P\log P)$ via continuous functional calculus for $t\log t$ and $G(X)=g(XX^*)$. With $\mathcal K Y=\sum_i K_i\otimes Y_i$, the objective is
+
+$
+J_0(Y)=G(\mathcal K Y)-\sum_iG(Y_i)-\operatorname{Re}\sum_{i,j}C_{ij}\operatorname{Tr}(Y_i^*Y_j).
+$
+
+| Step | Verified declaration |
+| --- | --- |
+| Normalization and the zero-block convention | [`g_scaled_state`](./XLogX.lean#L70), [`G_branch`](./XLogX.lean#L85) |
+| Rectangular blocks, complex overlaps and a real Hermitian cost | [`block_gram`](./Blocks.lean#L47), [`blockCost_real`](./Blocks.lean#L89), [`combine_eq`](./Blocks.lean#L104) |
+| Equality with the entropy formulation at each tuple | [`J₀_eq`](./Objective.lean#L21), [`Jscalar_eq`](./Objective.lean#L33) |
+| Attainment of the scalar maximum | [`scalar_maximum`](./Objective.lean#L55) |
+| Equivalence of [`MatrixTwoBlock`](./Objective.lean#L75) with the two-block hypothesis | [`twoBlock_iff_matrix`](./Objective.lean#L84) |
+| Direct sums and scalar homogeneity | [`G_blockDiagonal`](./DirectSum.lean#L35), [`Jscalar_normalized`](./ScalarScaling.lean#L60) |
+| Lemma S1 for diagonal tuples with arbitrary numbers of blocks | [`diagonal_average`](./Diagonal.lean#L54), [`scalarDominance_diagonal`](./Diagonal.lean#L72) |
+| Conditional entropy representation and uniform continuity over all block sizes | [`blockObjective_conditional`](./Conditionals.lean#L64), [`uniform_blocks`](./Uniform.lean#L47) |
+| Normalized trace distance after deleting off-diagonal mass | [`truncate_distance`](./Truncation.lean#L62) |
+
+[`dominance_of_approx`](./Approximation.lean#L46) proves the limiting step given [`DiagonalApprox`](./Approximation.lean#L21). This last hypothesis requires tuples of arbitrarily small off-diagonal mass whose objective approaches or exceeds the given value. Establishing their existence for arbitrary input blocks remains open.
+
 ## Main results with explicit hypotheses
 
 **A** denotes [`TwoBlockEstimate`](./Scalar.lean#L45). **B** denotes [`UpperTwoPure`](./Criteria.lean#L41), the pure-state problem for supports of upper rank at most two. Both are open in this formalization.

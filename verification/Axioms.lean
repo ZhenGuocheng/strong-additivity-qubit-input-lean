@@ -65,3 +65,14 @@ run_cmd do
 #check failure_choi
 #check EC_correlated
 #check StrongChannel.communication
+
+#print axioms G_branch
+#print axioms blockCost_real
+#print axioms J₀_eq
+#print axioms twoBlock_iff_matrix
+#print axioms scalarDominance_diagonal
+#print axioms uniform_blocks
+#print axioms truncate_distance
+#print axioms dominance_of_approx
+#print MatrixTwoBlock
+#check dominance_of_approx
