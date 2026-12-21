@@ -141,3 +141,18 @@ run_cmd do
 #print axioms upper_two_of_compression
 #print TwoRowCompression
 #check upper_two_of_compression
+
+#print axioms avg_log_diff
+#print axioms logForm_antitone
+#print axioms logForm_gap
+#print axioms trace_taylor
+#print axioms gamma_shift
+#print axioms deriv_G_line
+#print axioms gamma_relative
+#print axioms common_reference
+#print axioms deriv_blockGain
+#print axioms defect_holder
+#print axioms blockGain_taylor
+#check defect_holder
+#check blockGain_taylor
+#check trace_taylor

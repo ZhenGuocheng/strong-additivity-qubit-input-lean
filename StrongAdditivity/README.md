@@ -81,6 +81,14 @@ $
 
 [`dominance_of_approx`](./Approximation.lean#L46) proves the limiting step given [`DiagonalApprox`](./Approximation.lean#L21). This last hypothesis requires tuples of arbitrarily small off-diagonal mass whose objective approaches or exceeds the given value. Establishing their existence for arbitrary input blocks remains open.
 
+### Uniform estimates for the variations
+
+For orthogonal coefficients with squared norms $q_i$ the functional [`blockGain`](./BlockVariation.lean#L16) is $G(\sum_i K_i \otimes Y_i)-\sum_i q_i G(Y_i)$. [`deriv_blockGain`](./BlockVariation.lean#L38) applies at all ranks. [`defect_holder`](./HolderDefect.lean#L42) controls the change of its gradient and [`blockGain_taylor`](./BlockTaylor.lean#L20) gives an explicit first-order remainder of order $t^{3/2}$ for $0\leq t\leq 1$. On a fixed ball the constants depend only on the number of coefficients and the number of coefficient rows, uniformly for $q_i\leq1$.
+
+The proof centers every logarithm at a common reference. [`gamma_shift`](./LogShift.lean#L39) bounds the squared Hilbert–Schmidt norm of $(\log H-\log XX^*)X$ by $\operatorname{Tr}(H-XX^*)$ for $H\geq XX^*$ positive definite, using zero on the kernel. [`gamma_relative`](./RelativeGradient.lean#L25) controls changes in the centered gradient. [`common_reference`](./CommonReference.lean#L32) gives a reference with trace bounded independently of the auxiliary dimensions.
+
+[`avg_log_diff`](./LogPairing.lean#L31) and [`avg_sandwich`](./HessianOrder.lean#L18) represent the logarithm difference and the entropy Hessian by integrals on the unit interval. [`logForm_antitone`](./HessianOrder.lean#L50) and [`logForm_gap`](./HessianGap.lean#L32) control the change of curvature under positive perturbations. [`trace_taylor`](./TraceTaylor.lean#L40) gives two-sided remainder bounds from relative matrix inequalities.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

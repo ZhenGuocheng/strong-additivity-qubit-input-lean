@@ -3,3 +3,6 @@ import StrongAdditivity.Capacity
 import StrongAdditivity.Approximation
 import StrongAdditivity.Padding
 import StrongAdditivity.SmallReduction
+import StrongAdditivity.BlockTaylor
+import StrongAdditivity.TraceTaylor
+import StrongAdditivity.HessianGap
