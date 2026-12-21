@@ -81,6 +81,21 @@ $
 
 [`dominance_of_approx`](./Approximation.lean#L46) proves the limiting step given [`DiagonalApprox`](./Approximation.lean#L21). This last hypothesis requires tuples of arbitrarily small off-diagonal mass whose objective approaches or exceeds the given value. Establishing their existence for arbitrary input blocks remains open.
 
+## Classification of supports of upper rank at most two
+
+| Unconditional result | Lean declaration |
+| --- | --- |
+| Equations from the coefficients of a bordered three by three minor | [`border_equations`](./RankMinor.lean#L14), [`Pivot.has_chart`](./RankChart.lean#L11) |
+| The branch with a common row and column | [`Chart.separated_cross`](./RankLine.lean#L50) |
+| The alternating factorization in the other nondegenerate branch | [`Chart.alternating_of_mixed`](./RankAlternating.lean#L31) |
+| Algebraic classification, including proper common ranges and nontrivial common kernels | [`classify_support`](./Classification.lean#L59) |
+| Common right change of coordinates for full column factors | [`thin_factor`](./ThinFactor.lean#L34), [`common_factor`](./CommonFactor.lean#L28) |
+| Classification with local isometries and a positive diagonal scaling | [`local_classification`](./LocalClassification.lean#L47) |
+| Preservation of formation entropy and of the pure-state inequality under local isometries | [`EF_local`](./LocalLift.lean#L43), [`pureBound_local`](./LocalLift.lean#L74) |
+| Inclusion in the isometric image of the normalized edge frame | [`skew_coordinates`](./SkewFrame.lean#L23), [`scaled_support`](./SkewTransfer.lean#L39) |
+
+[`upper_two_of_cases`](./UpperReduction.lean#L66) reduces the pure-state form of Theorem 1B to [`OneSmallPure`](./UpperReduction.lean#L9) for a local dimension at most two, [`CrossPure`](./UpperReduction.lean#L15) for support on one row and one column, and [`SixBlockEstimate`](./SixReduction.lean#L13) for the scaled alternating space.
+
 ## The three-dimensional skew-symmetric case
 
 | Unconditional result | Lean declaration |

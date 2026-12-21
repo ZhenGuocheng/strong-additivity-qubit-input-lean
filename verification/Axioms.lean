@@ -106,3 +106,16 @@ run_cmd do
 #print axioms scaled_of_blocks
 #check gain_concave
 #check scaled_of_blocks
+
+#print axioms classify_support
+#print axioms thin_factor
+#print axioms local_classification
+#print axioms EF_local
+#print axioms pureBound_local
+#print axioms scaled_support
+#print axioms pure_scaled
+#print axioms upper_two_of_cases
+#check local_classification
+#print OneSmallPure
+#print CrossPure
+#check upper_two_of_cases
