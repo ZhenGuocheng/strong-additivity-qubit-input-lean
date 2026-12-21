@@ -89,6 +89,14 @@ The proof centers every logarithm at a common reference. [`gamma_shift`](./LogSh
 
 [`avg_log_diff`](./LogPairing.lean#L31) and [`avg_sandwich`](./HessianOrder.lean#L18) represent the logarithm difference and the entropy Hessian by integrals on the unit interval. [`logForm_antitone`](./HessianOrder.lean#L50) and [`logForm_gap`](./HessianGap.lean#L32) control the change of curvature under positive perturbations. [`trace_taylor`](./TraceTaylor.lean#L40) gives two-sided remainder bounds from relative matrix inequalities.
 
+### From logarithm bounds on spectral bands to trace tails
+
+For positive definite $X$ and positive semidefinite $E$, [`BandControl`](./BandPressure.lean#L18) bounds the compression of $\log(X+p^k E)-\log X$ to each band $[\ell,\ell/p]$ by $Cq^k I$. With a fixed positive lower bound for $X$, [`choose_band_cutoff`](./FiniteBands.lean#L63) and [`band_of_finite`](./FiniteBands.lean#L36) reduce this condition to finitely many tests on a common upper bound. Obtaining these tests from optimality remains a separate step.
+
+[`middle_compressed_le`](./BandResolvent.lean#L47) converts a logarithm bound into an estimate for a parallel sum. [`BandControl.above`](./BandPressure.lean#L59) and [`BandControl.below`](./BandPressure.lean#L85) give distinct geometric rates on opposite sides of the resolvent shift. [`sum_compressions`](./BandSum.lean#L19) combines the bounds even when bands overlap, yielding [`BandControl.green`](./BandTail.lean#L24).
+
+[`green_direction`](./PencilGap.lean#L56) tests the resolvent difference on positive eigendirections of the pencil. The recurrence [`excess_step`](./TraceTail.lean#L31) then gives [`rapid_of_band`](./BandTail.lean#L62). For every $r>0$ there is a dimension-independent $B$ such that $\operatorname{Tr}(p^n E-X)_+\le B r^n\operatorname{Tr}E$ for every $n$ under the band hypothesis.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

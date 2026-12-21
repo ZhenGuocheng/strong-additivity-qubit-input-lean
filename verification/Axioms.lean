@@ -156,3 +156,18 @@ run_cmd do
 #check defect_holder
 #check blockGain_taylor
 #check trace_taylor
+
+#print axioms green_direction
+#print axioms excess_step
+#print axioms rapid_excess
+#print axioms middle_scale
+#print axioms local_green_bound
+#print axioms middle_compressed_le
+#print axioms sum_compressions
+#print axioms BandControl.below
+#print axioms BandControl.green
+#print axioms rapid_of_band
+#print axioms band_of_finite
+#print axioms choose_band_cutoff
+#check rapid_of_band
+#check band_of_finite
