@@ -76,3 +76,20 @@ run_cmd do
 #print axioms dominance_of_approx
 #print MatrixTwoBlock
 #check dominance_of_approx
+
+#print axioms pad_square
+#print axioms dominance_of_square
+#print axioms fixed_statistics
+#print axioms fixed_diagonal
+#print axioms edge_ensemble
+#print axioms strong_on_edges
+#print axioms EdgeWeights.split_retained
+#print axioms strong_scaled_of_six
+#print axioms diagonal_ensemble
+#print axioms entropy_of_moments
+#print axioms signed_phase_minimum
+#print axioms scaled_from_comparisons
+#check fixed_statistics
+#check scaled_from_comparisons
+#print SixBlockEstimate
+#print SixConcavity

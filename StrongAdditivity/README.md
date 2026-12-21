@@ -74,11 +74,25 @@ $
 | Attainment of the scalar maximum | [`scalar_maximum`](./Objective.lean#L55) |
 | Equivalence of [`MatrixTwoBlock`](./Objective.lean#L75) with the two-block hypothesis | [`twoBlock_iff_matrix`](./Objective.lean#L84) |
 | Direct sums and scalar homogeneity | [`G_blockDiagonal`](./DirectSum.lean#L35), [`Jscalar_normalized`](./ScalarScaling.lean#L60) |
-| Lemma S1 for diagonal tuples with arbitrary numbers of blocks | [`diagonal_average`](./Diagonal.lean#L54), [`scalarDominance_diagonal`](./Diagonal.lean#L72) |
+| Lemma S1 for diagonal tuples with arbitrary numbers of blocks | [`diagonal_average`](./Diagonal.lean#L55), [`scalarDominance_diagonal`](./Diagonal.lean#L73) |
 | Conditional entropy representation and uniform continuity over all block sizes | [`blockObjective_conditional`](./Conditionals.lean#L64), [`uniform_blocks`](./Uniform.lean#L47) |
 | Normalized trace distance after deleting off-diagonal mass | [`truncate_distance`](./Truncation.lean#L62) |
+| Rectangular isometric changes of coordinates and padding to square blocks | [`J₀_transport`](./Padding.lean#L36), [`dominance_of_square`](./Padding.lean#L57) |
 
 [`dominance_of_approx`](./Approximation.lean#L46) proves the limiting step given [`DiagonalApprox`](./Approximation.lean#L21). This last hypothesis requires tuples of arbitrarily small off-diagonal mass whose objective approaches or exceeds the given value. Establishing their existence for arbitrary input blocks remains open.
+
+## The three-dimensional skew-symmetric case
+
+| Unconditional result | Lean declaration |
+| --- | --- |
+| A nonzero two-sided perturbation at rank at least two with at most three real linear constraints including trace | [`nonzero_direction`](./HermitianPlane.lean#L54), [`perturb_supported`](./SupportDirections.lean#L64), [`extreme_rank_one`](./FixedStatistics.lean#L22) |
+| Finite pure-state decompositions preserving the constraints, in particular all three diagonal probabilities of a qutrit | [`fixed_statistics`](./FixedStatistics.lean#L36), [`fixed_diagonal`](./FixedStatistics.lean#L80) |
+| Phase independence on the three paired edges and an upper bound for the convex roof | [`edge_signal`](./Phases.lean#L96), [`edge_roof`](./EdgeRoof.lean#L26) |
+| Splitting the paired edges preserves the average conditional entanglement | [`EdgeWeights.split_retained`](./EdgeSplit.lean#L66) |
+| A comparison of all power traces of the complements orders the entropies | [`entropy_of_moments`](./PowerComparison.lean#L92) |
+| The alternating signs minimize the entropy at prescribed moduli, including zero coordinates | [`triangle_comparison`](./EntryComparison.lean#L91), [`signed_phase_minimum`](./OptimalPhase.lean#L10) |
+
+[`scaled_from_comparisons`](./OptimalPhase.lean#L16) reduces the scaled skew-symmetric case to [`SixBlockEstimate`](./SixReduction.lean#L13) and [`SixConcavity`](./SixReduction.lean#L24). The reduction uses [`diagonal_ensemble`](./DiagonalTests.lean#L57) to turn the scalar comparison for arbitrary diagonal costs into an ensemble with the prescribed probabilities.
 
 ## Main results with explicit hypotheses
 
