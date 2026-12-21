@@ -104,6 +104,14 @@ For the first marginal, [`fixed_marginal`](./FixedMarginal.lean#L37) gives a pur
 
 Consequently [`upper_two_reduction`](./CrossReduction.lean#L59) requires only `OneSmallPure` and `SixBlockEstimate`.
 
+## When one local dimension is at most two
+
+[`upper_two_of_compression`](./SmallReduction.lean#L76) reduces Theorem 1B to [`TwoRowCompression`](./SmallReduction.lean#L12) and `SixBlockEstimate`. For a normalized array of two rows of blocks, the first hypothesis bounds the entropy of the full array from below by the entropy of the matrix of block Hilbert–Schmidt norms plus the mean entropy within blocks.
+
+The reduction to two rows uses an exact finite-dimensional alignment. Given rectangular amplitudes $A,B$, [`polar_right`](./Polar.lean#L18) chooses a unitary $W$ so that $A^*BW$ is positive semidefinite. Put $C=BW$ and $R=A+C$. [`gram_effect`](./GramEffect.lean#L25) constructs a positive contraction $D$ with $DR=C$, including singular Gram matrices. Measuring in eigenbases of $D$ and $W$ gives [`two_row_alignment`](./RowAlignment.lean#L41).
+
+For the first marginal, [`EF_phase_bound`](./PhaseEnsemble.lean#L30) applies concavity of entropy after a local phase correction depending on the measurement outcome. [`aligned_roof`](./AlignedRoof.lean#L20) computes the averaged qubit state. In [`two_row_basis`](./SmallReduction.lean#L20) only the basis on the first pair changes in the full array. The measurement on the other pair is used solely to exhibit a decomposition of the first marginal. [`small_of_compression`](./SmallReduction.lean#L70) also covers smaller dimensions and the other ordering of the parties.
+
 ## The three-dimensional skew-symmetric case
 
 | Unconditional result | Lean declaration |

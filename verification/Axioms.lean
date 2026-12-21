@@ -129,3 +129,15 @@ run_cmd do
 #print axioms cross_of_six
 #print axioms upper_two_reduction
 #check upper_two_reduction
+
+#print axioms polar_right
+#print axioms gram_effect
+#print axioms unitary_spectral
+#print axioms two_row_alignment
+#print axioms EF_phase_bound
+#print axioms aligned_roof
+#print axioms two_row_basis
+#print axioms small_of_compression
+#print axioms upper_two_of_compression
+#print TwoRowCompression
+#check upper_two_of_compression
