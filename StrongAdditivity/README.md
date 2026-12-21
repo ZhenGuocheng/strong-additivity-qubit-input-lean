@@ -163,6 +163,14 @@ At weight one, [`linkBlock_leftLog`](./PairLog.lean#L19) and [`linkBlock_rightLo
 
 With $A_i=Y_iY_i^*$ and $B_i=Y_i^*Y_i$, [`Probe.row_comm`](./ProbeLinks.lean#L17) gives rapid decay of $\|[\log A_i-\log A_k,N_i]Y_i\|_{\mathrm{HS}}$ for a row pair $i,k$. The identity [`GainMap.dual_jump`](./DualJump.lean#L38) interchanges the two actions under adjunction. For a column pair, [`Probe.col_comm`](./ProbeLinks.lean#L24) then gives rapid decay of $\|[\log B_i-\log B_k,W_i]Y_i^*\|_{\mathrm{HS}}$.
 
+### Transport around one cycle
+
+A [`Wire`](./Intertwiner.lean#L12) from $X$ to $Y$ consists of two polynomially bounded matrix sequences satisfying $LX=YR$. The relation [`Wire.Same`](./Intertwiner.lean#L60) measures their difference on $X$ in Hilbert–Schmidt norm. It is stable under composition on either side. [`rowBridge`](./SampleBridge.lean#L13) and [`colBridge`](./SampleBridge.lean#L30) give the invertible changes of coordinates, using [`row_change_bound`](./LinkInverse.lean#L23) and [`col_change_bound`](./LinkInverse.lean#L34) for the norm bounds.
+
+[`pair_cycle`](./Orbits.lean#L27) and [`hex_cycle`](./Orbits.lean#L33) verify the alternating orders at every root. [`Regulation.Samples.single`](./SingleCycle.lean#L59) identifies one loop operator $B$ for which commutation with $B$ up to rapidly vanishing error is necessary and sufficient for a root action to extend to a [`Compatible`](./Compatible.lean#L15) family. [`Central.extend`](./Central.lean#L16) uses this characterization twice. [`Central.mutual`](./Central.lean#L24) proves mutual commutation for actions commuting with all compatible families.
+
+[`Compatible.probe`](./FamilyProbe.lean#L34) chooses representatives with exact agreement on each row or column while keeping the prescribed root values. The two logarithmic estimates [`Compatible.row_log`](./FamilyLinks.lean#L35) and [`Compatible.col_log`](./FamilyLinks.lean#L43) therefore apply to every compatible family.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

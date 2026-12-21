@@ -305,3 +305,23 @@ run_cmd do
 #check link_comm
 #check Regulation.Samples.Probe.row_comm
 #check Regulation.Samples.Probe.col_comm
+
+#print axioms row_change_bound
+#print axioms col_change_bound
+#print axioms Wire.Same.left
+#print axioms Wire.Same.right
+#print axioms pair_cycle
+#print axioms hex_cycle
+#print axioms Regulation.Samples.single_pair
+#print axioms Regulation.Samples.single_hex
+#print axioms Regulation.Samples.single
+#print axioms Regulation.Samples.Central.extend
+#print axioms Regulation.Samples.Central.mutual
+#print axioms Regulation.Samples.Compatible.probe
+#print axioms Regulation.Samples.Compatible.row_log
+#print axioms Regulation.Samples.Compatible.col_log
+#check Regulation.Samples.single
+#check Regulation.Samples.Central.mutual
+#check Regulation.Samples.Compatible.probe
+#check Regulation.Samples.Compatible.row_log
+#check Regulation.Samples.Compatible.col_log
