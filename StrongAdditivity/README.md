@@ -149,6 +149,14 @@ The coefficient uses the kernel $k(z)=z/(1-e^{-z})$ with $k(0)=1$. [`SVDBasis.mo
 
 Put $r=q^N$, $R=-6\log r$ and $h=r^{24}$. [`Regulation.Samples.Cut.moderate_window`](./CutWindow.lean#L57) bounds $R$ on the chosen sequence. [`Regulation.area_upper`](./AreaUpper.lean#L46) bounds the integral of the actual finite difference divided by $h^2$ after summing over all components, with the shifted cost kept explicit. [`GainMap.area_estimate`](./AreaEstimate.lean#L16) compares a single such integral with the integrated quadratic form. It allows a change of direction of Hilbert–Schmidt size at most $r^{128}$ to obtain the relative Gram inequalities.
 
+### Vanishing of the component residuals
+
+[`CycleData`](./CycleData.lean#L15) records the support constraints on the two coefficient labels and on the cost, the regularity bound and Hermiticity. [`pair_data`](./CycleData.lean#L23) checks them for the flagged two-block family with arbitrary Hermitian cost. [`six_data`](./CycleData.lean#L37) checks them for the six positions with diagonal cost. [`CycleData.component`](./ComponentData.lean#L42) proves the corresponding support and Gram bounds for every component.
+
+For a sequence of tuples $Y$, [`Probe`](./Probe.lean#L17) uses actions $N$ and $W$ constant on each row and column, respectively. Its two directions are $D_i=N_iY_i$ and $T_i=Y_iW_i^*$. The actions and the relative Gram bounds have polynomial growth, and the distance between the directions decays rapidly. [`Actions.fit`](./FitDirection.lean#L46) selects one of the two directions at each component. [`Comparison.weighted_error`](./ComparisonFormula.lean#L62) bounds the error after division by the cutoff rate. [`Regulation.negligible_difference`](./NegligibleSum.lean#L29) takes account of the changing number and weights of the components.
+
+Write $L_S(T)$ and $R_S(D)$ for the differences between applying the left and right Gram logarithms before and after assembly, in the order defined in [`leftLog`](./LogResidual.lean#L19) and [`rightLog`](./LogResidual.lean#L22). [`Regulation.model_cost`](./ModelCost.lean#L61) separates the sum of $\|L_S(T)-R_S(D)\|_{\mathrm{HS}}^2$ from the first variations and cost errors. [`Regulation.Samples.Probe.fast_sum`](./ProbeSum.lean#L46) proves rapid decay of this weighted sum for $p\le q^{128}$. [`Regulation.Samples.Probe.fast_jump`](./ProbeJump.lean#L29) extracts every fixed component, including each horizontal and vertical pair.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

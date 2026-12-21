@@ -272,3 +272,22 @@ run_cmd do
 #print axioms GainMap.area_estimate
 #check GainMap.area_estimate
 #check Regulation.area_upper
+
+#print axioms Regulation.negligible_difference
+#print axioms pair_data
+#print axioms six_data
+#print axioms CycleData.component
+#print axioms Actions.fit
+#print axioms GainMap.Fit.left_change
+#print axioms GainMap.Fit.right_change
+#print axioms Comparison.weighted_error
+#print axioms Regulation.model_cost
+#print axioms Regulation.shifted_size
+#print axioms Regulation.Samples.Probe.total_error
+#print axioms Regulation.Samples.Probe.cancellation
+#print axioms Regulation.Samples.Probe.fast_sum
+#print axioms Regulation.Samples.Probe.fast_jump
+#print axioms Regulation.Samples.Probe.row_jump
+#print axioms Regulation.Samples.Probe.col_jump
+#check Regulation.Samples.Probe.fast_sum
+#check Regulation.Samples.Probe.fast_jump

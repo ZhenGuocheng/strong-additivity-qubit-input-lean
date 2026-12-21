@@ -58,7 +58,7 @@ theorem kernelGap_integral (hg : S.Relative Y Z r) (hr : 0 < r) (hR : 0 ≤ R) :
   dsimp only [V,T] at h
   rw [S.delta_sub,S.delta_add,S.delta_add,S.delta_mul,S.linear_pair,S.delta_mul,S.delta_mass] at h
   simp only [show ∀ x : ℝ, x/2 = (2:ℝ)⁻¹ * x from fun x => by ring] at h
-  rw [S.delta_mul,S.quadratic_pair] at h
+  rw [S.delta_mul,S.quadratic_pair,show (2:ℝ)⁻¹ * R = R/2 by ring] at h
   unfold kernelGap
   rw [S.delta_integral (kernelAverage_continuous _ _) (fun i => kernelAverage_continuous _ _)]
   convert h using 2
