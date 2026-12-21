@@ -119,3 +119,13 @@ run_cmd do
 #print OneSmallPure
 #print CrossPure
 #check upper_two_of_cases
+
+#print axioms register_joint
+#print axioms register_retained
+#print axioms fixed_marginal
+#print axioms ent_corner
+#print axioms corner_roof
+#print axioms encode_cross
+#print axioms cross_of_six
+#print axioms upper_two_reduction
+#check upper_two_reduction

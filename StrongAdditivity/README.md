@@ -96,6 +96,14 @@ $
 
 [`upper_two_of_cases`](./UpperReduction.lean#L66) reduces the pure-state form of Theorem 1B to [`OneSmallPure`](./UpperReduction.lean#L9) for a local dimension at most two, [`CrossPure`](./UpperReduction.lean#L15) for support on one row and one column, and [`SixBlockEstimate`](./SixReduction.lean#L13) for the scaled alternating space.
 
+## The row and column case
+
+[`cross_of_six`](./CrossReduction.lean#L45) proves `CrossPure` from the same six-entry inequality. [`tag`](./StarTag.lean#L30) coherently separates each distinguished direction from its orthogonal complement. [`encode_cross`](./CrossLabel.lean#L52) places the three possible pairs of labels on the support of [`corner`](./CornerFrame.lean#L14), with a product vector on each occupied pair. This allows a zero coefficient on any of the three pairs.
+
+For the first marginal, [`fixed_marginal`](./FixedMarginal.lean#L37) gives a pure decomposition preserving the three probabilities. [`ent_corner`](./CornerProduct.lean#L75) evaluates its costs by local isometries. For the second marginal, [`register_retained`](./BlockRegister.lean#L53) bounds the cost after local discards. [`corner_pure`](./CornerRoof.lean#L32) combines the two bounds using the three-entry specialization [`corner_bound`](./CornerFrame.lean#L43).
+
+Consequently [`upper_two_reduction`](./CrossReduction.lean#L59) requires only `OneSmallPure` and `SixBlockEstimate`.
+
 ## The three-dimensional skew-symmetric case
 
 | Unconditional result | Lean declaration |

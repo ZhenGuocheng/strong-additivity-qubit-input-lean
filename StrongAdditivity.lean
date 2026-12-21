@@ -2,4 +2,4 @@ import StrongAdditivity.Counterexamples
 import StrongAdditivity.Capacity
 import StrongAdditivity.Approximation
 import StrongAdditivity.Padding
-import StrongAdditivity.UpperReduction
+import StrongAdditivity.CrossReduction
