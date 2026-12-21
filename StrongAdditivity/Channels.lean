@@ -81,7 +81,7 @@ theorem strongChannel_output_rank (hs : UpperTwoPure) (Φ : Channel A B)
   rwa [Channel.krausStinespring_outputChannel] at h
 
 /-- Corollary 2 for a qubit input. The partner has no dimension or rank
-restriction. The only open estimate needed here is Lemma S1(i). -/
+restriction. The scalar comparison is Lemma S1(i). -/
 theorem qubit_minimum_of_scalar (hs : TwoBlockEstimate) [Nonempty A] [Nonempty C]
     (Φ : Channel A B) (Ψ : Channel C D) (ha : Fintype.card A ≤ 2) :
     Smin (Φ.prod Ψ) = Smin Φ + Smin Ψ :=

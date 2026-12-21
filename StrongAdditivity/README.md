@@ -50,10 +50,10 @@ All names below are in `StrongAdditivity`. Each link opens the proof.
 | Product lower bound on Holevo information | [`chi_superadd`](./ChiAdditivity.lean#L34) |
 | Operational classical capacity equals the regularized Holevo information in nats | [`capacity_limit`](./Capacity.lean#L26) |
 
-## Proof of the reduction for a qubit input
+## Proof for a qubit input
 
 1. [`rank_expansion`](./Expansion.lean#L107) writes a pure input in an orthonormal frame with as many columns as the rank of the marginal. [`EF_le_retained`](./Branches.lean#L108) identifies the mean entanglement after measuring in this frame as an upper bound on the second roof.
-2. The remaining analytic input is [`TwoBlockEstimate`](./Scalar.lean#L45), the normalized two-block comparison of Lemma S1(i). It compares the objective at an arbitrary pair of rectangular blocks with some scalar pair, for each Hermitian cost. A normalized tuple has type `PureVector (Fin 2 × (D × F))`.
+2. [`two_block`](./CycleClosure.lean#L28) proves [`TwoBlockEstimate`](./Scalar.lean#L45), the normalized two-block comparison of Lemma S1(i). It compares the objective at an arbitrary pair of rectangular blocks with some scalar pair, for each Hermitian cost. A normalized tuple has type `PureVector (Fin 2 × (D × F))`.
 3. [`hermitian_cost`](./Costs.lean#L43) represents each separating real linear functional by a Hermitian trace cost. [`kl_bound`](./Scalar.lean#L104) absorbs the diagonal logarithms and retains the classical relative entropy. This step uses separation of a point below the roof.
 4. [`rank_two_retained`](./RankTwo.lean#L20) removes the nonnegative KL term. [`strong_of_pure`](./Strong.lean#L74) lifts a pure-state estimate to a mixed-state estimate.
 5. [`Parallel.lean`](./Parallel.lean) transports the state inequality through two Stinespring isometries on arbitrary joint inputs.
@@ -72,14 +72,14 @@ $$
 | Rectangular blocks, complex overlaps and a real Hermitian cost | [`block_gram`](./Blocks.lean#L47), [`blockCost_real`](./Blocks.lean#L89), [`combine_eq`](./Blocks.lean#L104) |
 | Equality with the entropy formulation at each tuple | [`J₀_eq`](./Objective.lean#L21), [`Jscalar_eq`](./Objective.lean#L33) |
 | Attainment of the scalar maximum | [`scalar_maximum`](./Objective.lean#L55) |
-| Equivalence of [`MatrixTwoBlock`](./Objective.lean#L75) with the two-block hypothesis | [`twoBlock_iff_matrix`](./Objective.lean#L84) |
+| Equivalence of [`MatrixTwoBlock`](./Objective.lean#L75) with the two-block comparison | [`twoBlock_iff_matrix`](./Objective.lean#L84) |
 | Direct sums and scalar homogeneity | [`G_blockDiagonal`](./DirectSum.lean#L35), [`Jscalar_normalized`](./ScalarScaling.lean#L60) |
 | Lemma S1 for diagonal tuples with arbitrary numbers of blocks | [`diagonal_average`](./Diagonal.lean#L55), [`scalarDominance_diagonal`](./Diagonal.lean#L73) |
 | Conditional entropy representation and uniform continuity over all block sizes | [`blockObjective_conditional`](./Conditionals.lean#L64), [`uniform_blocks`](./Uniform.lean#L47) |
 | Normalized trace distance after deleting off-diagonal mass | [`truncate_distance`](./Truncation.lean#L62) |
 | Rectangular isometric changes of coordinates and padding to square blocks | [`J₀_transport`](./Padding.lean#L36), [`dominance_of_square`](./Padding.lean#L57) |
 
-[`dominance_of_approx`](./Approximation.lean#L46) proves the limiting step given [`DiagonalApprox`](./Approximation.lean#L21). This last hypothesis requires tuples of arbitrarily small off-diagonal mass whose objective approaches or exceeds the given value. Establishing their existence for arbitrary input blocks remains open.
+[`dominance_of_approx`](./Approximation.lean#L46) proves the limiting step given [`DiagonalApprox`](./Approximation.lean#L21). This last hypothesis requires tuples of arbitrarily small off-diagonal mass whose objective approaches or exceeds the given value. For the two cycles the proof below constructs diagonal approximations at the level of the regulated objective, before removing the perturbations.
 
 ### Uniform estimates for the variations
 
@@ -123,7 +123,7 @@ For $Y\mapsto Y(I+itP)$ with $P=P^*$, [`phase_left`](./PhaseGram.lean#L32) and [
 
 [`OrthogonalMap.regular_flag`](./FlagRegular.lean#L38) obtains both Gram lower bounds from private coordinates. At zero weight the extra coordinates act by isometries. [`remove_flags`](./FlagContinuous.lean#L76) passes to zero weight by projecting a closed set along the compact space of scalar witnesses.
 
-[`near_diagonal_upper`](./ShiftedCost.lean#L45) works with diagonal approximants of arbitrary mass. [`Regulation.remove_penalty`](./DiagonalLimit.lean#L48) takes the penalty weight to zero under [`Regulation.Approximable`](./DiagonalLimit.lean#L14), which requires near-optimal tuples at arbitrarily small distance from diagonal tuples. [`twoBlock_of_cycle`](./ScalarCycles.lean#L40) and [`sixBlock_of_cycle`](./ScalarCycles.lean#L44) reduce the two parts of Lemma S1 to [`PairApprox`](./ScalarCycles.lean#L32) and [`HexagonApprox`](./ScalarCycles.lean#L37), respectively. Both approximation statements remain open.
+[`near_diagonal_upper`](./ShiftedCost.lean#L45) works with diagonal approximants of arbitrary mass. [`Regulation.remove_penalty`](./DiagonalLimit.lean#L48) takes the penalty weight to zero under [`Regulation.Approximable`](./DiagonalLimit.lean#L14), which requires near-optimal tuples at arbitrarily small distance from diagonal tuples. [`twoBlock_of_cycle`](./ScalarCycles.lean#L40) and [`sixBlock_of_cycle`](./ScalarCycles.lean#L44) reduce the two parts of Lemma S1 to [`PairApprox`](./ScalarCycles.lean#L32) and [`HexagonApprox`](./ScalarCycles.lean#L37), respectively. Both are proved below.
 
 ### First variation at a variable cutoff
 
@@ -215,6 +215,21 @@ $$
 
 decays faster than every fixed power of the scale. The discrepancy between the two choices of paths is absorbed into $M_i$ using the central action of a closed path.
 
+### Simultaneous approximation and removal of the perturbations
+
+[`Gauge.score`](./ScoreGauge.lean#L66) proves exact invariance of each finite regulated objective under the matched row and column changes of coordinates. To obtain a common eigenbasis, split the $M_i$ into Hermitian parts and consider a Hermitian member $X$ together with tests $Y$ drawn from $H$ and the products $M_i H$.
+
+In an eigenbasis of $X$, divide the real line into fine bins of width $t>0$ and group $n$ consecutive bins. For the $n$ possible offsets, [`binIndex_split`](./OffsetBins.lean#L53) shows that two eigenvalues less than $t$ apart can be separated at most once. With $P_p$ the pinching for offset $p$, [`cut_sum`](./BinAverage.lean#L48) gives
+
+$$
+\sum_{p=0}^{n-1}\|Y-P_p(Y)\|_{\mathrm{HS}}^2
+\le \frac n{t^2}\|[X,Y]\|_{\mathrm{HS}}^2+\|Y\|_{\mathrm{HS}}^2.
+$$
+
+[`pinching_exists`](./FinitePinching.lean#L13) chooses a common offset for the tests. [`fast_pinching`](./FastPinching.lean#L25) lets the width depend on the commutator errors. Each step rounds one observable to a constant on each group, pinches the weight and the other observables, and preserves earlier exact commutations. [`AlmostFamily.simultaneous`](./RoundAll.lean#L53) iterates this construction and applies [`joint_frame`](./JointBasis.lean#L50) to the commuting approximants.
+
+[`Hypotheses.product_diagonal`](./PathDiagonal.lean#L27) recombines the Hermitian parts. [`Hypotheses.diagonal_limit`](./SampleDiagonal.lean#L29) absorbs the common eigenbasis into both changes of coordinates. [`CycleData.approximation`](./CycleClosure.lean#L9) then yields [`pair_approx`](./CycleClosure.lean#L19) and [`hexagon_approx`](./CycleClosure.lean#L23). Removing the penalty and flags gives [`two_block`](./CycleClosure.lean#L28) and [`six_block`](./CycleClosure.lean#L31) in the original rectangular dimensions.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |
@@ -236,7 +251,7 @@ decays faster than every fixed power of the scale. The discrepancy between the t
 
 For the first marginal, [`fixed_marginal`](./FixedMarginal.lean#L37) gives a pure decomposition preserving the three probabilities. [`ent_corner`](./CornerProduct.lean#L75) evaluates its costs by local isometries. For the second marginal, [`register_retained`](./BlockRegister.lean#L53) bounds the cost after local discards. [`corner_pure`](./CornerRoof.lean#L32) combines the two bounds using the three-entry specialization [`corner_bound`](./CornerFrame.lean#L43).
 
-Consequently [`upper_two_reduction`](./CrossReduction.lean#L59) requires only `OneSmallPure` and `SixBlockEstimate`.
+[`cross_pure`](./RankConsequences.lean#L57) concludes this case unconditionally. The six-cycle estimate also supplies [`six_bound`](./RankConsequences.lean#L55).
 
 ## When one local dimension is at most two
 
@@ -269,25 +284,29 @@ For $X$ with the prescribed signs and square-root amplitudes, put $F_\varepsilon
 * [`compare_curves`](./CurveComparison.lean#L16) and [`FaceMotion.energy`](./RadialCurve.lean#L64) identify the upper bound with the curvature of the negative Shannon entropy. Coordinates vanishing along an entire segment contribute zero.
 * [`segment_concave`](./GainCurvature.lean#L65) proves concavity on each closed segment for $\varepsilon>0$. [`continuous_gainAt`](./Gain.lean#L44) allows passage to the limit at $\varepsilon=0$.
 
-## Main results with explicit hypotheses
+## Main results
 
-**A** denotes [`TwoBlockEstimate`](./Scalar.lean#L45). **B** denotes [`UpperTwoPure`](./Criteria.lean#L41), the pure-state problem for supports of upper rank at most two. Both are open in this formalization.
+| Unconditional result | Lean declaration |
+| --- | --- |
+| Theorem 1A, including mixed joint states | [`strong_rank_two`](./RankConsequences.lean#L17) |
+| Corollary 2 for all qubit-input channels with arbitrary partners | [`qubit_minimum`](./RankConsequences.lean#L36) |
+| Minimum-output lower bound on mixed inputs of Schmidt number at most two | [`schmidt_number_bound`](./RankConsequences.lean#L50) |
+| Corollary 3 for rank at most two | [`EF_add_rank_two`](./RankConsequences.lean#L21) |
+| Corollary 4 for rank at most two, including the correlated-state bound | [`rank_two_cost`](./RankConsequences.lean#L24), [`rank_two_correlated`](./RankConsequences.lean#L28) |
+| Corollary 5, fixed average and all three communication equalities for a qubit input | [`qubit_fixed`](./RankConsequences.lean#L40), [`qubit_capacity`](./RankConsequences.lean#L45) |
+| Lemma S1 and its matrix formulation | [`two_block`](./CycleClosure.lean#L28), [`six_block`](./CycleClosure.lean#L31), [`two_block_matrix`](./CycleClosure.lean#L33) |
 
-| Paper | Checked implication | Required input |
-| --- | --- | --- |
-| Theorem 1A | [`strong_rank_two_of_scalar`](./RankTwo.lean#L39) | A |
-| Corollary 2, qubit input | [`qubit_minimum_of_scalar`](./Channels.lean#L85) | A |
-| Corollary 2, pure-output rank at most two | [`low_output_minimum`](./Channels.lean#L90) | B |
-| Necessary conditions on the two Schmidt supports | [`necessary_pure`](./Witness.lean#L45), [`dimensions_of_high_rank`](./Choi.lean#L44) | A, B |
-| Input, output and environment dimensions in any violating dilation | [`failure_dimensions`](./Counterexamples.lean#L44) | A, B |
-| Choi ranks at least three | [`failure_choi`](./Counterexamples.lean#L51) | B |
-| Necessary Schmidt number for mixed inputs | [`necessary_mixed`](./Witness.lean#L81) | A |
-| Corollary 3 for rank-two states | [`EF_add_rank_two_of_scalar`](./RankTwo.lean#L46) | A |
-| Corollary 4, single-copy formula for rank-two states | [`EC_rank_two`](./EntanglementCost.lean#L60) | A |
-| Corollary 4, product and correlated states | [`EC_eligible`](./EntanglementCost.lean#L64), [`EC_correlated_eligible`](./EntanglementCost.lean#L69) | A, B for the disjunction |
-| Corollary 5 at a fixed average, with the mutual-information correction | [`fixedChi_on_support`](./Channels.lean#L97) | A, B for the disjunction |
-| Corollary 5, all three communication equalities for a qubit input | [`qubit_communication`](./Capacity.lean#L102) | A |
-| Corollary 5, pure-output rank at most two | [`low_output_communication`](./Capacity.lean#L108) | B |
+### Results depending on the two-row estimate
+
+[`UpperTwoPure`](./Criteria.lean#L41) is the remaining pure-state problem for (1B). [`upper_of_two_rows`](./RankConsequences.lean#L59) reduces it to [`TwoRowCompression`](./SmallReduction.lean#L12). In the following implications the two-block hypothesis, where present, is supplied by [`two_block`](./CycleClosure.lean#L28).
+
+| Consequence of (1B) | Lean implication |
+| --- | --- |
+| Minimum output entropy for pure-output rank at most two | [`low_output_minimum`](./Channels.lean#L90) |
+| Necessary conditions on Schmidt supports and dilation dimensions | [`necessary_pure`](./Witness.lean#L45), [`failure_dimensions`](./Counterexamples.lean#L44), [`failure_choi`](./Counterexamples.lean#L51) |
+| Regularized entanglement of formation for the full disjunction | [`EC_eligible`](./EntanglementCost.lean#L64), [`EC_correlated_eligible`](./EntanglementCost.lean#L69) |
+| Fixed-average Holevo bound on the specified support | [`fixedChi_on_support`](./Channels.lean#L97) |
+| Communication equalities for pure-output rank at most two | [`low_output_communication`](./Capacity.lean#L108) |
 
 ## Asymptotic statements
 

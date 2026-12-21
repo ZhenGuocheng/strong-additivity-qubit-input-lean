@@ -385,3 +385,47 @@ run_cmd do
 #check Regulation.Samples.Paired.comm
 #check Regulation.Samples.Generated.comm
 #check Regulation.Samples.Hypotheses.path_image
+
+#print axioms Gauge.score
+#print axioms joint_frame
+#print axioms cut_sum
+#print axioms pinching_exists
+#print axioms fast_pinching
+#print axioms DecayScale.AlmostFamily.round_one
+#print axioms DecayScale.AlmostFamily.simultaneous
+#print axioms Regulation.Samples.Hypotheses.product_diagonal
+#print axioms Regulation.Samples.Hypotheses.diagonal_limit
+#print axioms CycleData.approximation
+#print axioms pair_approx
+#print axioms hexagon_approx
+#print axioms two_block
+#print axioms six_block
+#print axioms two_block_matrix
+#print axioms strong_rank_two
+#print axioms EF_add_rank_two
+#print axioms rank_two_cost
+#print axioms rank_two_correlated
+#print axioms qubit_roof
+#print axioms qubit_minimum
+#print axioms qubit_fixed
+#print axioms qubit_capacity
+#print axioms schmidt_number_bound
+#print axioms six_bound
+#print axioms cross_pure
+#print axioms upper_of_two_rows
+#check pinching_exists
+#check DecayScale.AlmostFamily.simultaneous
+#check Regulation.Samples.Hypotheses.diagonal_limit
+#check two_block
+#check six_block
+#check two_block_matrix
+#check strong_rank_two
+#check qubit_minimum
+#check EF_add_rank_two
+#check rank_two_cost
+#check rank_two_correlated
+#check qubit_fixed
+#check qubit_capacity
+#check schmidt_number_bound
+#check cross_pure
+#check upper_of_two_rows

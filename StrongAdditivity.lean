@@ -26,3 +26,4 @@ import StrongAdditivity.DerivedFamily
 import StrongAdditivity.LocalRoot
 import StrongAdditivity.UnitTransport
 import StrongAdditivity.PathImage
+import StrongAdditivity.RankConsequences
