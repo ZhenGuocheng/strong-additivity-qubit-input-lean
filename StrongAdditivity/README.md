@@ -179,6 +179,17 @@ In the [`SquareFrame`](./SquareFrame.lean#L14) of each invertible block, partiti
 
 [`Wire.derivative_truncate`](./WireDerivative.lean#L55) constructs a polynomially bounded representative of the logarithmic derivative. [`Wire.Same.log`](./WireContinuity.lean#L34) allows equivalent representatives at a vertex. [`Compatible.derivative`](./DerivedFamily.lean#L14) applies the row and column estimates to show that the resulting family is compatible.
 
+### Commutation with the positive square root
+
+For $A=XX^*$, [`log_root_bound`](./LogRootBound.lean#L30) and [`ip_double`](./CommutatorTrace.lean#L13) give the dimension-independent [`root_trace`](./RootTrace.lean#L27) inequality
+
+$
+4\|[A^{1/2},M]\|_{\mathrm{HS}}^2
+\le \operatorname{Re}\operatorname{Tr}\bigl(A[[\log A,M],M^*]\bigr).
+$
+
+[`Central.root_left`](./CentralRoots.lean#L32) and [`Central.root_right`](./CentralRoots.lean#L42) apply the compatible derivative to a central action whose adjoint also has a central representative. The opposite directions of a link supply this pair by [`Bridge.source_adj_L`](./BridgeLog.lean#L31) and [`Bridge.source_adj_R`](./BridgeLog.lean#L40). [`Regulation.Samples.row_root`](./LocalRoot.lean#L29) and [`Regulation.Samples.col_root`](./LocalRoot.lean#L48) conclude that the positive square root at each endpoint commutes, up to rapidly vanishing Hilbert–Schmidt error, with the log difference on that link.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

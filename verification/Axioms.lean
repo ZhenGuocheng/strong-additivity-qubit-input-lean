@@ -342,3 +342,18 @@ run_cmd do
 #check SquareFrame.cut_error
 #check Wire.derivative_truncate
 #check Regulation.Samples.Compatible.derivative
+
+#print axioms log_root_bound
+#print axioms ip_double
+#print axioms root_trace
+#print axioms root_seq
+#print axioms Bridge.source_adj_L
+#print axioms Bridge.source_adj_R
+#print axioms Regulation.Samples.Central.root_left
+#print axioms Regulation.Samples.Central.root_right
+#print axioms Regulation.Samples.row_root
+#print axioms Regulation.Samples.col_root
+#check root_trace
+#check Regulation.Samples.Central.root_left
+#check Regulation.Samples.row_root
+#check Regulation.Samples.col_root
