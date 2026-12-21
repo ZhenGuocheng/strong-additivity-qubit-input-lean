@@ -1,2 +1,2 @@
-import StrongAdditivity.Witness
-import StrongAdditivity.Choi
+import StrongAdditivity.Counterexamples
+import StrongAdditivity.Capacity

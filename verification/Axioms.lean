@@ -49,3 +49,19 @@ run_cmd do
 #check low_output_minimum
 #print TwoBlockEstimate
 #print UpperTwoPure
+
+#print axioms compress_witness
+#print axioms qubit_iff_schmidt_two
+#print axioms failure_dimensions
+#print axioms failure_choi
+#print axioms EC_limit
+#print axioms EC_correlated_eligible
+#print axioms EC_eligible
+#print axioms chi_attained
+#print axioms chi_superadd
+#print axioms capacity_limit
+#print axioms qubit_communication
+#print axioms low_output_communication
+#check failure_choi
+#check EC_correlated
+#check StrongChannel.communication

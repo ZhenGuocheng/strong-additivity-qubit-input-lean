@@ -41,6 +41,15 @@ All names below are in `StrongAdditivity`. Each link opens the proof.
 | Pure-output ranks on an arbitrary input subspace | [`upperRank_image_iff`](./Criteria.lean#L90) |
 | Pure output as a compression of the Choi matrix | [`output_is_choi_slice`](./Choi.lean#L21) |
 
+| Witnesses and asymptotic formulas | Lean declaration |
+| --- | --- |
+| Compression onto both Schmidt supports preserves the output | [`compress_witness`](./Compression.lean#L60) |
+| Testing equal input dimensions at most two is equivalent to testing Schmidt rank at most two | [`qubit_iff_schmidt_two`](./Counterexamples.lean#L16) |
+| Subadditivity of the block formation entropy and existence of its rate | [`blockEF_subadditive`](./Powers.lean#L96), [`EC_limit`](./Powers.lean#L105) |
+| Pure ensembles attain both the fixed-average and global Holevo optima | [`fixed_attained`](./Holevo.lean#L39), [`chi_attained`](./Holevo.lean#L81) |
+| Product lower bound on Holevo information | [`chi_superadd`](./ChiAdditivity.lean#L34) |
+| Operational classical capacity equals the regularized Holevo information in nats | [`capacity_limit`](./Capacity.lean#L26) |
+
 ## Proof of the reduction for a qubit input
 
 1. [`rank_expansion`](./Expansion.lean#L107) writes a pure input in an orthonormal frame with as many columns as the rank of the marginal. [`EF_le_retained`](./Branches.lean#L108) identifies the mean entanglement after measuring in this frame as an upper bound on the second roof.
@@ -59,8 +68,20 @@ All names below are in `StrongAdditivity`. Each link opens the proof.
 | Corollary 2, qubit input | [`qubit_minimum_of_scalar`](./Channels.lean#L85) | A |
 | Corollary 2, pure-output rank at most two | [`low_output_minimum`](./Channels.lean#L90) | B |
 | Necessary conditions on the two Schmidt supports | [`necessary_pure`](./Witness.lean#L45), [`dimensions_of_high_rank`](./Choi.lean#L44) | A, B |
+| Input, output and environment dimensions in any violating dilation | [`failure_dimensions`](./Counterexamples.lean#L44) | A, B |
+| Choi ranks at least three | [`failure_choi`](./Counterexamples.lean#L51) | B |
 | Necessary Schmidt number for mixed inputs | [`necessary_mixed`](./Witness.lean#L81) | A |
 | Corollary 3 for rank-two states | [`EF_add_rank_two_of_scalar`](./RankTwo.lean#L46) | A |
+| Corollary 4, single-copy formula for rank-two states | [`EC_rank_two`](./EntanglementCost.lean#L60) | A |
+| Corollary 4, product and correlated states | [`EC_eligible`](./EntanglementCost.lean#L64), [`EC_correlated_eligible`](./EntanglementCost.lean#L69) | A, B for the disjunction |
 | Corollary 5 at a fixed average, with the mutual-information correction | [`fixedChi_on_support`](./Channels.lean#L97) | A, B for the disjunction |
+| Corollary 5, all three communication equalities for a qubit input | [`qubit_communication`](./Capacity.lean#L102) | A |
+| Corollary 5, pure-output rank at most two | [`low_output_communication`](./Capacity.lean#L108) | B |
+
+## Asymptotic statements
+
+The finite-copy proofs [`peel_many`](./Peeling.lean#L72) and [`StrongChannel.blockChi_add_tail`](./Capacity.lean#L49) allow an arbitrary extra factor. They apply the single-copy hypothesis to one factor at a time. No rank bound is needed on a tensor power.
+
+[`EC`](./Powers.lean#L103) denotes the regularized entanglement of formation. The operational identification with LOCC preparation cost (Hayden, Horodecki and Terhal) is outside this project. [`capacity`](./Capacity.lean#L22) uses Lean-QIT's operational definition of unassisted classical capacity. The [HSW theorem](https://github.com/QuAIR/Lean-QIT/blob/8a931d4bda61ba503cfc0728704cfef5dedf2cff/QIT/Coding/Classical/HSWLimit.lean#L524) supplies the coding theorem and converse. The conversion from bits to nats multiplies by $\log 2$.
 
 [Build and verification commands](../README.md#verification) · [Inspect assumptions](../verification/Axioms.lean)
