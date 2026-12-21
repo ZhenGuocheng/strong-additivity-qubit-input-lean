@@ -171,3 +171,23 @@ run_cmd do
 #print axioms choose_band_cutoff
 #check rapid_of_band
 #check band_of_finite
+
+#print axioms phaseComm_bound
+#print axioms compression_test
+#print axioms quadratic_loss
+#print axioms PhaseBound.band
+#print axioms rapid_of_phase
+#print axioms LowerCurve.of_deriv
+#print axioms quadratic_g
+#print axioms mixGain_variation
+#print axioms linkPenalty_variation
+#print axioms rapid_of_link
+#print axioms g_increment
+#print axioms g_convex
+#print axioms g_tensor
+#print axioms linkPenalty_le
+#print axioms phase_preserves
+#print axioms phase_base
+#check rapid_of_link
+#check linkPenalty_variation
+#check phase_base

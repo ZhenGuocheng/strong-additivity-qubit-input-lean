@@ -7,3 +7,5 @@ import StrongAdditivity.BlockTaylor
 import StrongAdditivity.TraceTaylor
 import StrongAdditivity.HessianGap
 import StrongAdditivity.FiniteBands
+import StrongAdditivity.MixBounds
+import StrongAdditivity.PhaseBase

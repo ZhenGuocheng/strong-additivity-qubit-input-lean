@@ -97,6 +97,16 @@ For positive definite $X$ and positive semidefinite $E$, [`BandControl`](./BandP
 
 [`green_direction`](./PencilGap.lean#L56) tests the resolvent difference on positive eigendirections of the pencil. The recurrence [`excess_step`](./TraceTail.lean#L31) then gives [`rapid_of_band`](./BandTail.lean#L62). For every $r>0$ there is a dimension-independent $B$ such that $\operatorname{Tr}(p^n E-X)_+\le B r^n\operatorname{Tr}E$ for every $n$ under the band hypothesis.
 
+### Finite penalties and phase variations
+
+[`linkPenalty`](./LinkPenalty.lean#L14) uses both orders of a pair of Gram matrices and a finite sum of scales $p^k$ with weights $q^{-k}$. [`g_increment`](./EntropyOrder.lean#L72) and [`g_convex`](./EntropyOrder.lean#L45) apply on the closed positive cone. They yield nonnegativity, monotonicity in the cutoff and [`linkPenalty_le`](./MixBounds.lean#L59), a uniform upper bound for $\sqrt p<q<1$.
+
+[`LowerCurve`](./LowerCurve.lean#L13) records a lower bound on the symmetric second difference. [`quadratic_g`](./QuadraticEntropy.lean#L45) computes the second variation along a positive definite quadratic pencil. Combining [`mixGain_variation`](./MixVariation.lean#L41) over the scales gives [`linkPenalty_variation`](./LinkPenalty.lean#L75).
+
+For $Y\mapsto Y(I+itP)$ with $P=P^*$, [`phase_left`](./PhaseGram.lean#L32) and [`phase_preserves`](./PhaseGram.lean#L72) preserve a fixed positive lower bound on both Gram matrices. [`phase_base`](./PhaseBase.lean#L47) bounds the loss from the full matrix and the varied block under the stated lower bound on the full Gram matrix. The argument allows the latter to have a kernel.
+
+[`PhaseBound`](./PhaseBand.lean#L15) expresses the second variation inequality for the gradient on one link. [`quadratic_loss`](./BandQuadratic.lean#L64) controls the commutator term on a band. [`PhaseBound.band`](./PhaseBand.lean#L20) then tests the top eigenvalue of the compression. [`rapid_of_link`](./LinkPenalty.lean#L87) gives the uniform trace-tail estimate under this variation inequality and the finite cutoff condition.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |
