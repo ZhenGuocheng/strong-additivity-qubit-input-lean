@@ -22,3 +22,4 @@ import StrongAdditivity.ProbeLinks
 import StrongAdditivity.Central
 import StrongAdditivity.SingleCycle
 import StrongAdditivity.FamilyLinks
+import StrongAdditivity.DerivedFamily

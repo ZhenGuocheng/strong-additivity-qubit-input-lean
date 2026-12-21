@@ -325,3 +325,20 @@ run_cmd do
 #check Regulation.Samples.Compatible.probe
 #check Regulation.Samples.Compatible.row_log
 #check Regulation.Samples.Compatible.col_log
+
+#print axioms binMask_norm
+#print axioms gap_of_bins
+#print axioms log_gap_tail
+#print axioms logMask_norm
+#print axioms transport_moment
+#print axioms SquareFrame.cut_map
+#print axioms SquareFrame.cut_error
+#print axioms DecayScale.exp_fast
+#print axioms Wire.derivative_truncate
+#print axioms Wire.Same.log
+#print axioms Regulation.Samples.derived
+#print axioms Regulation.Samples.Compatible.derivative
+#check logMask_norm
+#check SquareFrame.cut_error
+#check Wire.derivative_truncate
+#check Regulation.Samples.Compatible.derivative

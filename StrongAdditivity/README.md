@@ -171,6 +171,14 @@ A [`Wire`](./Intertwiner.lean#L12) from $X$ to $Y$ consists of two polynomially 
 
 [`Compatible.probe`](./FamilyProbe.lean#L34) chooses representatives with exact agreement on each row or column while keeping the prescribed root values. The two logarithmic estimates [`Compatible.row_log`](./FamilyLinks.lean#L35) and [`Compatible.col_log`](./FamilyLinks.lean#L43) therefore apply to every compatible family.
 
+### Logarithmic derivatives and compatibility
+
+In the [`SquareFrame`](./SquareFrame.lean#L14) of each invertible block, partition the logarithms of the squared singular values into intervals of width $t$. [`binMask_norm`](./MaskNorm.lean#L27) gives operator norm contraction for matched bins. [`logMask_norm`](./LogMask.lean#L61) bounds multiplication by the log difference on equal and neighboring bins by $9t$. The common entrywise rule [`SquareFrame.cut_map`](./MaskedDirection.lean#L50) preserves the exact identity $LX=YR$ on both sides.
+
+[`transport_moment`](./MixedMoment.lean#L46) controls the discarded entries in terms of the two operator norms and the two Hilbert–Schmidt masses. [`SquareFrame.cut_error`](./MaskedError.lean#L45) supplies the factor $8\exp(-t/2)$ for the squared error. At reciprocal comparison scale this is rapidly decreasing by [`DecayScale.exp_fast`](./ScaleExponential.lean#L18).
+
+[`Wire.derivative_truncate`](./WireDerivative.lean#L55) constructs a polynomially bounded representative of the logarithmic derivative. [`Wire.Same.log`](./WireContinuity.lean#L34) allows equivalent representatives at a vertex. [`Compatible.derivative`](./DerivedFamily.lean#L14) applies the row and column estimates to show that the resulting family is compatible.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |
