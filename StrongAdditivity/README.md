@@ -201,6 +201,20 @@ $$
 
 The bound on the right is independent of the matrix size. [`LogBound.comm_weighted`](./WeightedStep.lean#L12) controls the error when the exponential passes through an action under a weight. For polar decompositions $X_i=H_iU_i$, the left change of coordinates from $i$ to $k$ is the identity along rows and $U_kU_i^*$ along columns. [`Compatible.unit_col`](./ColumnTransport.lean#L15) verifies the column case. [`UnitTransport.central`](./UnitTransport.lean#L49) transports central actions along arbitrary paths. [`UnitTransport.loop`](./UnitTransport.lean#L53) proves that the action of a closed path is itself central.
 
+### A common weight for the entire cycle
+
+Fix a vertex $o$ and put $H=(X_oX_o^*)^{1/2}$. [`Paired`](./PairedAction.lean#L14) records central representatives of both an action and its adjoint, with estimates under the same weight. [`Paired.transport`](./PairedTransport.lean#L19) preserves this property. The two orientations of a column link require a change of side, verified by [`Wire.polar_same`](./PolarAction.lean#L31). The resulting generators include the logarithmic differences of both types of links and the unitaries around closed paths.
+
+Adjoin the exponentials of the bounded logarithmic differences and take finite sums, scalar multiples and products. [`Generated.adj`](./PathAlgebra.lean#L25), [`Generated.controlled`](./PathAlgebra.lean#L43) and [`Generated.comm`](./PathAlgebra.lean#L63) show that this algebra is closed under adjoints, its elements have polynomially bounded operator norm, and $[H,M]$ and $[M,N]H$ decay rapidly in Hilbert–Schmidt norm. [`RootPath.step`](./RootPath.lean#L24) propagates a product representation along a path from $o$.
+
+Choose a common left unitary $L_i$ on each matched row and a common right unitary $R_i$ on each matched column. [`Hypotheses.path_image`](./PathImage.lean#L40) gives elements $M_i$ of the algebra such that
+
+$$
+\|L_i^* X_i R_i-M_i H\|_{\mathrm{HS}}
+$$
+
+decays faster than every fixed power of the scale. The discrepancy between the two choices of paths is absorbed into $M_i$ using the central action of a closed path.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

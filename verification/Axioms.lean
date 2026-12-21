@@ -371,3 +371,17 @@ run_cmd do
 #check LogLink.step
 #check Regulation.Samples.Compatible.unit_col
 #check Regulation.Samples.UnitTransport.loop
+
+#print axioms Regulation.Samples.Paired.root
+#print axioms Regulation.Samples.Paired.comm
+#print axioms Regulation.Samples.Paired.transport
+#print axioms Regulation.Samples.Hypotheses.row_pair
+#print axioms Regulation.Samples.Hypotheses.col_pair
+#print axioms Regulation.Samples.Generated.controlled
+#print axioms Regulation.Samples.Generated.comm
+#print axioms Regulation.Samples.RootPath.step
+#print axioms Regulation.Samples.Hypotheses.reach
+#print axioms Regulation.Samples.Hypotheses.path_image
+#check Regulation.Samples.Paired.comm
+#check Regulation.Samples.Generated.comm
+#check Regulation.Samples.Hypotheses.path_image
