@@ -91,8 +91,18 @@ $
 | Splitting the paired edges preserves the average conditional entanglement | [`EdgeWeights.split_retained`](./EdgeSplit.lean#L66) |
 | A comparison of all power traces of the complements orders the entropies | [`entropy_of_moments`](./PowerComparison.lean#L92) |
 | The alternating signs minimize the entropy at prescribed moduli, including zero coordinates | [`triangle_comparison`](./EntryComparison.lean#L91), [`signed_phase_minimum`](./OptimalPhase.lean#L10) |
+| Concavity of the gain on the closed six-coordinate probability simplex | [`gain_concave`](./SixJensen.lean#L19), [`six_concavity`](./SixJensen.lean#L29) |
 
-[`scaled_from_comparisons`](./OptimalPhase.lean#L16) reduces the scaled skew-symmetric case to [`SixBlockEstimate`](./SixReduction.lean#L13) and [`SixConcavity`](./SixReduction.lean#L24). The reduction uses [`diagonal_ensemble`](./DiagonalTests.lean#L57) to turn the scalar comparison for arbitrary diagonal costs into an ensemble with the prescribed probabilities.
+[`scaled_of_blocks`](./SixJensen.lean#L41) reduces the scaled skew-symmetric case to [`SixBlockEstimate`](./SixReduction.lean#L13), the scalar comparison in Lemma S1(ii). The reduction uses [`diagonal_ensemble`](./DiagonalTests.lean#L57) to turn the comparison for arbitrary diagonal costs into an ensemble with the prescribed probabilities.
+
+### Proof of concavity
+
+For $X$ with the prescribed signs and square-root amplitudes, put $F_\varepsilon(X)=g(XX^*+\varepsilon I)$. The regularization allows singular $X$. At a point on an open probability segment, let $G$ be the amplitude velocity. A second curve changes only the phases, has velocity $iG$ and has the same acceleration. Both Gram matrices therefore have the same second derivative. The phase curve has a maximum of $F_\varepsilon$ by [`shifted_phase`](./ShiftedState.lean#L52).
+
+* [`deriv_cfc_positive`](./DividedDifferences.lean#L65) differentiates a matrix function using continuous divided differences, including repeated eigenvalues. [`deriv_g_velocity`](./TraceDerivative.lean#L71) applies this formula to the entropy derivative.
+* In a spectral basis for $XX^*+\varepsilon I$ with eigenvalues $a_i$, put $M=GX^*$ in the same basis. The difference of the squared entries of the two Gram velocities is $4\operatorname{Re}(M_{ij}M_{ji})$. [`log_diff_bounds`](./LogMean.lean#L35) bounds the logarithmic divided difference by $1/\sqrt{a_i a_j}$. [`spectral_young`](./LogYoung.lean#L22) and [`spectralEnergy_le`](./SpectralProjection.lean#L70) give the summed bound $4\lVert G\rVert_2^2$ in Hilbert–Schmidt norm.
+* [`compare_curves`](./CurveComparison.lean#L16) and [`FaceMotion.energy`](./RadialCurve.lean#L64) identify the upper bound with the curvature of the negative Shannon entropy. Coordinates vanishing along an entire segment contribute zero.
+* [`segment_concave`](./GainCurvature.lean#L65) proves concavity on each closed segment for $\varepsilon>0$. [`continuous_gainAt`](./Gain.lean#L44) allows passage to the limit at $\varepsilon=0$.
 
 ## Main results with explicit hypotheses
 

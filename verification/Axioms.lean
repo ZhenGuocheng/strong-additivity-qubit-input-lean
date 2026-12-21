@@ -93,3 +93,16 @@ run_cmd do
 #check scaled_from_comparisons
 #print SixBlockEstimate
 #print SixConcavity
+
+#print axioms deriv_cfc_positive
+#print axioms deriv_g_velocity
+#print axioms log_diff_bounds
+#print axioms spectralEnergy_le
+#print axioms gram_hessian_le
+#print axioms compare_curves
+#print axioms shifted_phase
+#print axioms segment_concave
+#print axioms six_concavity
+#print axioms scaled_of_blocks
+#check gain_concave
+#check scaled_of_blocks
