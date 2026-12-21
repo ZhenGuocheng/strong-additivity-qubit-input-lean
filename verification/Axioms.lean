@@ -1,0 +1,38 @@
+import StrongAdditivity
+import Lean.Util.CollectAxioms
+
+/-!
+Audit every imported declaration belonging to this project, including auxiliary
+definitions. A theorem with explicit hypotheses still has those hypotheses,
+even if its only foundational axioms are the three standard ones.
+-/
+
+open Lean StrongAdditivity
+
+set_option maxHeartbeats 4000000 in
+run_cmd do
+  let env ← getEnv
+  let allowed := #[`propext, `Classical.choice, `Quot.sound]
+  let mut decls : Nat := 0
+  let mut proofs : Nat := 0
+  let mut files : Nat := 0
+  for mod in env.header.moduleNames, data in env.header.moduleData do
+    unless (`StrongAdditivity).isPrefixOf mod do continue
+    files := files + 1
+    for c in data.constants do
+      decls := decls + 1
+      if c.isTheorem && !c.name.isInternal then proofs := proofs + 1
+      for ax in ← collectAxioms c.name do
+        unless allowed.contains ax do
+          throwError "Unexpected axiom {ax} in {c.name} ({mod})"
+  if proofs == 0 then throwError "No project theorems found"
+  logInfo m!"Checked {decls} declarations in {files} modules, including {proofs} named theorems."
+
+#print axioms entropy_spectral
+#print axioms roof_attained
+#print axioms EF_le_of_tests
+#print axioms strong_of_pure
+#print axioms EF_subadditive
+#print axioms EF_add_of_strong
+#check strong_of_pure
+#check EF_add_of_strong

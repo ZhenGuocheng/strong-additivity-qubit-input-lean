@@ -1,0 +1,11 @@
+.lake/
+.tmp/
+*.olean
+*.olean.*
+*.ilean
+*.trace
+*.ir
+*.c
+.DS_Store
+__pycache__/
+.venv/

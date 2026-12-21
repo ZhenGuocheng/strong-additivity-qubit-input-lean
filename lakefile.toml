@@ -1,0 +1,12 @@
+name = "StrongAdditivity"
+version = "0.1.0"
+defaultTargets = ["StrongAdditivity"]
+
+[[require]]
+name = "QIT"
+git = "https://github.com/QuAIR/Lean-QIT.git"
+rev = "8a931d4bda61ba503cfc0728704cfef5dedf2cff"
+
+[[lean_lib]]
+name = "StrongAdditivity"
+moreLeanArgs = ["-DautoImplicit=false"]
