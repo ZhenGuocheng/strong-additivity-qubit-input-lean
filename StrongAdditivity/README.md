@@ -125,6 +125,14 @@ For $Y\mapsto Y(I+itP)$ with $P=P^*$, [`phase_left`](./PhaseGram.lean#L32) and [
 
 [`near_diagonal_upper`](./ShiftedCost.lean#L45) works with diagonal approximants of arbitrary mass. [`Regulation.remove_penalty`](./DiagonalLimit.lean#L48) takes the penalty weight to zero under [`Regulation.Approximable`](./DiagonalLimit.lean#L14), which requires near-optimal tuples at arbitrarily small distance from diagonal tuples. [`twoBlock_of_cycle`](./ScalarCycles.lean#L40) and [`sixBlock_of_cycle`](./ScalarCycles.lean#L44) reduce the two parts of Lemma S1 to [`PairApprox`](./ScalarCycles.lean#L32) and [`HexagonApprox`](./ScalarCycles.lean#L37), respectively. Both approximation statements remain open.
 
+### First variation at a variable cutoff
+
+[`Regulation.samples_exist`](./Samples.lean#L35) selects a sequence with invertible blocks and a comparison scale $x_j$ tending to zero. The gap and mass error are bounded by $x_j^j$. [`DecayScale.Fast`](./DecayScale.lean#L19) means eventual domination by every fixed positive power of this scale. [`DecayScale.Moderate`](./DecayScale.lean#L22) allows a fixed inverse power.
+
+[`Regulation.score_tail`](./PenaltyTail.lean#L65) controls the loss at another cutoff by a multiple of $(\sqrt p/q)^N$. [`Regulation.Samples.adaptive_power`](./Adaptive.lean#L57) chooses the cutoff after a rapidly decaying error is specified. [`Regulation.approximable_of_samples`](./SampleLimit.lean#L57) reduces diagonal approximation to the corresponding limit along the selected sequences.
+
+[`rowLink_gain`](./RowGain.lean#L21) rewrites a horizontal mixing term as a gain and a scalar quadratic correction. [`Regulation.split_score`](./ScaleScore.lean#L51) includes both orientations and the original coefficient map. [`Regulation.first_abs`](./FirstVariation.lean#L69) bounds the first variation in absolute value using the two opposite directions. Under $p\leq q^{128}$, [`Regulation.Samples.first_rate`](./FirstRate.lean#L34) uses the step $q^{32N}$. [`Regulation.Samples.stationary`](./Stationary.lean#L35) proves rapid decay for every sequence of directions of polynomially bounded total squared norm.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

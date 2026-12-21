@@ -221,3 +221,18 @@ run_cmd do
 #check Regulation.comparable_approx
 #check twoBlock_of_cycle
 #check sixBlock_of_cycle
+
+#print axioms Regulation.samples_exist
+#print axioms Regulation.Samples.fast_gap
+#print axioms Regulation.score_tail
+#print axioms Regulation.Samples.fast_cutoff
+#print axioms Regulation.approximable_of_samples
+#print axioms rowLink_gain
+#print axioms Regulation.penalty_split
+#print axioms Regulation.split_score
+#print axioms Regulation.total_weight_le
+#print axioms Regulation.first_abs
+#print axioms Regulation.Samples.adaptive_power
+#print axioms Regulation.Samples.first_rate
+#print axioms Regulation.Samples.stationary
+#check Regulation.Samples.stationary
