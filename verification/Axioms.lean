@@ -749,3 +749,42 @@ run_cmd do
 #check IntegralProbe.split
 #check IntegralProbe.truncations
 #check IntegralProbe.test_fast
+#print axioms IntegralProbe.tests_exist
+#print axioms IntegralProbe.Tests.extract_fast
+#print axioms IntegralProbe.Tests.row_comm
+#print axioms IntegralProbe.Tests.col_comm
+#print axioms IntegralProbe.Maximizing.logs
+#print axioms IntegralProbe.Maximizing.transport
+#print axioms IntegralProbe.Maximizing.uniform_transport
+#print axioms IntegralProbe.prescribed
+#print axioms IntegralProbe.row_respects
+#print axioms IntegralProbe.col_respects
+#print axioms IntegralProbe.doubled_comm
+#print axioms IntegralProbe.defect_eq
+#print axioms IntegralProbe.row_square
+#print axioms IntegralProbe.col_square
+#print axioms IntegralProbe.continuous_logLeft
+#print axioms IntegralProbe.continuous_rowSquare
+#print axioms IntegralProbe.continuous_colSquare
+#print axioms IntegralProbe.defect_integrable
+#print axioms IntegralProbe.finite_row
+#print axioms IntegralProbe.finite_col
+#print axioms IntegralProbe.integral_bound
+#print axioms IntegralProbe.Tests.row_integral
+#print axioms IntegralProbe.Tests.col_integral
+#print axioms IntegralProbe.Maximizing.probe
+#print axioms IntegralProbe.Maximizing.uniform_probe
+#print axioms IntegralProbe.average_change
+#print axioms IntegralProbe.adjusted_change
+#print axioms IntegralProbe.Repair.value_change
+#print axioms IntegralProbe.Repair.maximizing
+#print axioms IntegralProbe.Repair.probe
+#print axioms IntegralProbe.Repair.uniform_probe
+#print axioms IntegralProbe.Repair.uniform_transport
+#check IntegralProbe.defect
+#check IntegralProbe.Maximizing.probe
+#check IntegralProbe.Maximizing.uniform_probe
+#check IntegralProbe.Maximizing.uniform_transport
+#check IntegralProbe.Repair.probe
+#check IntegralProbe.Repair.uniform_probe
+#check IntegralProbe.Repair.uniform_transport
