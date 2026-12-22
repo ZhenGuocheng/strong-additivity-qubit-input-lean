@@ -1307,3 +1307,81 @@ run_cmd do
 #check LogPartition.ZV
 #check LogPartition.normal
 #check LogPartition.family
+#print axioms midpoint_error
+#print axioms midpoint_norm
+#print axioms grid_fixed
+#print axioms midpoint_fixed
+#print axioms CentralFamily.pinch
+#print axioms CentralFamily.refine_grid
+#print axioms Midpoints.step
+#print axioms CentralFamily.process
+#print axioms CentralFamily.successive
+#print axioms Midpoints.all_error
+#print axioms Midpoints.op_bound
+#print axioms Midpoints.weight_error
+#print axioms Midpoints.joint
+#print axioms DecayScale.large_lower
+#print axioms DecayScale.large_pos
+#print axioms DecayScale.large_sq
+#print axioms DecayScale.spacing_pos
+#print axioms DecayScale.spacing_le
+#print axioms DecayScale.inv_spacing
+#print axioms DecayScale.spacing_limit
+#print axioms DecayScale.spacing_cancel
+#print axioms DecayScale.spacing_product_limit
+#print axioms DecayScale.common_degree
+#print axioms DecayScale.Near.vanishing
+#print axioms VanishingHS.symm
+#print axioms VanishingHS.trans
+#print axioms VanishingHS.add
+#print axioms VanishingHS.smul
+#print axioms VanishingHS.frame
+#print axioms small_factor
+#print axioms rounded_product_bound
+#print axioms midpoint_limit
+#print axioms product_limit
+#print axioms Midpoints.vanishing
+#print axioms Midpoints.products
+#print axioms CentralFamily.common_basis
+#print axioms assemble_diag
+#print axioms assemble_pin
+#print axioms assemble_single
+#print axioms assemble_product
+#print axioms LogPartition.scaled_edge
+#print axioms LogPartition.scaled_close
+#print axioms LogPartition.diagonalize
+#print axioms Regulation.Samples.TreeFrame.diagonal_edges
+#print axioms Regulation.Samples.diagonal_gauge
+#print axioms IntegralProbe.diagonal_row
+#print axioms IntegralProbe.diagonal_mixing
+#print axioms IntegralProbe.direct_side
+#print axioms IntegralProbe.direct_penalty
+#print axioms IntegralProbe.direct_unscaled
+#print axioms IntegralProbe.direct_iterated
+#print axioms IntegralProbe.direct_pair
+#print axioms IntegralProbe.direct_objective
+#print axioms IntegralProbe.one_mass
+#print axioms IntegralProbe.scalar_upper
+#print axioms IntegralProbe.direct_upper
+#print axioms IntegralProbe.scalar_le_best
+#print axioms IntegralProbe.changeTail_limit
+#print axioms IntegralProbe.change_estimate
+#print axioms IntegralProbe.mass_convergence
+#print axioms IntegralProbe.objective_convergence
+#print axioms IntegralProbe.gauge_objective
+#print axioms IntegralProbe.Repair.limits
+#print axioms IntegralProbe.Repair.changed
+#print axioms IntegralProbe.Repair.le_scalar
+#print axioms IntegralProbe.best_eq_fixed
+#check CentralFamily.successive
+#check Midpoints.joint
+#check CentralFamily.common_basis
+#check LogPartition.diagonalize
+#check Regulation.Samples.TreeFrame.diagonal_edges
+#check Regulation.Samples.diagonal_gauge
+#check IntegralProbe.direct_objective
+#check IntegralProbe.direct_upper
+#check IntegralProbe.change_estimate
+#check IntegralProbe.objective_convergence
+#check IntegralProbe.Repair.le_scalar
+#check IntegralProbe.best_eq_fixed
