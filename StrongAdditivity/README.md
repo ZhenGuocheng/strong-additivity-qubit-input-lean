@@ -365,6 +365,24 @@ The statements below instantiate the analytic estimates inside their proofs. The
 * [`rank_one_input_product`](./ChannelInterpretation.lean#L29) and [`rank_one_input_exact`](./ChannelInterpretation.lean#L57) give the product structure and equality at a rank-one input marginal.
 * For the two matrix units in [`two_label_matrices`](./RelativeEntropyExample.lean#L72), both marginals have zero entanglement of formation. [`log_two_gain`](./RelativeEntropyExample.lean#L82) computes the full $\log 2$ correction. [`copied_example`](./RelativeEntropyExample.lean#L58) proves the same identity with $\log n$ for $n$ equally weighted labels.
 
+## Qutrit examples
+
+The two states are normalized projections onto the ranges of [`first`](./QutritFrames.lean#L50) and [`second`](./QutritFrames.lean#L52). The columns are indexed from zero. The second frame orders its columns as $K_{12},K_{13},K_{23}$.
+
+| Property | Identity and upper triangular matrix | Scaled alternating matrices |
+| --- | --- | --- |
+| Orthonormality | [`first_orthogonal`](./QutritFrames.lean#L37) | [`second_orthogonal`](./QutritFrames.lean#L44) |
+| Joint rank and maximum Schmidt rank | $(2,3)$ in [`first_pair`](./QutritIndependence.lean#L79) | $(3,2)$ in [`second_pair`](./QutritIndependence.lean#L88) |
+| Both local supports are full | [`first_local`](./QutritIndependence.lean#L29) | [`second_local`](./QutritIndependence.lean#L63) |
+| Negative partial transposes | [`schur_diagonals`](./FirstNPT.lean#L36), [`first_npt`](./FirstNPT.lean#L76) | [`second_minor`](./SecondNPT.lean#L30), [`second_complement_minor`](./SecondNPT.lean#L38) |
+| Neither channel is entanglement breaking | [`first_not_breaking`](./FirstNPT.lean#L85) | [`second_not_breaking`](./SecondNPT.lean#L66) |
+| Full trace norm on a pair of environment outputs | $(1+\sqrt{5})/3$ in [`first_distance`](./QutritNoise.lean#L39) | $9/5$ in [`second_distance`](./QutritNoise.lean#L56) |
+
+* [`independence`](./QutritIndependence.lean#L97) proves the two strict separations. [`second_space`](./QutritSpaces.lean#L34) identifies the whole second image as the scaled alternating space. Its nonzero members have [`constant_rank`](./QutritSpaces.lean#L47). A three-dimensional row and column space contains a [`cross_rank_one`](./CrossWitness.lean#L24) witness, yielding [`second_no_cross`](./QutritIndependence.lean#L94).
+* Before scaling, [`equal_weights`](./UnfilteredEntropy.lean#L35) and [`unfiltered_entropy`](./UnfilteredEntropy.lean#L53) give the weight $1/2$ for each nonzero squared Schmidt coefficient and entropy $\log 2$. The diagonal entries in [`second_left`](./QutritMarginals.lean#L67) give $h(1/5)$ and $h(1/10)$ for the first two columns after scaling. [`filtered_strict`](./FilteredEntropy.lean#L27) proves strict inequality.
+* [`not_breaking_of_npt`](./BreakingTest.lean#L67) uses a maximally entangled input with an untouched reference. [`entangled_outputs`](./QutritExamples.lean#L33) establishes entanglement of all four normalized Choi outputs. [`first_environment_spectrum`](./QutritNoise.lean#L25) counts the eigenvalues with multiplicity. [`noise_exclusion`](./EnvironmentDiameter.lean#L39) puts each full-input diameter above one.
+* [`minimum_equalities`](./QutritExamples.lean#L18) and [`communication_equalities`](./QutritExamples.lean#L23) apply to every partner channel.
+
 ## Asymptotic statements
 
 The finite-copy proofs [`peel_many`](./Peeling.lean#L72) and [`StrongChannel.blockChi_add_tail`](./Capacity.lean#L49) allow an arbitrary extra factor. They apply the single-copy hypothesis to one factor at a time. No rank bound is needed on a tensor power.

@@ -36,3 +36,4 @@ import StrongAdditivity.TwoRow
 import StrongAdditivity.ChannelInterpretation
 import StrongAdditivity.WitnessResults
 import StrongAdditivity.RelativeEntropyExample
+import StrongAdditivity.QutritExamples

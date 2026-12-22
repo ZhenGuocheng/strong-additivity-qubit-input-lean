@@ -547,3 +547,48 @@ run_cmd do
 #check retained_two_kl
 #check qubit_input_reference
 #check log_two_gain
+#print axioms traceNorm_shift
+#print axioms not_breaking_of_npt
+#print axioms Qutrit.first_orthogonal
+#print axioms Qutrit.second_orthogonal
+#print axioms Qutrit.alternating_rank
+#print axioms Qutrit.scaled_rank
+#print axioms Qutrit.second_space
+#print axioms Qutrit.second_singular
+#print axioms Qutrit.constant_rank
+#print axioms Qutrit.cross_rank_one
+#print axioms Qutrit.first_pair
+#print axioms Qutrit.second_pair
+#print axioms Qutrit.first_local
+#print axioms Qutrit.second_local
+#print axioms Qutrit.independence
+#print axioms Qutrit.second_no_cross
+#print axioms Qutrit.first_strong
+#print axioms Qutrit.second_strong
+#print axioms Qutrit.equal_weights
+#print axioms Qutrit.unfiltered_entropy
+#print axioms Qutrit.ent_12
+#print axioms Qutrit.ent_13
+#print axioms Qutrit.variable_entanglement
+#print axioms Qutrit.schur_diagonals
+#print axioms Qutrit.first_npt
+#print axioms Qutrit.second_minor
+#print axioms Qutrit.second_complement_minor
+#print axioms Qutrit.second_npt
+#print axioms Qutrit.first_not_breaking
+#print axioms Qutrit.second_not_breaking
+#print axioms Qutrit.entangled_outputs
+#print axioms Qutrit.first_environment_spectrum
+#print axioms Qutrit.first_distance
+#print axioms Qutrit.second_distance
+#print axioms Qutrit.noise_exclusion
+#print axioms Qutrit.minimum_equalities
+#print axioms Qutrit.communication_equalities
+#check Qutrit.independence
+#check Qutrit.second_no_cross
+#check Qutrit.variable_entanglement
+#check Qutrit.first_not_breaking
+#check Qutrit.second_not_breaking
+#check Qutrit.first_distance
+#check Qutrit.second_distance
+#check Qutrit.communication_equalities
