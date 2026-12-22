@@ -12,7 +12,7 @@ $$
 
 The argument passes through strong superadditivity of entanglement of formation under two different rank conditions. All entropies here are in nats.
 
-**Formalization status.** [The qubit-input equality](./StrongAdditivity/RankConsequences.lean#L36), [Theorem 1 under (1A)](./StrongAdditivity/RankConsequences.lean#L17) and [both parts of Lemma S1](./StrongAdditivity/CycleClosure.lean#L28) have Lean proofs without additional mathematical hypotheses. The [proof guide](./StrongAdditivity/README.md) lists the corresponding results on entanglement cost and communication. The full upper-Schmidt-rank branch (1B) still depends on the two-row entropy compression inequality.
+**Formalization status.** Lean verifies [both rank conditions in Theorem 1](./StrongAdditivity/TwoRow.lean#L35), [the qubit-input equality](./StrongAdditivity/RankConsequences.lean#L36) and [both parts of Lemma S1](./StrongAdditivity/CycleClosure.lean#L28). The [proof guide](./StrongAdditivity/README.md) describes the reductions and links the results on entanglement cost and communication.
 
 ## Verification
 

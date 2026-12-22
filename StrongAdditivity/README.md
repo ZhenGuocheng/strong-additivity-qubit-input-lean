@@ -299,6 +299,15 @@ The real coordinates in [`Q`](./BlochPlane.lean#L12) are the trace, twice the of
 * [`picture_values`](./QubitSpectrum.lean#L46) and [`spread_order`](./SpreadOrder.lean#L38) compare the spectra after phase alignment. [`scalar_envelope`](./QubitPhases.lean#L79) covers arbitrary complex scalar amplitudes. [`separate_upper`](./EnvelopeSeparation.lean#L35) separates each point above the closed hypograph by a linear bound, and [`priced`](./EnvelopePrice.lean#L29) supplies its six coefficients.
 * [`binary_increment`](./BinaryIncrement.lean#L26) is the resulting two-column inequality for any auxiliary positive semidefinite matrix. [`binary_initial`](./BinaryIncrement.lean#L43) takes zero auxiliary mass. [`binary_stationary`](./BinaryIncrement.lean#L34) applies when the auxiliary and total qubit logarithms have the same off-diagonal entry.
 
+### Arbitrarily many columns
+
+[`all_columns`](./AllColumns.lean#L32) proves compression for two block rows and any finite number of columns. The passage to many columns uses the reduction in [Adesso and Fang, Appendix B](https://arxiv.org/abs/2612.26557), with a local perturbation in three real coordinates.
+
+* For each column, retain its Gram matrix, the real qubit formed from its two block norms, and the within-cell entropy correction. [`defect`](./CompressionDefect.lean#L16) is homogeneous of degree one in the column weights. [`defect_midpoint`](./CompressionDefect.lean#L35) proves convexity at midpoints for fixed qubit data.
+* [`attain`](./SimplexPeak.lean#L48) normalizes a hypothetical violation. If the bound holds on every proper face, [`Peak.independent`](./PeakIndependence.lean#L18) proves injectivity of the linear qubit map. Its three-dimensional codomain leaves at most three columns.
+* In the three-column case, [`log_level`](./KappaFiber.lean#L16) varies the diagonal difference while fixing the trace and the off-diagonal entry of the logarithm. [`cut_level`](./ThreeWeights.lean#L33) rescales the new weights until the remainder lies on a proper face. [`face_remove`](./FaceEstimate.lean#L53) then applies the stationary two-column bound. The remaining weight has strictly smaller mass, which contradicts maximality in [`simplex_bound`](./ThreeReduction.lean#L21).
+* [`defect_nonpos`](./AllColumns.lean#L15) inducts over the number of columns. [`root_entropy`](./RootSpectrum.lean#L40) and [`table_offset`](./VectorTable.lean#L34) identify the two terms of the compressed entropy. [`two_row_compression`](./TwoRow.lean#L13) completes the inequality. Together with the six-block bound it gives [`upper_two_pure`](./TwoRow.lean#L22) and the mixed-state conclusion [`strong_upper_two`](./TwoRow.lean#L29).
+
 ## The three-dimensional skew-symmetric case
 
 | Unconditional result | Lean declaration |
@@ -326,6 +335,8 @@ For $X$ with the prescribed signs and square-root amplitudes, put $F_\varepsilon
 
 | Unconditional result | Lean declaration |
 | --- | --- |
+| Theorem 1, either rank hypothesis | [`strong_eligible`](./TwoRow.lean#L35) |
+| Theorem 1B, including mixed joint states | [`strong_upper_two`](./TwoRow.lean#L29) |
 | Theorem 1A, including mixed joint states | [`strong_rank_two`](./RankConsequences.lean#L17) |
 | Corollary 2 for all qubit-input channels with arbitrary partners | [`qubit_minimum`](./RankConsequences.lean#L36) |
 | Minimum-output lower bound on mixed inputs of Schmidt number at most two | [`schmidt_number_bound`](./RankConsequences.lean#L50) |
@@ -334,9 +345,9 @@ For $X$ with the prescribed signs and square-root amplitudes, put $F_\varepsilon
 | Corollary 5, fixed average and all three communication equalities for a qubit input | [`qubit_fixed`](./RankConsequences.lean#L40), [`qubit_capacity`](./RankConsequences.lean#L45) |
 | Lemma S1 and its matrix formulation | [`two_block`](./CycleClosure.lean#L28), [`six_block`](./CycleClosure.lean#L31), [`two_block_matrix`](./CycleClosure.lean#L33) |
 
-### Results depending on the two-row estimate
+### Consequences of the upper-rank bound
 
-[`UpperTwoPure`](./Criteria.lean#L41) is the remaining pure-state problem for (1B). [`upper_of_two_rows`](./RankConsequences.lean#L59) reduces it to [`TwoRowCompression`](./SmallReduction.lean#L12). In the following implications the two-block hypothesis, where present, is supplied by [`two_block`](./CycleClosure.lean#L28).
+The pure-state estimate [`upper_two_pure`](./TwoRow.lean#L22) and [`two_block`](./CycleClosure.lean#L28) supply the two reduction hypotheses in the following lemmas.
 
 | Consequence of (1B) | Lean implication |
 | --- | --- |

@@ -481,3 +481,23 @@ run_cmd do
 #check Bloch.binary_increment
 #check Bloch.binary_initial
 #check Bloch.binary_stationary
+#print axioms Columns.Peak.independent
+#print axioms Columns.cut_level
+#print axioms Columns.simplex_bound
+#print axioms Columns.defect_midpoint
+#print axioms Columns.face_remove
+#print axioms Columns.defect_nonpos
+#print axioms Columns.all_columns
+#print axioms Columns.table_entropy
+#print axioms two_row_compression
+#print axioms small_pure
+#print axioms upper_two_pure
+#print axioms strong_upper_two
+#print axioms strong_eligible
+#check Columns.all_columns
+#check TwoRowCompression
+#check two_row_compression
+#check UpperTwoPure
+#check upper_two_pure
+#check strong_upper_two
+#check strong_eligible

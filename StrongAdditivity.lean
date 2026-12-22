@@ -32,3 +32,4 @@ import StrongAdditivity.BinaryBound
 import StrongAdditivity.StationaryPath
 import StrongAdditivity.MonotoneSlope
 import StrongAdditivity.BinaryIncrement
+import StrongAdditivity.TwoRow
