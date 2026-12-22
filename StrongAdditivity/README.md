@@ -230,6 +230,15 @@ $$
 
 [`Hypotheses.product_diagonal`](./PathDiagonal.lean#L27) recombines the Hermitian parts. [`Hypotheses.diagonal_limit`](./SampleDiagonal.lean#L29) absorbs the common eigenbasis into both changes of coordinates. [`CycleData.approximation`](./CycleClosure.lean#L9) then yields [`pair_approx`](./CycleClosure.lean#L19) and [`hexagon_approx`](./CycleClosure.lean#L23). Removing the penalty and flags gives [`two_block`](./CycleClosure.lean#L28) and [`six_block`](./CycleClosure.lean#L31) in the original rectangular dimensions.
 
+### Frequency transport on the approximating sequence
+
+The formalization obtains the link estimates first at the level of logarithms. The estimates below recover the entire interval of frequencies for the same sequence. They allow non-Hermitian operators.
+
+* [`LinkActions`](./LinkActions.lean#L19) states the three operator bounds and the approximate intertwining equation. [`compatible`](./LinkActions.lean#L52) converts these assumptions into the exact pairs used in the cycle argument.
+* [`power_diag`](./FrequencyFlow.lean#L38) identifies $A^{it}$ by spectral calculus. [`power_gap`](./FrequencyCommutator.lean#L34) controls the commutator after right multiplication by $A^{1/2}$. The path in [`path_deriv`](./FrequencyPath.lean#L33) interpolates between the exponential of a log difference and the product of the two imaginary powers. [`interval_bound`](./FrequencyBound.lean#L45) estimates the discrepancy independently of the block size.
+* [`link_transport`](./FrequencyTransfer.lean#L59) carries the comparison through a weighted action. [`Compatible.row_frequency`](./LinkFrequency.lean#L38) and [`Compatible.col_frequency`](./LinkFrequency.lean#L48) treat the two orientations at every vertex with the appropriate polar change of coordinates.
+* [`propagator_eq`](./ModularTransport.lean#L45) gives $P_{ki}(t)=A_k^{it}V_{ki}A_i^{-it}$. [`propagator_unit`](./ModularTransport.lean#L49) and [`propagator_reverse`](./ModularTransport.lean#L57) give unitarity and reversal. [`uniform_transport`](./UniformTransport.lean#L48) quantifies over every link, source vertex and $|t|\le b$ after the same cutoff. [`UniformActions.transport`](./UniformTransport.lean#L26) also allows the actions to range over an arbitrary family satisfying common bounds.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

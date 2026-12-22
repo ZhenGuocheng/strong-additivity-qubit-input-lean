@@ -677,3 +677,35 @@ run_cmd do
 #check RankThree.minimum_excess
 #check RankThree.product_decomposition
 #check RankThree.counterexample
+#print axioms Frequency.power_diag
+#print axioms Frequency.flow_unit
+#print axioms Frequency.deriv_flow
+#print axioms Frequency.weighted_gap
+#print axioms Frequency.power_gap
+#print axioms Frequency.flow_gap
+#print axioms Frequency.path_deriv
+#print axioms Frequency.interval_bound
+#print axioms Frequency.waves_weighted
+#print axioms Frequency.relative_diff
+#print axioms Frequency.link_transport
+#print axioms Frequency.powers_polar
+#print axioms Frequency.col_change
+#print axioms Frequency.coord_iff
+#print axioms Regulation.Samples.LinkActions.compatible
+#print axioms Regulation.Samples.UniformActions.choose
+#print axioms Regulation.Samples.Compatible.row_frequency
+#print axioms Regulation.Samples.Compatible.col_frequency
+#print axioms Regulation.Samples.reverse_neighbor
+#print axioms Regulation.Samples.propagator_eq
+#print axioms Regulation.Samples.propagator_unit
+#print axioms Regulation.Samples.propagator_reverse
+#print axioms Regulation.Samples.LinkActions.transport
+#print axioms Regulation.Samples.UniformActions.transport
+#print axioms Regulation.Samples.uniform_transport
+#check Frequency.interval_bound
+#check Regulation.Samples.propagator_eq
+#check Regulation.Samples.propagator_unit
+#check Regulation.Samples.propagator_reverse
+#check Regulation.Samples.LinkActions.transport
+#check Regulation.Samples.UniformActions.transport
+#check Regulation.Samples.uniform_transport
