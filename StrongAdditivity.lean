@@ -37,3 +37,6 @@ import StrongAdditivity.ChannelInterpretation
 import StrongAdditivity.WitnessResults
 import StrongAdditivity.RelativeEntropyExample
 import StrongAdditivity.QutritExamples
+import StrongAdditivity.ExactClassification
+import StrongAdditivity.ModuliCone
+import StrongAdditivity.SignExample

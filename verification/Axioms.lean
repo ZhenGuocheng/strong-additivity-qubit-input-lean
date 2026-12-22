@@ -592,3 +592,36 @@ run_cmd do
 #check Qutrit.first_distance
 #check Qutrit.second_distance
 #check Qutrit.communication_equalities
+#print axioms RankSpace.upper_one_cross
+#print axioms RankSpace.proper_image_cross
+#print axioms reduced_of_full
+#print axioms unitary_cross
+#print axioms full_alternating
+#print axioms reduced_classification
+#print axioms support_classification
+#print axioms six_block_matrix
+#print axioms matrixEntropy_scaled_state
+#print axioms ColumnSigns.gram
+#print axioms gain_homogeneous
+#print axioms gain_superadditive
+#print axioms gain_concave_cone
+#print axioms signed_max_moduli
+#print axioms six_blocks
+#print axioms six_blocks_row_phase
+#print axioms SignExample.roots_M
+#print axioms SignExample.roots_P
+#print axioms SignExample.difference
+#print axioms SignExample.strict
+#print axioms SignExample.zero_diagonal
+#print axioms SignExample.normalized
+#print axioms SignExample.moduli
+#print axioms SignExample.opposite
+#print axioms SignExample.equality
+#print axioms SignExample.all_positive_fails
+#check support_classification
+#check six_block_matrix
+#check gain_concave_cone
+#check signed_max_moduli
+#check six_blocks
+#check SignExample.difference
+#check SignExample.all_positive_fails

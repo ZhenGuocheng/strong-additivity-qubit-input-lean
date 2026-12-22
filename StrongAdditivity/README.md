@@ -245,6 +245,10 @@ $$
 
 [`upper_two_of_cases`](./UpperReduction.lean#L66) reduces the pure-state form of Theorem 1B to [`OneSmallPure`](./UpperReduction.lean#L9) for a local dimension at most two, [`CrossPure`](./UpperReduction.lean#L15) for support on one row and one column, and [`SixBlockEstimate`](./SixReduction.lean#L13) for the scaled alternating space.
 
+### Lemma S2 with full local supports
+
+[`support_classification`](./ExactClassification.lean#L72) gives the precise alternative for the support of a state. In the first case [`UnitaryCross`](./UnitaryCross.lean#L31) puts every vector on the same row and column by two local unitaries. In the second case [`FullScaledSkew`](./ExactClassification.lean#L16) asserts that both dimensions equal three and that the space equals $\Lambda\mathcal A_3$ in unitary coordinates. [`proper_image_cross`](./ProperAlternating.lean#L68) proves that every proper subspace of the alternating space falls into the first case. [`reduced_classification`](./ExactClassification.lean#L56) also applies directly to a subspace.
+
 ## The row and column case
 
 [`cross_of_six`](./CrossReduction.lean#L45) proves `CrossPure` from the same six-entry inequality. [`tag`](./StarTag.lean#L30) coherently separates each distinguished direction from its orthogonal complement. [`encode_cross`](./CrossLabel.lean#L52) places the three possible pairs of labels on the support of [`corner`](./CornerFrame.lean#L14), with a product vector on each occupied pair. This allows a zero coefficient on any of the three pairs.
@@ -330,6 +334,14 @@ For $X$ with the prescribed signs and square-root amplitudes, put $F_\varepsilon
 * In a spectral basis for $XX^*+\varepsilon I$ with eigenvalues $a_i$, put $M=GX^*$ in the same basis. The difference of the squared entries of the two Gram velocities is $4\operatorname{Re}(M_{ij}M_{ji})$. [`log_diff_bounds`](./LogMean.lean#L35) bounds the logarithmic divided difference by $1/\sqrt{a_i a_j}$. [`spectral_young`](./LogYoung.lean#L22) and [`spectralEnergy_le`](./SpectralProjection.lean#L70) give the summed bound $4\lVert G\rVert_2^2$ in Hilbert–Schmidt norm.
 * [`compare_curves`](./CurveComparison.lean#L16) and [`FaceMotion.energy`](./RadialCurve.lean#L64) identify the upper bound with the curvature of the negative Shannon entropy. Coordinates vanishing along an entire segment contribute zero.
 * [`segment_concave`](./GainCurvature.lean#L65) proves concavity on each closed segment for $\varepsilon>0$. [`continuous_gainAt`](./Gain.lean#L44) allows passage to the limit at $\varepsilon=0$.
+
+### Lemma S3 with arbitrary signs and rectangular blocks
+
+[`six_block_matrix`](./SixMatrix.lean#L11) gives the scalar maximum in Lemma S1(ii). For Lemma S3, [`six_blocks`](./SixSigns.lean#L36) takes the original block matrix $Z$ and any real matrix $L$ with the prescribed moduli and opposite weak signs in each column. [`matrixEntropy`](./SixMatrix.lean#L30) uses normalized squared singular values and assigns value zero to a zero block. [`six_blocks_row_phase`](./MatrixInvariance.lean#L35) allows an additional unit phase on each row.
+
+* [`ColumnSigns.gram`](./SignedGram.lean#L59) proves independence of $LL^*$ from the column sign choices. [`signed_max_moduli`](./ModuliCone.lean#L36) compares all complex matrices of those moduli at arbitrary scale.
+* [`gain_homogeneous`](./GainCone.lean#L34) and [`gain_concave_cone`](./GainCone.lean#L80) extend the gain calculation to the entire nonnegative cone, including the origin.
+* [`roots_M`](./SignSpectrum.lean#L28) and [`roots_P`](./SignSpectrum.lean#L35) give the spectra $\{3,3,0\}$ and $\{4,1,1\}$. [`difference`](./SignSpectrum.lean#L50) computes the entropy difference $\frac13\log(16/27)$. For $Z=M/\sqrt6$, [`equality`](./SignExample.lean#L48) proves equality with signed norms, while [`all_positive_fails`](./SignExample.lean#L53) gives a strict violation with all six positive norms.
 
 ## Main results
 
