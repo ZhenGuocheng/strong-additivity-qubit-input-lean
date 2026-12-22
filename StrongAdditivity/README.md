@@ -282,6 +282,14 @@ The full ordered penalty is the sum of [`link`](./PairIntegral.lean#L22) over th
 
 [`block_quadratic`](./SchurQuadratic.lean#L36) takes the square root of the positive kernel, so that expanding the squared norm bound gives the geometric means of the diagonal estimates. [`profile_mass`](./SchurMass.lean#L35) integrates these products. For `λ ≤ μ` the decaying majorant for the smaller scale is integrable all the way down to zero, so one bound covers both intervals below `μ`. [`decay_mass`](./SchurSeries.lean#L34) gives the exponent `1/128`. [`decay_row`](./SchurSeries.lean#L50) and [`schur_scalar`](./SchurTest.lean#L21) control the symmetric matrix by its geometric row sums. [`gradient_bound`](./GradientBound.lean#L25) is equation `Tbound`.
 
+### Section S3. Exponential tail and simultaneous repair
+
+[`tau_bound`](./GradientSlab.lean#L51) tests `T` between `1/R` and `2/R`. [`green_eigen_lower`](./PositiveDirection.lean#L41) and [`log_eigen_lower`](./LogarithmicSlope.lean#L20) use the resolvent on the positive eigendirections of `E/R − D`. [`trace_log_lower`](./LogarithmicSlope.lean#L33) sums by Cauchy–Schwarz and keeps the denominator in multiplicative form, including when the positive part vanishes.
+
+[`active_exact`](./PositiveSupport.lean#L48) and [`minorant`](./PositiveSupport.lean#L54) give the maximizing projection formula. [`trace_lipschitz`](./TraceEnvelope.lean#L21), [`tau_ac`](./TraceEnvelope.lean#L34) and [`tau_derivative`](./TraceEnvelope.lean#L43) justify differentiation with the projection fixed. [`integrate_slope`](./TailIntegration.lean#L28) integrates the inequality with an exponential factor, which also works where the trace is zero. [`exponential_tail`](./ExponentialTail.lean#L43) gives equation `tail`. [`Attains.tails`](./MaximizerTail.lean#L40) applies its normalized version to both orientations of every link.
+
+[`admissible_exists`](./AdmissibleScale.lean#L27) synchronizes `R = M²` with the two exponential remainders. [`repair_contraction`](./RepairTraceNorm.lean#L33) gives the factor `2/R` for the sum of trace norms. [`repair_trace`](./TotalRepair.lean#L15) uses the positive fixed-point iteration and counts row and column terms separately, including parallel links. [`lift_total`](./TotalLift.lean#L15) uses the original polar unitaries and the square-root bound. [`samples_from_maxima`](./RepairedSequence.lean#L47) supplies the sequence of exact continuous maximizers and the comparable tuples required by Section S4.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

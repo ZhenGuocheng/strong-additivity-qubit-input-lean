@@ -886,3 +886,36 @@ run_cmd do
 #check IntegralProbe.decay_mass
 #check IntegralProbe.schur_integral
 #check IntegralProbe.gradient_bound
+#print axioms IntegralProbe.green_pair_interval
+#print axioms IntegralProbe.green_eigen_lower
+#print axioms IntegralProbe.slab_log
+#print axioms IntegralProbe.tau_bound
+#print axioms IntegralProbe.active_exact
+#print axioms IntegralProbe.minorant
+#print axioms IntegralProbe.trace_log_lower
+#print axioms IntegralProbe.support_slope
+#print axioms IntegralProbe.trace_lipschitz
+#print axioms IntegralProbe.tau_ac
+#print axioms IntegralProbe.tau_derivative
+#print axioms IntegralProbe.integrate_slope
+#print axioms IntegralProbe.tau_slope
+#print axioms IntegralProbe.exponential_tau
+#print axioms IntegralProbe.exponential_tail
+#print axioms IntegralProbe.Attains.tails
+#print axioms IntegralProbe.small_power
+#print axioms IntegralProbe.admissible_exists
+#print axioms IntegralProbe.repair_contraction
+#print axioms IntegralProbe.fixed_total
+#print axioms IntegralProbe.repair_trace
+#print axioms IntegralProbe.lift_total
+#print axioms IntegralProbe.repair_sample
+#print axioms IntegralProbe.samples_from_maxima
+#check IntegralProbe.tau_bound
+#check IntegralProbe.trace_log_lower
+#check IntegralProbe.tau_derivative
+#check IntegralProbe.exponential_tail
+#check IntegralProbe.Attains.tails
+#check IntegralProbe.repair_contraction
+#check IntegralProbe.repair_trace
+#check IntegralProbe.lift_total
+#check IntegralProbe.samples_from_maxima
