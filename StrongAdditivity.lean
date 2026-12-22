@@ -51,3 +51,4 @@ import StrongAdditivity.FixedMaximum
 import StrongAdditivity.ContinuousMaximum
 import StrongAdditivity.IntegralSupremum
 import StrongAdditivity.GradientResolvent
+import StrongAdditivity.GradientBound

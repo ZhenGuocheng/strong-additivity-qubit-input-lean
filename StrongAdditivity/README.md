@@ -276,6 +276,12 @@ The full ordered penalty is the sum of [`link`](./PairIntegral.lean#L22) over th
 * [`half_line`](./GradientWeight.lean#L53) unfolds the two contributions at reciprocal scales. [`gradient_half_line`](./UnfoldGradient.lean#L17) gives equation `T` on the entire positive half-line. [`green_integral`](./GreenHalfLine.lean#L18) substitutes `z = 1/s − 1` in the logarithm difference. [`green_fubini`](./GreenFubini.lean#L51) establishes integrability on the quadrant and interchanges its two integrations.
 * [`parallel_integrable`](./ParallelIntegral.lean#L49) constructs the middle operator in `resM` by parallel sums. [`core_mono`](./ResolventCore.lean#L37) and [`core_growth`](./ResolventCore.lean#L44) give the two order estimates. [`gradient_resolvent`](./GradientResolvent.lean#L36) proves the integral identity against every positive test matrix, and [`local_kernel_bound`](./GradientResolvent.lean#L57) retains only the interval from a scale to twice that scale.
 
+### Section S3. From narrow bands to the operator bound
+
+[`partition_bands`](./DisjointBands.lean#L38) groups the spectrum in disjoint intervals with successive endpoints in ratio `5/4`. [`compressed_kernel`](./CoreCompression.lean#L16) tests the compression of the middle operator on each of its positive eigenvectors, using the local resolvent bound. [`core_compressed_le`](./CoreCompression.lean#L48) uses the coarser resolvent lower bound `1/(4λ)`. [`kernel_profile`](./KernelProfile.lean#L52) gives the two regimes of the diagonal bound for the full kernel.
+
+[`block_quadratic`](./SchurQuadratic.lean#L36) takes the square root of the positive kernel, so that expanding the squared norm bound gives the geometric means of the diagonal estimates. [`profile_mass`](./SchurMass.lean#L35) integrates these products. For `λ ≤ μ` the decaying majorant for the smaller scale is integrable all the way down to zero, so one bound covers both intervals below `μ`. [`decay_mass`](./SchurSeries.lean#L34) gives the exponent `1/128`. [`decay_row`](./SchurSeries.lean#L50) and [`schur_scalar`](./SchurTest.lean#L21) control the symmetric matrix by its geometric row sums. [`gradient_bound`](./GradientBound.lean#L25) is equation `Tbound`.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

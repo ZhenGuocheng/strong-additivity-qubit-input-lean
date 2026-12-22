@@ -869,3 +869,20 @@ run_cmd do
 #check IntegralProbe.gradient_half_line
 #check IntegralProbe.core_growth
 #check IntegralProbe.gradient_resolvent
+#print axioms IntegralProbe.compressed_kernel
+#print axioms IntegralProbe.core_compressed_le
+#print axioms IntegralProbe.profile_mass
+#print axioms IntegralProbe.kernel_profile
+#print axioms IntegralProbe.decay_mass
+#print axioms IntegralProbe.decay_row
+#print axioms IntegralProbe.block_quadratic
+#print axioms IntegralProbe.split_mass
+#print axioms IntegralProbe.schur_scalar
+#print axioms IntegralProbe.schur_integral
+#print axioms IntegralProbe.partition_bands
+#print axioms IntegralProbe.gradient_bound
+#check IntegralProbe.core_compressed_le
+#check IntegralProbe.kernel_profile
+#check IntegralProbe.decay_mass
+#check IntegralProbe.schur_integral
+#check IntegralProbe.gradient_bound
