@@ -1167,3 +1167,143 @@ run_cmd do
 #check Regulation.Samples.TreeFrame.logbins
 #check integral_oscillation
 #check truncated_gap
+#print axioms traceNorm_product
+#print axioms traceNorm_diff
+#print axioms traceNorm_comm
+#print axioms rootRatio_gap
+#print axioms weighted_gap_right
+#print axioms weighted_gap_left
+#print axioms factor_gap
+#print axioms gap_hs
+#print axioms gap_trace
+#print axioms comm_sq_frame
+#print axioms logEnergy_right
+#print axioms logEnergy_left
+#print axioms Regulation.Samples.TreeFrame.tracecomm
+#print axioms Regulation.Samples.TreeFrame.weighted_logbins
+#print axioms choose_translation
+#print axioms floorShift_eq
+#print axioms floorShift_mean
+#print axioms split_far
+#print axioms split_close
+#print axioms split_ordered
+#print axioms split_probability
+#print axioms grid_probability
+#print axioms grid_range
+#print axioms grid_error_eq
+#print axioms grid_integrable
+#print axioms grid_expectation
+#print axioms cut_cs
+#print axioms capped_cut
+#print axioms capped_sq
+#print axioms grid_log_bound
+#print axioms grid_comm_bound
+#print axioms grid_select
+#print axioms fast_grid
+#print axioms log_grid
+#print axioms comm_grid
+#print axioms rootValue_bounds
+#print axioms rootGrid_order
+#print axioms rootGrid_square
+#print axioms Regulation.Samples.TreeFrame.H_bound
+#print axioms Regulation.Samples.TreeFrame.H_self
+#print axioms Regulation.Samples.TreeFrame.tests_bound
+#print axioms Regulation.Samples.TreeFrame.tests_energy
+#print axioms Regulation.Samples.TreeFrame.translation
+#print axioms Pinching.cut_one
+#print axioms Pinching.cut_mul_left
+#print axioms Pinching.cut_idem
+#print axioms Pinching.cut_smul
+#print axioms Pinching.cut_mono
+#print axioms Pinching.cut_nonneg
+#print axioms Pinching.cut_square
+#print axioms Pinching.cut_diag
+#print axioms Pinching.cut_round
+#print axioms Pinching.inverse_round
+#print axioms Pinching.round_inverse
+#print axioms Pinching.inverse_comm
+#print axioms Pinching.scaled_self
+#print axioms Pinching.scaled_norm
+#print axioms Pinching.cut_trace
+#print axioms Pinching.cut_orthogonal
+#print axioms Pinching.cut_pythagoras
+#print axioms Pinching.contraction
+#print axioms Pinching.defect_identity
+#print axioms Pinching.adjoint_defect
+#print axioms Pinching.normal_defect
+#print axioms Pinching.scaled_pair
+#print axioms Pinching.scaled_comm
+#print axioms weighted_cyclic
+#print axioms weighted_identity
+#print axioms weighted_two_sq
+#print axioms weighted_pos
+#print axioms trace_pair_op
+#print axioms weighted_interpolation
+#print axioms sqrt_commuting
+#print axioms weighted_one_trace
+#print axioms DecayScale.SquareLE.trans
+#print axioms DecayScale.SquareLE.gram
+#print axioms DecayScale.SquareLE.right
+#print axioms DecayScale.SquareLE.left
+#print axioms DecayScale.SquareLE.pin
+#print axioms SeqPinch.scaled_self
+#print axioms SeqPinch.pin_scaled
+#print axioms SeqPinch.pin_idem
+#print axioms SeqPinch.pin_rounded
+#print axioms SeqPinch.fixed_mul
+#print axioms SeqPinch.scaled_rounded
+#print axioms SeqPinch.rounded_scaled
+#print axioms SeqPinch.scaled_poly
+#print axioms SeqPinch.right_fixed
+#print axioms SeqPinch.left_fixed
+#print axioms LogPartition.left
+#print axioms LogPartition.right
+#print axioms LogPartition.compressed_left
+#print axioms LogPartition.compressed_right
+#print axioms LogPartition.V_poly
+#print axioms LogPartition.Z_poly
+#print axioms LogPartition.Z_self
+#print axioms LogPartition.ZV
+#print axioms LogPartition.ZZ_one
+#print axioms LogPartition.ZZ
+#print axioms LogPartition.normal_one
+#print axioms LogPartition.normal
+#print axioms LogPartition.ZV_adj
+#print axioms LogPartition.central
+#print axioms LogPartition.set_poly
+#print axioms LogPartition.family
+#print axioms Regulation.Samples.TreeFrame.partition_fixed
+#print axioms Regulation.Samples.TreeFrame.partition_bounds
+#print axioms Regulation.Samples.TreeFrame.partition_square
+#print axioms Regulation.Samples.TreeFrame.partition_mass
+#print axioms Regulation.Samples.TreeFrame.partition_lo
+#print axioms Regulation.Samples.TreeFrame.partition_hi
+#print axioms Regulation.Samples.TreeFrame.compare_root
+#print axioms Regulation.Samples.TreeFrame.compressed
+#print axioms comm_trace_transfer
+#print axioms trace_transfer
+#print axioms first_to_second
+#print axioms component_self
+#print axioms assemble
+#print axioms component_poly
+#print axioms component_commute
+#print axioms component_pair
+#print axioms component_normal
+#check Regulation.Samples.TreeFrame.tracecomm
+#check Regulation.Samples.TreeFrame.weighted_logbins
+#check Regulation.Samples.TreeFrame.translation
+#check Regulation.Samples.TreeFrame.partition_bounds
+#check Regulation.Samples.TreeFrame.compressed
+#check grid_probability
+#check grid_expectation
+#check grid_log_bound
+#check grid_comm_bound
+#check Pinching.cut_square
+#check Pinching.scaled_norm
+#check weighted_interpolation
+#check weighted_one_trace
+#check Pinching.normal_defect
+#check LogPartition.ZZ
+#check LogPartition.ZV
+#check LogPartition.normal
+#check LogPartition.family

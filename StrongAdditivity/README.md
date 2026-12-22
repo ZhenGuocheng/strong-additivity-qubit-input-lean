@@ -338,6 +338,18 @@ The convention in [`transform`](./FourierBeta.lean#L16) uses angular frequency. 
 
 [`flow_diag`](./TreeSpectral.lean#L37) identifies the eigenvalues in the chosen coordinates. [`integral_oscillation`](./Oscillation.lean#L25) evaluates the exact integral on `[−1,1]` in terms of the sinc function. [`truncated_gap`](./TruncatedGap.lean#L46) proves the lower bound with constant `1/6`. [`integrated_gap`](./LogEnergy.lean#L44) sums this estimate over the spectral coordinates. [`logbins`](./LogBins.lean#L23) passes from arbitrary frequency selections to one rapid majorant for the integral.
 
+### Section S6. Trace norm commutation and one translation for all blocks
+
+[`factor_gap`](./RelativeGap.lean#L20) factors the commutator as the sum of the left and right actions of the root on a single relative gap matrix. [`gap_hs`](./RelativeGap.lean#L32) and [`traceNorm_product`](./TracePair.lean#L14) give [`tracecomm`](./TraceCommutation.lean#L22). [`logEnergy_left`](./WeightedGap.lean#L34) and [`logEnergy_right`](./WeightedGap.lean#L23) treat the two tests obtained by multiplying the closing unitary by the base root on either side.
+
+[`floorShift_mean`](./GridMean.lean#L44) integrates the translated floor function. [`grid_probability`](./GridSplit.lean#L64) proves the exact separation probability for an offset uniform in the half-open unit interval, scaled by the grid width. [`grid_expectation`](./GridCut.lean#L47) gives the expected squared Hilbert–Schmidt loss. [`grid_log_bound`](./GridSelect.lean#L17) and [`grid_comm_bound`](./GridSelect.lean#L30) apply Cauchy–Schwarz to the two kinds of estimates used for successive partitions. [`grid_select`](./GridSelect.lean#L43) selects a common offset by summing all losses before taking the mean. [`translation`](./RootTranslation.lean#L60) uses the mesh `1/M` with all roots and both unitary tests.
+
+### Section S6. The weighted trace
+
+[`rootGrid_order`](./RootGrid.lean#L36) and [`partition_square`](./PartitionOrder.lean#L34) compare the lower-endpoint weight with the original root. [`cut_square`](./PinchOrder.lean#L49) proves the compressed square inequality. [`right`](./SquareComparison.lean#L39) and [`left`](./SquareComparison.lean#L53) transfer errors to the other roots. [`scaled_norm`](./PinchInverse.lean#L57) controls the operator norm after division by the weight. [`compressed`](./CompressedCycle.lean#L21) collects the bounds for this partition.
+
+[`weighted_cyclic`](./WeightedTrace.lean#L18) proves cyclicity for matrices commuting with the weight. [`weighted_one_trace`](./WeightedAbsolute.lean#L22) identifies the weighted trace of the modulus, and [`weighted_interpolation`](./WeightedTrace.lean#L59) controls the squared weighted two-norm. [`scaled_comm`](./WeightedInterpolation.lean#L22) cancels the two inverse factors in the first commutator. [`trace_transfer`](./TraceTransfer.lean#L28) controls the change under pinching. [`ZV`](./LogPartition.lean#L63) treats the mixed commutator. [`defect_identity`](./PinchDefect.lean#L17) and [`adjoint_defect`](./PinchDefect.lean#L34) are exact identities from orthogonality of the retained and discarded entries. [`normal`](./PartitionCommutators.lean#L46) uses them to control the commutator with the adjoint. [`family`](./CentralFamily.lean#L42) assembles the scaled roots with the real and imaginary parts of the compressed polar unitary.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |
