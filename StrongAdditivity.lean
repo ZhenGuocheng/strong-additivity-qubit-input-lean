@@ -57,3 +57,5 @@ import StrongAdditivity.KernelRegularity
 import StrongAdditivity.FourierMultipliers
 import StrongAdditivity.DerivativeTable
 import StrongAdditivity.SmallCommutator
+import StrongAdditivity.IntegralLogLaws
+import StrongAdditivity.StageBounds

@@ -1018,3 +1018,62 @@ run_cmd do
 #check IntegralProbe.fast_average
 #check IntegralProbe.averaged_point
 #check IntegralProbe.smallcomm
+#print axioms IntegralProbe.Harmonic.edge_bounds
+#print axioms IntegralProbe.Harmonic.chi_smooth
+#print axioms IntegralProbe.Harmonic.chi_deriv
+#print axioms IntegralProbe.Harmonic.chi_second
+#print axioms IntegralProbe.Harmonic.chi_range
+#print axioms IntegralProbe.Harmonic.chi_inside
+#print axioms IntegralProbe.Harmonic.chi_outside
+#print axioms IntegralProbe.Harmonic.testWave_deriv
+#print axioms IntegralProbe.Harmonic.testWave_second
+#print axioms IntegralProbe.Harmonic.uniform_wave
+#print axioms IntegralProbe.Harmonic.test_parts
+#print axioms IntegralProbe.Harmonic.ratio_moment
+#print axioms IntegralProbe.Harmonic.decay_moment
+#print axioms IntegralProbe.Harmonic.lostWeight_bound
+#print axioms IntegralProbe.Harmonic.cutoff_mass
+#print axioms IntegralProbe.weight_bound
+#print axioms IntegralProbe.uniform_transform
+#print axioms IntegralProbe.weight_move
+#print axioms IntegralProbe.translate_transform
+#print axioms IntegralProbe.spectral_entry
+#print axioms IntegralProbe.bracket_integral
+#print axioms IntegralProbe.row_relative
+#print axioms IntegralProbe.col_relative
+#print axioms IntegralProbe.weightedV
+#print axioms IntegralProbe.spectral_full
+#print axioms IntegralProbe.cutoff_move
+#print axioms IntegralProbe.cell_balance
+#print axioms IntegralProbe.weighted_shift_sq
+#print axioms IntegralProbe.cutoff_bound
+#print axioms IntegralProbe.weighted_shift
+#print axioms IntegralProbe.weighted_bracket
+#print axioms IntegralProbe.integrable_wave_shift
+#print axioms IntegralProbe.uncut_identity
+#print axioms IntegralProbe.discarded_bound
+#print axioms IntegralProbe.transfer_bound
+#print axioms IntegralProbe.remove_windows
+#print axioms IntegralProbe.moderate_tail
+#print axioms IntegralProbe.transport_eq
+#print axioms IntegralProbe.Maximizing.fourier_transport
+#print axioms IntegralProbe.Maximizing.fourier_uniform
+#print axioms IntegralProbe.bracket_exists
+#print axioms IntegralProbe.Bracket.error
+#print axioms IntegralProbe.Slice.floor
+#print axioms IntegralProbe.Slice.grams
+#print axioms IntegralProbe.Selection.rapid
+#print axioms IntegralProbe.Selection.poly
+#print axioms IntegralProbe.Selection.actions
+#print axioms IntegralProbe.Selection.flow
+#print axioms IntegralProbe.Selection.repaired
+#print axioms IntegralProbe.Selection.probes
+#print axioms IntegralProbe.Selection.estimates
+#print axioms IntegralProbe.finite_estimates
+#print axioms IntegralProbe.uniform_estimates
+#check IntegralProbe.weightedV
+#check IntegralProbe.weighted_shift_sq
+#check IntegralProbe.transfer_bound
+#check IntegralProbe.Maximizing.fourier_transport
+#check IntegralProbe.Maximizing.fourier_uniform
+#check IntegralProbe.uniform_estimates

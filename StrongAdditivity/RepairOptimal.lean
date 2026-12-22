@@ -55,10 +55,10 @@ theorem Repair.uniform_probe (hl : w.UniformActions N W) (q : ℕ) :
       (i ∈ o.cols → |iterated (colSquare (w j).Y (N j p) i (u.col.mate i))| ≤ w.scale.x j ^ q) :=
   (hr.maximizing h ha).uniform_probe h ha hl q
 
-theorem Repair.uniform_transport (hc : SingleCycle u.row u.col) (hl : w.UniformActions N W)
+theorem Repair.uniform_transport (hl : w.UniformActions N W)
     {b : ℝ} (hb : 0 ≤ b) (q : ℕ) :
     ∀ᶠ j in atTop, ∀ m i (p : α j) t, |t| ≤ b →
       w.transportAt m i j (N j p) t ≤ w.scale.x j ^ q :=
-  (hr.maximizing h ha).uniform_transport h ha hc hl hb q
+  (hr.maximizing h ha).uniform_transport h ha hl hb q
 
 end StrongAdditivity.IntegralProbe
