@@ -945,3 +945,42 @@ run_cmd do
 #check IntegralProbe.Harmonic.psi_transform
 #check IntegralProbe.Harmonic.second_transform
 #check IntegralProbe.Harmonic.multipliers_lower
+#print axioms IntegralProbe.RelativeOrder.square
+#print axioms IntegralProbe.RelativeOrder.norm
+#print axioms IntegralProbe.log_difference
+#print axioms IntegralProbe.derivative_entry
+#print axioms IntegralProbe.differential_radial
+#print axioms IntegralProbe.resolvent_expansion
+#print axioms IntegralProbe.RelativeOrder.second
+#print axioms IntegralProbe.differential_norm
+#print axioms IntegralProbe.log_remainder
+#print axioms IntegralProbe.taylor_quadratic
+#print axioms IntegralProbe.twist_taylor
+#print axioms IntegralProbe.tile_hs
+#print axioms IntegralProbe.tile_norm
+#print axioms IntegralProbe.label_cfc
+#print axioms IntegralProbe.label_res
+#print axioms IntegralProbe.entry_formula
+#print axioms IntegralProbe.entry_shift
+#print axioms IntegralProbe.entry_psi
+#print axioms IntegralProbe.cross_relative
+#print axioms IntegralProbe.right_cross
+#print axioms IntegralProbe.gram_path
+#print axioms IntegralProbe.Controlled.gram
+#print axioms IntegralProbe.test_taylor
+#print axioms IntegralProbe.off_taylor
+#print axioms IntegralProbe.scaled_gap
+#print axioms IntegralProbe.col_factor_entry
+#print axioms IntegralProbe.row_derivative
+#print axioms IntegralProbe.col_derivative
+#print axioms IntegralProbe.first_variation
+#print axioms IntegralProbe.derivative_formula
+#print axioms IntegralProbe.derivatives
+#print axioms IntegralProbe.lower_adjoint
+#print axioms IntegralProbe.derivative_error
+#check IntegralProbe.log_remainder
+#check IntegralProbe.Controlled.gram
+#check IntegralProbe.test_taylor
+#check IntegralProbe.derivatives
+#check IntegralProbe.lower_adjoint
+#check IntegralProbe.derivative_error

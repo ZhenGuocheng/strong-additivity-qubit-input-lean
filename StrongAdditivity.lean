@@ -55,3 +55,4 @@ import StrongAdditivity.GradientBound
 import StrongAdditivity.RepairedSequence
 import StrongAdditivity.KernelRegularity
 import StrongAdditivity.FourierMultipliers
+import StrongAdditivity.DerivativeTable

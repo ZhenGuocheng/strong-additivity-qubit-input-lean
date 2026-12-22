@@ -296,6 +296,12 @@ The convention in [`transform`](./FourierBeta.lean#L16) uses angular frequency. 
 
 [`transform_beta`](./FourierBeta.lean#L58) computes the two elementary transforms by Euler’s beta integral. [`transform_bell`](./EulerMultipliers.lean#L13) and [`transform_logistic`](./EulerMultipliers.lean#L26) apply the reflection formula, including the value at zero. [`transform_product`](./TransformProduct.lean#L26) proves the convolution rule by Fubini. [`psi_transform`](./FourierMultipliers.lean#L19) and [`second_transform`](./FourierMultipliers.lean#L24) are the two identities in `mult`. [`multipliers_lower`](./FourierMultipliers.lean#L48) gives a joint lower bound on every compact frequency interval. [`psi_decay`](./KernelRegularity.lean#L53) and [`second_decay`](./KernelRegularity.lean#L57) supply the exponential majorants for cutoff removal.
 
+### Section S5. Differentiation at the two-label probe
+
+[`gram_path`](./ProbeGramPath.lean#L75) expands the Gram matrix in the parameter `r`. [`Controlled.gram`](./GramControl.lean#L21) bounds the two coefficients relative to the Gram matrix at zero. [`RelativeOrder`](./RelativeOrder.lean#L16) writes the normalized operator-norm bound as two inequalities in the positive semidefinite order. [`log_difference`](./LogDifferential.lean#L45) and [`resolvent_expansion`](./ResolventExpansion.lean#L17) yield [`differential_norm`](./LogRemainder.lean#L17) and [`log_remainder`](./LogRemainder.lean#L25) without a lower bound on the spectrum in the constants. [`twist_taylor`](./ShearTaylor.lean#L53) controls conjugation by the row shear. [`test_taylor`](./TestTaylor.lean#L36) applies both estimates to the actual probes.
+
+[`entry_formula`](./BlockDerivative.lean#L24) evaluates a mixed matrix entry by a continuous divided difference. [`scaled_gap`](./LinkMultiplier.lean#L81) computes the translated log gap. [`row_derivative`](./RowDerivative.lean#L17) includes the shear correction in the upper right entry. [`col_factor_entry`](./PolarEntry.lean#L25) and [`col_derivative`](./ColumnDerivative.lean#L17) give the column kernel. [`derivatives`](./DerivativeTable.lean#L27) proves the right derivatives at zero in both orientations, and [`lower_adjoint`](./DerivativeTable.lean#L43) puts the lower block in the adjoint convention of `derivatives`. [`derivative_error`](./DerivativeTable.lean#L35) gives the uniform quadratic estimate for the same kernels.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |
