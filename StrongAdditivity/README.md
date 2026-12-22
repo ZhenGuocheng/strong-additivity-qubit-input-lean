@@ -282,6 +282,14 @@ The linear upper bound charges the four squared Hilbert–Schmidt norms and the 
 * [`common_equality`](./CommonPencil.lean#L78) applies the rigidity theorem to Hermitian dilations. [`optimal_add`](./PositiveParts.lean#L64) proves that maximizers with common polar factors can be added. Positivity prevents cancellation to zero.
 * [`pinch`](./OptimalPinch.lean#L14) adds conjugates by coordinate sign changes. After all coordinates have been treated, [`positive_diagonal`](./OptimalPinch.lean#L39) and [`ScalarBound.assembled`](./ScalarGrid.lean#L67) reduce the objective to a sum of scalar objectives. [`scalar_square`](./ScalarDominates.lean#L29) inserts the square root of $V$. Isometric embeddings preserve the charges and entropy terms for rectangular blocks.
 
+### Scalar curvature with a prescribed auxiliary diagonal
+
+The real coordinates in [`Q`](./BlochPlane.lean#L12) are the trace, twice the off-diagonal entry, and the difference of diagonal entries. We keep the two diagonal entries of the auxiliary matrix as variables and optimize only over its off-diagonal entry. The input matrix is the sum of two real column Grams and $\delta I$ with $\delta>0$.
+
+* Write $a>b>0$ for the eigenvalues and $L=(a-b)/(\log a-\log b)$. [`correction_mono`](./MeanSlope.lean#L54) proves that $(L^2-ab)/(a+b-2L)$ is increasing in each eigenvalue. The proof factors the derivative and uses [`rem_nonneg`](./MeanRemainder.lean#L79). The fourth derivative of the remainder is $e^t(t^2+4t-2+2e^{-2t})\geq 0$, and its first four Taylor coefficients vanish.
+* This yields [`omega_difference`](./QubitComparison.lean#L62) when the two matrix logarithms have the same off-diagonal entry. [`response_bound`](./LogResponse.lean#L46) gives the dual quadratic bound. [`column_bound`](./ColumnSquares.lean#L51) completes squares for a single column. Adding the two columns gives [`hessian_bound`](./TableHessian.lean#L30).
+* [`Moves.grad`](./LogGradient.lean#L52) and [`velocity_moves`](./ColumnDerivatives.lean#L44) compute the derivatives of the logarithm and square-root amplitudes. [`Path.variation`](./StationaryPath.lean#L34) and [`Path.curvature`](./StationaryPath.lean#L43) give the first variation and the curvature bound along affine changes of the six masses. [`slope_le`](./MonotoneSlope.lean#L59) permits singular increments, and [`slope_strict`](./AuxiliarySlope.lean#L32) gives strict decrease at a stationary point for a positive definite increment.
+
 ## The three-dimensional skew-symmetric case
 
 | Unconditional result | Lean declaration |

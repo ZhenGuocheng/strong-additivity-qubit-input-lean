@@ -452,3 +452,16 @@ run_cmd do
 #print axioms Binary.binary_bound
 #check Binary.ScalarBound
 #check Binary.binary_bound
+#print axioms Bloch.rem_nonneg
+#print axioms Bloch.correction_mono
+#print axioms Bloch.omega_difference
+#print axioms Bloch.response_bound
+#print axioms Bloch.column_bound
+#print axioms Bloch.hessian_bound
+#print axioms Bloch.slope_strict
+#print axioms Bloch.slope_le
+#print axioms Bloch.Moves.grad
+#print axioms Bloch.Path.variation
+#print axioms Bloch.Path.curvature
+#check Bloch.hessian_bound
+#check Bloch.Path.curvature
