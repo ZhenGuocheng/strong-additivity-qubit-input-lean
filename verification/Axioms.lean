@@ -842,3 +842,30 @@ run_cmd do
 #check IntegralProbe.SharedKernels.factors
 #check IntegralProbe.Attains.remove_kernels
 #check IntegralProbe.invertible_max
+#print axioms IntegralProbe.pinch_entropy
+#print axioms IntegralProbe.row_gain_bound
+#print axioms IntegralProbe.col_gain_bound
+#print axioms IntegralProbe.pair_size
+#print axioms IntegralProbe.penalty_size
+#print axioms IntegralProbe.objective_close
+#print axioms IntegralProbe.upper_exists
+#print axioms IntegralProbe.best_majorant
+#print axioms IntegralProbe.near_best
+#print axioms IntegralProbe.approximate_max
+#print axioms IntegralProbe.reciprocal_integral
+#print axioms IntegralProbe.half_line
+#print axioms IntegralProbe.weight_dilation
+#print axioms IntegralProbe.gradient_half_line
+#print axioms IntegralProbe.green_integral
+#print axioms IntegralProbe.parallel_integrable
+#print axioms IntegralProbe.core_nonneg
+#print axioms IntegralProbe.core_mono
+#print axioms IntegralProbe.core_growth
+#print axioms IntegralProbe.green_fubini
+#print axioms IntegralProbe.gradient_resolvent
+#print axioms IntegralProbe.local_kernel_bound
+#check IntegralProbe.objective_close
+#check IntegralProbe.approximate_max
+#check IntegralProbe.gradient_half_line
+#check IntegralProbe.core_growth
+#check IntegralProbe.gradient_resolvent

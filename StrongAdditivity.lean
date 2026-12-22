@@ -49,3 +49,5 @@ import StrongAdditivity.IntegralMaximizers
 import StrongAdditivity.RepairOptimal
 import StrongAdditivity.FixedMaximum
 import StrongAdditivity.ContinuousMaximum
+import StrongAdditivity.IntegralSupremum
+import StrongAdditivity.GradientResolvent
