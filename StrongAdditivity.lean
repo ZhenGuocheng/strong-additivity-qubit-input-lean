@@ -48,3 +48,4 @@ import StrongAdditivity.AverageBounds
 import StrongAdditivity.IntegralMaximizers
 import StrongAdditivity.RepairOptimal
 import StrongAdditivity.FixedMaximum
+import StrongAdditivity.ContinuousMaximum

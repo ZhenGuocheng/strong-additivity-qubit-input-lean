@@ -816,3 +816,29 @@ run_cmd do
 #check IntegralProbe.Flat.gain
 #check IntegralProbe.Attains.pressure
 #check IntegralProbe.Pressure.phase
+#print axioms IntegralProbe.gain_shift_lower
+#print axioms IntegralProbe.gain_shift_upper
+#print axioms IntegralProbe.ker_coefficient
+#print axioms IntegralProbe.ker_pair_eq
+#print axioms IntegralProbe.link_window
+#print axioms IntegralProbe.kernel_link
+#print axioms IntegralProbe.Pressure.row_kernel
+#print axioms IntegralProbe.Pressure.col_kernel
+#print axioms IntegralProbe.active_iso
+#print axioms IntegralProbe.Attains.kernels
+#print axioms IntegralProbe.SharedKernels.ranks
+#print axioms IntegralProbe.G_spread
+#print axioms IntegralProbe.reduce_one
+#print axioms IntegralProbe.Aligned.probes
+#print axioms IntegralProbe.Aligned.objective_eq
+#print axioms IntegralProbe.Attains.remove_kernels
+#print axioms IntegralProbe.objective_scale
+#print axioms IntegralProbe.objective_cont
+#print axioms IntegralProbe.attain_unit
+#print axioms IntegralProbe.invertible_max
+#check IntegralProbe.ker_coefficient
+#check IntegralProbe.kernel_link
+#check IntegralProbe.Attains.kernels
+#check IntegralProbe.SharedKernels.factors
+#check IntegralProbe.Attains.remove_kernels
+#check IntegralProbe.invertible_max

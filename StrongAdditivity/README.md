@@ -262,6 +262,14 @@ The full ordered penalty is the sum of [`link`](./PairIntegral.lean#L22) over th
 * [`row_lower`](./ShearGram.lean#L82), [`col_lower`](./ShearGram.lean#L86), [`adj_row_lower`](./ShearGram.lean#L92) and [`adj_col_lower`](./ShearGram.lean#L99) verify the Gram lower bounds in both directions. Convexity gives the finite-increment estimate [`full_mean`](./SupportedIncrement.lean#L46). It applies also at singular blocks. [`Flat.pair`](./ProbeMean.lean#L85) and [`Flat.adj_pair`](./ProbeMean.lean#L91) integrate the two-sign inequalities including the diagonal charges.
 * [`Attains`](./FixedMaximum.lean#L23) expresses the homogeneous fixed-size maximum. [`budget_exists`](./FixedMaximum.lean#L43) chooses a bound independent of the block size from an upper bound on the maximum. [`Attains.pressure`](./FixedMaximum.lean#L58) controls both matchings. [`Pressure.phase`](./LinkPressure.lean#L41) applies that bound to Hermitian phase directions at an invertible tuple.
 
+### Section S3. Fixed-size extrema and common kernels
+
+[`objective_cont`](./IntegralContinuity.lean#L86) and [`objective_scale`](./ContinuousScaleLaw.lean#L80) give continuity and homogeneity for the integral objective. [`attain_unit`](./ContinuousMaximum.lean#L33) chooses a maximizing tuple on the unit sphere.
+
+* [`ker_coefficient`](./KernelCoefficient.lean#L78) evaluates the coefficient of `s log s` for every positive semidefinite perturbation. At a perturbation of the block by `±tW`, take `s = t²`. The proof sandwiches the increment using the logarithm at a positive shift. [`ker_pair_eq`](./KernelProjection.lean#L66) identifies when the coefficient equals the entire squared Hilbert–Schmidt norm.
+* [`link_window`](./LinkWindow.lean#L33) keeps the interval from one half to one, giving a uniform lower bound by monotonicity. [`kernel_link`](./KernelLink.lean#L21) compares the logarithmic coefficient with the quadratic loss allowed by maximality. [`Pressure.row_null`](./KernelEquality.lean#L55) uses a polar unitary to vary in any Hermitian direction supported in the left kernel, including each rank-one projection. [`Attains.kernels`](./KernelRanks.lean#L40) obtains both kernel equalities.
+* [`SharedKernels.ranks`](./KernelRanks.lean#L47) propagates the common size around the alternating cycle. [`active_iso`](./ActiveSpace.lean#L41) and [`select_active`](./KernelRanks.lean#L62) select an isometry at each row and each column. [`Aligned.objective_eq`](./SpreadObjective.lean#L69) checks all terms of the objective under the matched embeddings. [`Attains.remove_kernels`](./KernelReduction.lean#L40) and [`invertible_max`](./ContinuousMaximum.lean#L41) preserve maximality, the objective value and unit mass.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |
