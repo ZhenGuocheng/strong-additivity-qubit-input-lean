@@ -1385,3 +1385,33 @@ run_cmd do
 #check IntegralProbe.objective_convergence
 #check IntegralProbe.Repair.le_scalar
 #check IntegralProbe.best_eq_fixed
+#print axioms OrthogonalMap.columns_iso
+#print axioms hsInner_cross
+#print axioms flag_inner
+#print axioms OrthogonalMap.flag_cross
+#print axioms OrthogonalMap.flag_inner_combine
+#print axioms marginal_distance
+#print axioms extended_overlap
+#print axioms OrthogonalMap.combine_norm
+#print axioms OrthogonalMap.flag_distance
+#print axioms flagError_limit
+#print axioms conditional_change
+#print axioms OrthogonalMap.flag_uniform
+#print axioms IntegralProbe.totalError_limit
+#print axioms IntegralProbe.unit_error
+#print axioms IntegralProbe.full_error
+#print axioms IntegralProbe.errors_upper
+#print axioms IntegralProbe.error_le_delta
+#print axioms IntegralProbe.delta_bounds
+#print axioms IntegralProbe.fixed_le_max
+#print axioms IntegralProbe.scalar_error
+#print axioms IntegralProbe.remove_regulation
+#print axioms IntegralProbe.rectangular
+#check OrthogonalMap.flag_distance
+#check OrthogonalMap.flag_uniform
+#check IntegralProbe.full_error
+#check IntegralProbe.totalError_limit
+#check IntegralProbe.delta_bounds
+#check IntegralProbe.scalar_error
+#check IntegralProbe.remove_regulation
+#check IntegralProbe.rectangular

@@ -64,3 +64,4 @@ import StrongAdditivity.LogBins
 import StrongAdditivity.CompressedCycle
 import StrongAdditivity.CentralFamily
 import StrongAdditivity.ContinuousScalar
+import StrongAdditivity.FiniteComparison

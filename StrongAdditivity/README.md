@@ -53,7 +53,7 @@ All names below are in `StrongAdditivity`. Each link opens the proof.
 ## Proof for a qubit input
 
 1. [`rank_expansion`](./Expansion.lean#L107) writes a pure input in an orthonormal frame with as many columns as the rank of the marginal. [`EF_le_retained`](./Branches.lean#L108) identifies the mean entanglement after measuring in this frame as an upper bound on the second roof.
-2. [`two_block`](./CycleClosure.lean#L28) proves [`TwoBlockEstimate`](./Scalar.lean#L45), the normalized two-block comparison of Lemma S1(i). It compares the objective at an arbitrary pair of rectangular blocks with some scalar pair, for each Hermitian cost. A normalized tuple has type `PureVector (Fin 2 × (D × F))`.
+2. [`two_block`](./CycleClosure.lean#L11) proves [`TwoBlockEstimate`](./Scalar.lean#L45), the normalized two-block comparison of Lemma S1(i). It compares the objective at an arbitrary pair of rectangular blocks with some scalar pair, for each Hermitian cost. A normalized tuple has type `PureVector (Fin 2 × (D × F))`.
 3. [`hermitian_cost`](./Costs.lean#L43) represents each separating real linear functional by a Hermitian trace cost. [`kl_bound`](./Scalar.lean#L104) absorbs the diagonal logarithms and retains the classical relative entropy. This step uses separation of a point below the roof.
 4. [`rank_two_retained`](./RankTwo.lean#L20) removes the nonnegative KL term. [`strong_of_pure`](./Strong.lean#L74) lifts a pure-state estimate to a mixed-state estimate.
 5. [`Parallel.lean`](./Parallel.lean) transports the state inequality through two Stinespring isometries on arbitrary joint inputs.
@@ -228,7 +228,7 @@ $$
 
 [`pinching_exists`](./FinitePinching.lean#L13) chooses a common offset for the tests. [`fast_pinching`](./FastPinching.lean#L25) lets the width depend on the commutator errors. Each step rounds one observable to a constant on each group, pinches the weight and the other observables, and preserves earlier exact commutations. [`AlmostFamily.simultaneous`](./RoundAll.lean#L53) iterates this construction and applies [`joint_frame`](./JointBasis.lean#L50) to the commuting approximants.
 
-[`Hypotheses.product_diagonal`](./PathDiagonal.lean#L27) recombines the Hermitian parts. [`Hypotheses.diagonal_limit`](./SampleDiagonal.lean#L29) absorbs the common eigenbasis into both changes of coordinates. [`CycleData.approximation`](./CycleClosure.lean#L9) then yields [`pair_approx`](./CycleClosure.lean#L19) and [`hexagon_approx`](./CycleClosure.lean#L23). Removing the penalty and flags gives [`two_block`](./CycleClosure.lean#L28) and [`six_block`](./CycleClosure.lean#L31) in the original rectangular dimensions.
+[`Hypotheses.product_diagonal`](./PathDiagonal.lean#L27) recombines the Hermitian parts. [`Hypotheses.diagonal_limit`](./SampleDiagonal.lean#L29) absorbs the common eigenbasis into both changes of coordinates. The finite-penalty comparisons [`pair_approx`](./FiniteComparison.lean#L19) and [`hexagon_approx`](./FiniteComparison.lean#L23) are auxiliary results. Both parts of Lemma S1 use the continuous regularization below.
 
 ### Frequency transport on the approximating sequence
 
@@ -358,6 +358,12 @@ The convention in [`transform`](./FourierBeta.lean#L16) uses angular frequency. 
 
 [`direct_objective`](./ObjectiveDirect.lean#L19) decomposes a diagonal tuple into scalar objectives, including zero entries. [`direct_penalty`](./PenaltyDirect.lean#L47) and [`direct_pair`](./ProbeDirect.lean#L36) exchange finite sums with the integrals. [`direct_upper`](./ObjectiveDirect.lean#L42) applies the scalar maximum to each entry by homogeneity. [`change_estimate`](./ObjectiveModulus.lean#L32) and [`objective_convergence`](./ObjectiveLimit.lean#L39) control the objective on varying matrix sizes using a fixed cutoff followed by a vanishing cutoff. [`Repair.changed`](./RepairLimits.lean#L33) transfers the two limits from the original maximizers through the repair and matched coordinate changes. [`Repair.le_scalar`](./ContinuousScalar.lean#L19) takes the limit of the diagonal upper bounds. [`best_eq_fixed`](./ContinuousScalar.lean#L32) combines this with the inclusion of size one in the supremum.
 
+### Sections S3 and S6. Uniform approximation and removal of both parameters
+
+[`OrthogonalMap.flag_inner_combine`](./FlagOverlap.lean#L49) computes the overlap with the common-flag embedding. [`OrthogonalMap.flag_distance`](./FlagDistance.lean#L40) gives the distance bound $\sqrt{2a}$. [`OrthogonalMap.flag_uniform`](./FlagUniform.lean#L40) compares conditional entropies with the same untouched marginal. Lean-QIT's conditional entropy continuity theorem uses the common-state binary mixture and gives a modulus in the fixed flagged output dimension. [`full_error`](./UniformRegulation.lean#L39) includes the two continuous regularizers, the zero tuple and the homogeneous mass factor.
+
+[`delta`](./UniformDelta.lean#L22) is the supremum over unit tuples of every finite square size. [`delta_bounds`](./UniformDelta.lean#L38) and [`totalError_limit`](./UniformRegulation.lean#L21) control it jointly as both parameters tend to zero. [`scalar_error`](./ScalarError.lean#L37) applies this bound at the given tuple and at the size-one maximum. [`remove_regulation`](./RemoveRegulation.lean#L20) takes the joint limit. [`rectangular`](./RemoveRegulation.lean#L43) pads arbitrary rectangular blocks. [`two_block`](./CycleClosure.lean#L11) and [`six_block`](./CycleClosure.lean#L18) supply the two choices of coefficient map, cost and cycle from Lemma S1.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |
@@ -484,7 +490,7 @@ The statements below instantiate the analytic estimates inside their proofs. The
 | Corollary 5 on the support of a given average input | [`corollary_five_local`](./MainResults.lean#L66), [`fixed_with_mutual`](./MainResults.lean#L57) |
 | Corollary 5 for all averages and all finite block lengths | [`corollary_five_fixed`](./MainResults.lean#L73), [`eligible_block_chi`](./MainResults.lean#L79) |
 | Corollary 5 for Holevo information and classical capacity | [`corollary_five`](./MainResults.lean#L86) |
-| Lemma S1 for two blocks and six blocks | [`two_block`](./CycleClosure.lean#L28), [`six_block`](./CycleClosure.lean#L31), [`two_block_matrix`](./CycleClosure.lean#L33) |
+| Lemma S1 for two blocks and six blocks | [`two_block`](./CycleClosure.lean#L11), [`six_block`](./CycleClosure.lean#L18), [`two_block_matrix`](./CycleClosure.lean#L24) |
 
 ### Necessary conditions for a violation
 
