@@ -12,7 +12,7 @@ variable {I B E : Type} [Fintype I] [DecidableEq I] [Fintype B] [DecidableEq B]
     {C : CMatrix I} {w : u.Samples K C} {a : ℝ}
 
 namespace Probe
-variable (v : w.Probe) (h : CycleData u K C a) (hu : u.Separated) (d : w.Cut)
+variable (v : w.Probe) (h : CycleData u K C a) (hu : u.Separated) (ho : w.Optimal) (d : w.Cut)
 
 omit [DecidableEq E] in
 theorem cost_error (Z : w.Tuples) (hz : w.scale.Moderate (fun j => tupleMass (Z j))) :
@@ -27,15 +27,15 @@ theorem cost_error (Z : w.Tuples) (hz : w.scale.Moderate (fun j => tupleMass (Z 
     (mul_le_mul_of_nonneg_right (u.shifted_size _ _ _) (Real.sqrt_nonneg _)) (Real.sqrt_nonneg _)
 
 variable [Nonempty I]
-include hu
+include hu ho
 
 theorem row_error (Z : w.Tuples) (hz : w.scale.Moderate (fun j => tupleMass (Z j))) :
     w.scale.Fast (fun j => u.first h.regular.orthogonal C (d.k j) (w j).Y (v.fromRow Z j)) :=
-  w.stationary h.regular.orthogonal h.herm hu d (v.mFromRow hz)
+  w.stationary h.regular.orthogonal ho h.herm hu d (v.mFromRow hz)
 
 theorem col_error (Z : w.Tuples) (hz : w.scale.Moderate (fun j => tupleMass (Z j))) :
     w.scale.Fast (fun j => u.first h.regular.orthogonal C (d.k j) (w j).Y (v.fromCol Z j)) :=
-  w.stationary h.regular.orthogonal h.herm hu d (v.mFromCol hz)
+  w.stationary h.regular.orthogonal ho h.herm hu d (v.mFromCol hz)
 
 end Probe
 end StrongAdditivity.Regulation.Samples

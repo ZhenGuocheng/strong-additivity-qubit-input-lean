@@ -12,9 +12,9 @@ theorem CycleData.approximation {I B E : Type} [Fintype I] [DecidableEq I] [None
     (h : CycleData u K C a) (hg : u.Separated) (hc : SingleCycle u.row u.col) :
     u.Approximable K C := by
   apply u.approximable_of_samples h.regular h.herm
-  intro w
-  have he : w.Hypotheses := ⟨⟨a,h⟩,hg,hc⟩
-  exact he.diagonal_limit
+  intro w ho
+  have he : w.Hypotheses := ⟨ho.log_laws h hg,hc⟩
+  exact he.diagonal_limit h
 
 theorem pair_approx : PairApprox := by
   intro B E _ _ _ _ V C hc a ha ha' t ht _

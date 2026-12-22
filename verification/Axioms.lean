@@ -318,11 +318,15 @@ run_cmd do
 #print axioms Regulation.Samples.Central.extend
 #print axioms Regulation.Samples.Central.mutual
 #print axioms Regulation.Samples.Compatible.probe
+#print axioms Comparison.weighted_error_sq
+#print axioms Regulation.Samples.Optimal.log_laws
 #print axioms Regulation.Samples.Compatible.row_log
 #print axioms Regulation.Samples.Compatible.col_log
 #check Regulation.Samples.single
 #check Regulation.Samples.Central.mutual
 #check Regulation.Samples.Compatible.probe
+#check Comparison.weighted_error_sq
+#check Regulation.Samples.Optimal.log_laws
 #check Regulation.Samples.Compatible.row_log
 #check Regulation.Samples.Compatible.col_log
 

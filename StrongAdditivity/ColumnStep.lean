@@ -58,11 +58,10 @@ theorem Hypotheses.col_rel (hk : u.col.mate i = k) :
 theorem Compatible.exp_col (hp : w.Compatible P) (hk : u.col.mate i = k) :
     w.scale.Near (w.block k * (expStep (w.colDiff i) * (P k).R))
       (w.block k * ((P k).R * expStep (w.colDiff i))) := by
-  obtain ⟨a,ha⟩ := h.data
   have he : w.colDiff k = -w.colDiff i := by
     rw [colDiff,colDiff,(u.col.mate_eq).mpr hk.symm,hk,neg_sub]
   exact reverse_exp_comm (h.col_link i).log_bound (P k).right he
-    (h.col_link k).smooth (hp.col_log ha h.gap k)
+    (h.col_link k).smooth (h.logs.col hp k)
 
 end Regulation.Samples
 end StrongAdditivity

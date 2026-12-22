@@ -35,9 +35,9 @@ theorem Separated.ratio_power (h : u.Separated) (k : ℕ) :
 namespace Samples
 variable (w : u.Samples K C)
 
-theorem gap_power (h : u.Separated) {k : ℕ → ℕ} {j : ℕ} (hk : k j ≤ (w j).n * j) :
+theorem gap_power (ho : w.Optimal) (h : u.Separated) {k : ℕ → ℕ} {j : ℕ} (hk : k j ≤ (w j).n * j) :
     w.gap k j ≤ (1 + 4*u.ε*u.penaltyFactor) * (u.q^(k j))^63 := by
-  apply (w.gap_le k j).trans
+  apply (w.gap_le ho k j).trans
   rw [add_mul,one_mul]
   have h₁ : w.scale.x j ^ j ≤ (u.q^(k j))^63 := by
     change (u.p^(w j).n)^j ≤ _

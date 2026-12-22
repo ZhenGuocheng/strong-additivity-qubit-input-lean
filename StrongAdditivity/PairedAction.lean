@@ -28,9 +28,8 @@ variable [Nonempty I] [DecidableEq I] [DecidableEq E]
 theorem root (hm : w.Paired i M) (h : w.Hypotheses) :
     w.scale.Near (rootSeq (w.block i) * M) (M * rootSeq (w.block i)) := by
   obtain ⟨P,Q,hp,hq,he,hl,hr⟩ := hm.rep
-  obtain ⟨a,ha⟩ := h.data
   rw [he] at hr
-  exact adjoint_factor hl hr (hp.root_left hq ha h.gap h.orbit he)
+  exact adjoint_factor hl hr (hp.root_left hq h.logs h.orbit he)
 
 theorem comm (hm : w.Paired i M) (hn : w.Paired i N) (h : w.Hypotheses) :
     w.scale.Near (M * N * rootSeq (w.block i)) (N * M * rootSeq (w.block i)) := by

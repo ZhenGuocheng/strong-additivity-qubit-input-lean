@@ -24,15 +24,15 @@ theorem gradSeq_adj (X M : SeqMat A) :
 namespace Regulation.Samples
 variable {I B E : Type} [Fintype I] [Fintype B] [DecidableEq B] [Fintype E]
     {u : Regulation I} {K : I → Matrix B E ℂ} {C : CMatrix I} {w : u.Samples K C}
-    [Nonempty I] [DecidableEq I] [DecidableEq E] {a : ℝ} {i : I} {P Q : w.EndAt i}
+    [Nonempty I] [DecidableEq I] [DecidableEq E] {i : I} {P Q : w.EndAt i}
     (hp : w.Central i P) (hq : w.Central i Q)
-    (h : CycleData u K C a) (hu : u.Separated) (hc : SingleCycle u.row u.col)
-include hp hq h hu hc
+    (h : w.LogLaws) (hc : SingleCycle u.row u.col)
+include hp hq h hc
 
 theorem Central.root_left (he : Q.L = seqAdj P.L) :
     w.scale.Near (rootSeq (w.block i) * P.L) (P.L * rootSeq (w.block i)) := by
   obtain ⟨T,ht,ht'⟩ := hp.extend (w.single hc i)
-  have hm := (hq _ (ht.derivative h hu)).symm
+  have hm := (hq _ (ht.derivative h)).symm
   have hd := (derived T i).left
   rw [ht'] at hd
   have hb := (Wire.mutual_replace hd).mp hm
@@ -43,7 +43,7 @@ theorem Central.root_right (he : Q.R = seqAdj P.R) :
     w.scale.Near (rootSeq (seqAdj (w.block i)) * seqAdj P.R)
       (seqAdj P.R * rootSeq (seqAdj (w.block i))) := by
   obtain ⟨T,ht,ht'⟩ := hp.extend (w.single hc i)
-  have hm := (hq _ (ht.derivative h hu)).symm
+  have hm := (hq _ (ht.derivative h)).symm
   have hd := (derived T i).right
   rw [ht'] at hd
   have hb := ((Wire.mutual_replace_right hd).mp hm).adj.symm.neg

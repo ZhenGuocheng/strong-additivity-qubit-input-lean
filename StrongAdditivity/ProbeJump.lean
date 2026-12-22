@@ -23,8 +23,8 @@ theorem Cut.eventually_mem (d : w.Cut) (l : Label I) : ∀ᶠ j in atTop, l ∈ 
   · exact (d.large k).mono fun _ hj => (mem_labels _ _).mpr hj
 
 namespace Probe
-variable [Nonempty I] (v : w.Probe) (h : CycleData u K C a) (hu : u.Separated)
-include hu
+variable [Nonempty I] (v : w.Probe) (h : CycleData u K C a) (hu : u.Separated) (ho : w.Optimal)
+include hu ho
 
 theorem fast_jump (l : Label I) :
     w.scale.Fast (fun j => HS ((u.component h.regular.orthogonal l).jump (w j).Y
@@ -33,7 +33,7 @@ theorem fast_jump (l : Label I) :
   have hw := u.weight_pos l
   apply DecayScale.Fast.of_sq
   apply ((DecayScale.Moderate.const w.scale (u.coeffWeight l)⁻¹).mul_fast
-    (v.fast_sum h hu d hd)).of_bound
+    (v.fast_sum h hu ho d hd)).of_bound
   filter_upwards [d.eventually_mem l] with j hj
   rw [abs_of_nonneg (sq_nonneg _),HS_sq,← div_eq_inv_mul,le_div_iff₀' hw]
   exact u.subterm_le h.regular.orthogonal (d.k j)
@@ -42,12 +42,12 @@ theorem fast_jump (l : Label I) :
 include h in
 theorem row_jump (i : I) :
     w.scale.Fast (fun j => HS ((u.sideMap u.row 0 i).jump (w j).Y (v.D j) (v.T j))) :=
-  v.fast_jump h hu (some (true,0,i))
+  v.fast_jump h hu ho (some (true,0,i))
 
 include h in
 theorem col_jump (i : I) :
     w.scale.Fast (fun j => HS ((u.sideMap u.col 0 i).adj.jump (w j).Y (v.D j) (v.T j))) :=
-  v.fast_jump h hu (some (false,0,i))
+  v.fast_jump h hu ho (some (false,0,i))
 
 end Probe
 end StrongAdditivity.Regulation.Samples

@@ -26,12 +26,12 @@ variable {B E : Type} [Fintype B] [DecidableEq B] [Fintype E]
     {u : Regulation I} {K : I → Matrix B E ℂ} {C : CMatrix I} {w : u.Samples K C}
     [DecidableEq I] [DecidableEq E] [Nonempty I]
 
-theorem Hypotheses.diagonal_limit (h : w.Hypotheses) : w.DiagonalLimit := by
+theorem Hypotheses.diagonal_limit (h : w.Hypotheses) {a : ℝ} (ha : CycleData u K C a) :
+    w.DiagonalLimit := by
   let o := Classical.arbitrary I
   obtain ⟨L,R,M,hl,hr,h₁,h₂,hm,he⟩ := h.path_image o
   obtain ⟨Z,U,hz,hd⟩ := h.product_diagonal hm
   choose z hdiag using hd
-  obtain ⟨a,ha⟩ := h.data
   let W := fun j => changeBlocks (coordinate L U j) (coordinate R U j) (w j).Y
   have hg (j : ℕ) := coordinate_gauge (u := u) hl hr h₁ h₂ U j
   refine ⟨W,fun j b i => z i j b,fun j => (hg j).mass _,fun j => (hg j).score _ ha _,?_⟩

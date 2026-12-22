@@ -38,18 +38,16 @@ include hp
 theorem Compatible.row_frequency (hk : u.row.mate i = k) (ht : ∀ j, |τ j| ≤ b) :
     let T := relative (w.block k) (w.block i) τ
     w.scale.Near (T * (P i).L * rootSeq (w.block i)) ((P k).L * T * rootSeq (w.block i)) := by
-  obtain ⟨a,ha⟩ := h.data
   subst k
   have hu := (polar_unit (w.block i)).poly w.scale
   exact link_transport (h.row_link i) (h.row_back rfl) ht (P i).left (P _).left
     ((hu.mul (P i).right).mul hu.adj) (left_action (P i)) (near_root_iff.mpr (hp.row i))
-    (near_root_iff.mpr (hp.row_log ha h.gap i))
+    (near_root_iff.mpr (h.logs.row hp i))
 
 theorem Compatible.col_frequency (hk : u.col.mate i = k) (ht : ∀ j, |τ j| ≤ b) :
     let T := powers (w.block k) τ * (polarSeq (w.block k) * seqAdj (polarSeq (w.block i))) *
       powers (w.block i) (-τ)
     w.scale.Near (T * (P i).L * rootSeq (w.block i)) ((P k).L * T * rootSeq (w.block i)) := by
-  obtain ⟨a,ha⟩ := h.data
   dsimp only
   rw [Frequency.col_change,near_root_iff,← coord_iff]
   have he := hp.unit_col h hk
@@ -66,6 +64,6 @@ theorem Compatible.col_frequency (hk : u.col.mate i = k) (ht : ∀ j, |τ j| ≤
   exact link_transport (h.col_link i) (h.col_back rfl) ht (right_poly _ (P i).left)
     (right_poly _ (P _).left) (P i).right (right_action (P i)) hd
     (move_comm (right_poly _ (P i).left) (P i).right (right_action (P i))
-      (h.col_link i).smooth (remove_polar (hp.col_log ha h.gap i)))
+      (h.col_link i).smooth (remove_polar (h.logs.col hp i)))
 
 end StrongAdditivity.Regulation.Samples

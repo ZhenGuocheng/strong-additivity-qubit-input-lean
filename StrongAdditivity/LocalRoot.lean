@@ -10,20 +10,20 @@ open Matrix QIT
 
 variable {I B E : Type} [Fintype I] [Fintype B] [DecidableEq B] [Fintype E]
     {u : Regulation I} {K : I → Matrix B E ℂ} {C : CMatrix I} {w : u.Samples K C}
-    [DecidableEq I] [DecidableEq E] [Nonempty I] {a : ℝ}
-    (h : CycleData u K C a) (hu : u.Separated)
+    [DecidableEq I] [DecidableEq E] [Nonempty I]
+    (h : w.LogLaws)
 
-include h hu
+include h
 
 theorem row_central {i : I} {P : w.EndAt i}
     (he : w.scale.Near (P.L * w.block i) (w.rowDiff i * w.block i)) : w.Central i P :=
-  fun _ ht => (Wire.mutual_replace he).mpr (ht.row_log h hu i)
+  fun _ ht => (Wire.mutual_replace he).mpr (h.row ht i)
 
 theorem col_central {i : I} {P : w.EndAt i}
     (he : w.scale.Near (w.block i * P.R) (w.block i * w.colDiff i)) : w.Central i P :=
-  fun _ ht => (Wire.mutual_replace_right he).mpr (ht.col_log h hu i)
+  fun _ ht => (Wire.mutual_replace_right he).mpr (h.col ht i)
 
-variable (hc : SingleCycle u.row u.col) (w : u.Samples K C)
+variable (hc : SingleCycle u.row u.col)
 include hc
 
 theorem row_root (i : I) :
@@ -39,9 +39,9 @@ theorem row_root (i : I) :
     f.source_left F G (w.block_hs i) (w.block_hs k) rfl rfl
   have hr : w.scale.Near (Q.L * w.block i) (w.rowDiff i * w.block i) :=
     f.target_left F G (w.block_hs i) (w.block_hs k) rfl rfl
-  have hp := row_central (P := P) h hu hl
-  have hq := row_central (P := Q) h hu hr
-  have hh := hp.root_left hq h hu hc he
+  have hp := row_central (P := P) h hl
+  have hq := row_central (P := Q) h hr
+  have hh := hp.root_left hq h hc he
   rw [he] at hr
   exact root_replace (w.rowDiff_adj i) hl hr hh
 
@@ -59,9 +59,9 @@ theorem col_root (i : I) :
     f.source_right F G (w.block_hs i) (w.block_hs k) rfl rfl
   have hr : w.scale.Near (w.block i * Q.R) (w.block i * w.colDiff i) :=
     f.target_right F G (w.block_hs i) (w.block_hs k) rfl rfl
-  have hp := col_central (P := P) h hu hl
-  have hq := col_central (P := Q) h hu hr
-  have hh := hp.root_right hq h hu hc he
+  have hp := col_central (P := P) h hl
+  have hq := col_central (P := Q) h hr
+  have hh := hp.root_right hq h hc he
   have hl' := hl.adj
   have hr' := hr.adj
   rw [seqAdj_mul,seqAdj_mul,colDiff_adj] at hl' hr'

@@ -31,7 +31,7 @@ variable {I B E : Type} [Fintype I] [DecidableEq I] [Nonempty I] [Fintype B] [De
 
 namespace Samples
 
-theorem first_rate (hc : C.IsHermitian) (h : u.Separated) {k : ℕ → ℕ} {j : ℕ}
+theorem first_rate (ho : w.Optimal) (hc : C.IsHermitian) (h : u.Separated) {k : ℕ → ℕ} {j : ℕ}
     (hl : k j ≤ (w j).n * j) (Z : I → CMatrix (w j).A) :
     |u.first hk C (k j) (w j).Y Z| ≤
       ((1 + 4*u.ε*u.penaltyFactor) + u.weightBound * gainError B (w j).Y Z +
@@ -43,7 +43,7 @@ theorem first_rate (hc : C.IsHermitian) (h : u.Separated) {k : ℕ → ℕ} {j :
   have hm := tupleMass_nonneg Z
   have hs := costSize_nonneg C
   have := nonempty_of_mass (by linarith [(w j).lower] : 0 < tupleMass (w j).Y)
-  apply first_scale_bound hr hr' (by positivity) (by positivity) (w.gap_power h hl)
+  apply first_scale_bound hr hr' (by positivity) (by positivity) (w.gap_power ho h hl)
   exact u.first_abs hk hc _ _ _ (pow_nonneg hr.le _) (pow_le_one₀ hr.le hr')
 
 end Samples

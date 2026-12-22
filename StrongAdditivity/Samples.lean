@@ -1,7 +1,7 @@
 import StrongAdditivity.ComparableApprox
 import StrongAdditivity.DecayRules
 
-/-! # A sequence of invertible tuples with rapidly vanishing optimality gaps -/
+/-! # Comparable invertible tuples and discrete near-maximizers -/
 
 noncomputable section
 namespace StrongAdditivity.Regulation
@@ -10,7 +10,8 @@ open Matrix QIT Filter Topology
 variable {I B E : Type} [Fintype I] [Fintype B] [DecidableEq B]
     [Fintype E] {u : Regulation I} {K : I → Matrix B E ℂ} {C : CMatrix I}
 
-structure Sample (u : Regulation I) (K : I → Matrix B E ℂ) (C : CMatrix I) (j : ℕ) where
+structure Sample (u : Regulation I) {B E : Type} [Fintype B] [DecidableEq B] [Fintype E]
+    (K : I → Matrix B E ℂ) (C : CMatrix I) (j : ℕ) where
   n : ℕ
   large : j ≤ n
   A : Type
@@ -25,24 +26,30 @@ structure Sample (u : Regulation I) (K : I → Matrix B E ℂ) (C : CMatrix I) (
   lower : 1/2 ≤ tupleMass Y
   upper : tupleMass Y ≤ 2
   mass : |tupleMass Y-1| ≤ (u.p^n)^j
-  near : u.optimum K C * tupleMass Y - (u.p^n)^j ≤ u.score K C N Y
 
 attribute [instance] Sample.finite Sample.decideEq
 
 abbrev Samples (u : Regulation I) (K : I → Matrix B E ℂ) (C : CMatrix I) :=
   (j : ℕ) → u.Sample K C j
 
+/-- The discrete objective is used only for the geometric approximation argument. -/
+def Samples.Optimal (w : u.Samples K C) : Prop :=
+  ∀ j, u.optimum K C * tupleMass (w j).Y - (u.p^(w j).n)^j ≤ u.score K C (w j).N (w j).Y
+
 theorem samples_exist [DecidableEq I] [DecidableEq E] [Nonempty I] (u : Regulation I) {a : ℝ}
     (hk : RegularCoefficients K a) (hc : C.IsHermitian) :
-    Nonempty (u.Samples K C) := by
-  suffices h : ∀ j : ℕ, Nonempty (u.Sample K C j) from ⟨fun j => Classical.choice (h j)⟩
+    ∃ w : u.Samples K C, w.Optimal := by
+  suffices h : ∀ j : ℕ, ∃ z : u.Sample K C j,
+      u.optimum K C * tupleMass z.Y - (u.p^z.n)^j ≤ u.score K C z.N z.Y by
+    choose w hw using h
+    exact ⟨w,hw⟩
   intro j
   obtain ⟨n,hn,h⟩ := ((eventually_ge_atTop j).and
     (u.comparable_approx hk hc (pow_pos u.p_pos j))).exists
   obtain ⟨A,_,_,Y,N,δ,_,hδ,hg,ho,hl,hu,hm,hq⟩ := h 0
   have he : (u.p^j)^n = (u.p^n)^j := by rw [← pow_mul,← pow_mul,Nat.mul_comm]
   rw [he] at hm hq
-  exact ⟨⟨n,hn,A,Y,N,δ,hδ,hg,ho,hl,hu,hm,hq⟩⟩
+  exact ⟨⟨n,hn,A,Y,N,δ,hδ,hg,ho,hl,hu,hm⟩,hq⟩
 
 namespace Samples
 
@@ -61,12 +68,13 @@ theorem fast_power : w.scale.Fast (fun j => w.scale.x j ^ j) :=
 theorem fast_mass : w.scale.Fast (fun j => tupleMass (w j).Y - 1) :=
   w.fast_power.of_bound (Eventually.of_forall fun j => (w j).mass)
 
-theorem fast_gap [DecidableEq I] [DecidableEq E] (hk : OrthogonalMap K (fun _ => 1)) (hc : C.IsHermitian) :
+theorem fast_gap [DecidableEq I] [DecidableEq E] (ho : w.Optimal)
+    (hk : OrthogonalMap K (fun _ => 1)) (hc : C.IsHermitian) :
     w.scale.Fast (fun j => u.optimum K C * tupleMass (w j).Y - u.score K C (w j).N (w j).Y) := by
   apply w.fast_power.of_bound
   refine Eventually.of_forall fun j => ?_
   rw [abs_of_nonneg (sub_nonneg.mpr (u.score_le hk hc _ _))]
-  exact sub_le_comm.mp (w j).near
+  exact sub_le_comm.mp (ho j)
 
 end Samples
 end StrongAdditivity.Regulation
