@@ -442,3 +442,13 @@ run_cmd do
 #print axioms Reflection.line_equality
 #check Reflection.Touch
 #check Reflection.line_equality
+#print axioms Reflection.common_equality
+#print axioms Binary.positive_peak
+#print axioms Binary.aligned_peak
+#print axioms Binary.optimal_add
+#print axioms Binary.pinch
+#print axioms Binary.positive_diagonal
+#print axioms Binary.scalar_dominates
+#print axioms Binary.binary_bound
+#check Binary.ScalarBound
+#check Binary.binary_bound

@@ -272,6 +272,16 @@ For the first marginal, [`EF_phase_bound`](./PhaseEnsemble.lean#L30) applies con
 
 This entropy argument is used for the reflection step in the two-column problem. The underlying reflection construction is described in [Vuong, §5](https://zenodo.org/records/25179211).
 
+### Reduction to two scalar columns with an auxiliary matrix
+
+[`binary_bound`](./BinaryBound.lean#L14) transfers any [`ScalarBound`](./ScalarGrid.lean#L18) to four rectangular blocks $X_{ij}$ and an arbitrary positive semidefinite matrix $V$ on the row space. For $g(A)=\operatorname{Tr}(A\log A)$ the objective is
+$$g(XX^*+V)-g(V)-\sum_{i,j}g(X_{ij}X_{ij}^*).$$
+The linear upper bound charges the four squared Hilbert–Schmidt norms and the traces of the two diagonal blocks of $V$. The coefficients can have either sign. This is the scalar testing step of [Adesso and Fang, Appendix C](https://arxiv.org/abs/2612.26557).
+
+* [`positive_peak`](./BinaryPeak.lean#L72) obtains a normalized maximizer at a fixed square block size if a violation exists. [`aligned_peak`](./BinaryPolar.lean#L81) arranges for the four polar factors to be diagonal and the auxiliary amplitude to be positive semidefinite.
+* [`common_equality`](./CommonPencil.lean#L78) applies the rigidity theorem to Hermitian dilations. [`optimal_add`](./PositiveParts.lean#L64) proves that maximizers with common polar factors can be added. Positivity prevents cancellation to zero.
+* [`pinch`](./OptimalPinch.lean#L14) adds conjugates by coordinate sign changes. After all coordinates have been treated, [`positive_diagonal`](./OptimalPinch.lean#L39) and [`ScalarBound.assembled`](./ScalarGrid.lean#L67) reduce the objective to a sum of scalar objectives. [`scalar_square`](./ScalarDominates.lean#L29) inserts the square root of $V$. Isometric embeddings preserve the charges and entropy terms for rectangular blocks.
+
 ## The three-dimensional skew-symmetric case
 
 | Unconditional result | Lean declaration |

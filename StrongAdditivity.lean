@@ -28,3 +28,4 @@ import StrongAdditivity.UnitTransport
 import StrongAdditivity.PathImage
 import StrongAdditivity.RankConsequences
 import StrongAdditivity.PencilRigidity
+import StrongAdditivity.BinaryBound
