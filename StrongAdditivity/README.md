@@ -333,29 +333,37 @@ For $X$ with the prescribed signs and square-root amplitudes, put $F_\varepsilon
 
 ## Main results
 
-| Unconditional result | Lean declaration |
+The statements below instantiate the analytic estimates inside their proofs. The rank conditions are the ones in the paper. All entropy and rate expressions use natural logarithms.
+
+| Statement | Lean declaration |
 | --- | --- |
-| Theorem 1, either rank hypothesis | [`strong_eligible`](./TwoRow.lean#L35) |
-| Theorem 1B, including mixed joint states | [`strong_upper_two`](./TwoRow.lean#L29) |
-| Theorem 1A, including mixed joint states | [`strong_rank_two`](./RankConsequences.lean#L17) |
-| Corollary 2 for all qubit-input channels with arbitrary partners | [`qubit_minimum`](./RankConsequences.lean#L36) |
-| Minimum-output lower bound on mixed inputs of Schmidt number at most two | [`schmidt_number_bound`](./RankConsequences.lean#L50) |
-| Corollary 3 for rank at most two | [`EF_add_rank_two`](./RankConsequences.lean#L21) |
-| Corollary 4 for rank at most two, including the correlated-state bound | [`rank_two_cost`](./RankConsequences.lean#L24), [`rank_two_correlated`](./RankConsequences.lean#L28) |
-| Corollary 5, fixed average and all three communication equalities for a qubit input | [`qubit_fixed`](./RankConsequences.lean#L40), [`qubit_capacity`](./RankConsequences.lean#L45) |
-| Lemma S1 and its matrix formulation | [`two_block`](./CycleClosure.lean#L28), [`six_block`](./CycleClosure.lean#L31), [`two_block_matrix`](./CycleClosure.lean#L33) |
+| Theorem 1 for all joint states | [`strong_eligible`](./TwoRow.lean#L35), [`strong_rank_two`](./RankConsequences.lean#L17), [`strong_upper_two`](./TwoRow.lean#L29) |
+| Corollary 2 for either channel condition | [`corollary_two`](./MainResults.lean#L36) |
+| Corollary 3 for either condition on the state | [`corollary_three`](./MainResults.lean#L42) |
+| Corollary 4 for products and correlated states | [`corollary_four`](./MainResults.lean#L47), [`corollary_four_correlated`](./MainResults.lean#L52) |
+| Corollary 5 on the support of a given average input | [`corollary_five_local`](./MainResults.lean#L66), [`fixed_with_mutual`](./MainResults.lean#L57) |
+| Corollary 5 for all averages and all finite block lengths | [`corollary_five_fixed`](./MainResults.lean#L73), [`eligible_block_chi`](./MainResults.lean#L79) |
+| Corollary 5 for Holevo information and classical capacity | [`corollary_five`](./MainResults.lean#L86) |
+| Lemma S1 for two blocks and six blocks | [`two_block`](./CycleClosure.lean#L28), [`six_block`](./CycleClosure.lean#L31), [`two_block_matrix`](./CycleClosure.lean#L33) |
 
-### Consequences of the upper-rank bound
+### Necessary conditions for a violation
 
-The pure-state estimate [`upper_two_pure`](./TwoRow.lean#L22) and [`two_block`](./CycleClosure.lean#L28) supply the two reduction hypotheses in the following lemmas.
-
-| Consequence of (1B) | Lean implication |
+| Conclusion | Lean declaration |
 | --- | --- |
-| Minimum output entropy for pure-output rank at most two | [`low_output_minimum`](./Channels.lean#L90) |
-| Necessary conditions on Schmidt supports and dilation dimensions | [`necessary_pure`](./Witness.lean#L45), [`failure_dimensions`](./Counterexamples.lean#L44), [`failure_choi`](./Counterexamples.lean#L51) |
-| Regularized entanglement of formation for the full disjunction | [`EC_eligible`](./EntanglementCost.lean#L64), [`EC_correlated_eligible`](./EntanglementCost.lean#L69) |
-| Fixed-average Holevo bound on the specified support | [`fixedChi_on_support`](./Channels.lean#L97) |
-| Communication equalities for pure-output rank at most two | [`low_output_communication`](./Capacity.lean#L108) |
+| Equal Schmidt support dimensions, lower bound of three and both image tests | [`pure_witness`](./WitnessResults.lean#L15) |
+| Mixed inputs must have Schmidt number at least three | [`schmidt_number_bound`](./RankConsequences.lean#L50), [`mixed_witness`](./WitnessResults.lean#L23) |
+| The two marginal supports of any violating input | [`witness_supports`](./WitnessResults.lean#L27) |
+| Lower bounds for both input, output and environment dimensions, and both Choi ranks | [`counterexample_dimensions`](./WitnessResults.lean#L39), [`counterexample_choi`](./WitnessResults.lean#L45) |
+| At least two input qubits and two output qubits per channel | [`LargeDilation.qubits`](./Counterexamples.lean#L72) |
+| Full input support for a qutrit and an invertible matrix in the three-qutrit case | [`qutrit_witness`](./WitnessResults.lean#L57), [`qutrit_invertible`](./WitnessResults.lean#L77) |
+
+### The chosen measurement and the relative entropy term
+
+[`retained_two`](./MainResults.lean#L19) keeps the average entanglement of the specified ensemble. [`retained_two_kl`](./MainResults.lean#L26) also keeps the classical relative entropy inside the first convex roof.
+
+* [`postInput_matrix`](./InputBlocks.lean#L57) identifies the diagonal blocks of the mixed channel input, including zero-probability outcomes. [`qubit_input_reference`](./ChannelInterpretation.lean#L70) gives the bound for an arbitrary reference. [`qubit_reference_minimum`](./ChannelInterpretation.lean#L91) replaces the first term by the minimum output entropy.
+* [`rank_one_input_product`](./ChannelInterpretation.lean#L29) and [`rank_one_input_exact`](./ChannelInterpretation.lean#L57) give the product structure and equality at a rank-one input marginal.
+* For the two matrix units in [`two_label_matrices`](./RelativeEntropyExample.lean#L72), both marginals have zero entanglement of formation. [`log_two_gain`](./RelativeEntropyExample.lean#L82) computes the full $\log 2$ correction. [`copied_example`](./RelativeEntropyExample.lean#L58) proves the same identity with $\log n$ for $n$ equally weighted labels.
 
 ## Asymptotic statements
 

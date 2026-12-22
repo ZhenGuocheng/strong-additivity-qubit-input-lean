@@ -33,3 +33,6 @@ import StrongAdditivity.StationaryPath
 import StrongAdditivity.MonotoneSlope
 import StrongAdditivity.BinaryIncrement
 import StrongAdditivity.TwoRow
+import StrongAdditivity.ChannelInterpretation
+import StrongAdditivity.WitnessResults
+import StrongAdditivity.RelativeEntropyExample

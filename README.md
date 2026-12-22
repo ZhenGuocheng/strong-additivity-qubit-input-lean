@@ -12,7 +12,17 @@ $$
 
 The argument passes through strong superadditivity of entanglement of formation under two different rank conditions. All entropies here are in nats.
 
-**Formalization status.** Lean verifies [both rank conditions in Theorem 1](./StrongAdditivity/TwoRow.lean#L35), [the qubit-input equality](./StrongAdditivity/RankConsequences.lean#L36) and [both parts of Lemma S1](./StrongAdditivity/CycleClosure.lean#L28). The [proof guide](./StrongAdditivity/README.md) describes the reductions and links the results on entanglement cost and communication.
+## Results
+
+| Statement | Lean proof |
+| --- | --- |
+| Theorem 1 · Strong superadditivity of entanglement of formation | [Either rank condition](./StrongAdditivity/TwoRow.lean#L35) |
+| Corollary 2 · Minimum output entropy | [Additivity](./StrongAdditivity/MainResults.lean#L36) · [Witness restrictions](./StrongAdditivity/WitnessResults.lean#L15) |
+| Corollary 3 · Entanglement of formation | [Product equality](./StrongAdditivity/MainResults.lean#L42) |
+| Corollary 4 · Entanglement cost | [Products](./StrongAdditivity/MainResults.lean#L47) · [Correlated states](./StrongAdditivity/MainResults.lean#L52) |
+| Corollary 5 · Classical communication | [Fixed average](./StrongAdditivity/MainResults.lean#L66) · [Holevo information and capacity](./StrongAdditivity/MainResults.lean#L86) |
+
+The [proof guide](./StrongAdditivity/README.md) links the definitions, the two- and six-block inequalities, the support classification and the [asymptotic statements](./StrongAdditivity/README.md#asymptotic-statements). Entanglement cost is expressed as regularized entanglement of formation.
 
 ## Verification
 

@@ -501,3 +501,49 @@ run_cmd do
 #check upper_two_pure
 #check strong_upper_two
 #check strong_eligible
+#print axioms strong_at
+#print axioms retained_two
+#print axioms retained_two_kl
+#print axioms eligible_channel
+#print axioms corollary_two
+#print axioms corollary_three
+#print axioms corollary_four
+#print axioms corollary_four_correlated
+#print axioms fixed_with_mutual
+#print axioms corollary_five_local
+#print axioms corollary_five_fixed
+#print axioms eligible_block_chi
+#print axioms corollary_five
+#print axioms pure_witness
+#print axioms mixed_witness
+#print axioms witness_supports
+#print axioms witness_dimensions
+#print axioms counterexample_dimensions
+#print axioms counterexample_choi
+#print axioms qutrit_witness
+#print axioms qutrit_invertible
+#print axioms postInput_matrix
+#print axioms rank_one_input_product
+#print axioms rank_one_input_exact
+#print axioms qubit_input_reference
+#print axioms qubit_reference_roof
+#print axioms qubit_reference_minimum
+#print axioms frame_ensemble
+#print axioms copy_kl
+#print axioms copied_example
+#print axioms two_label_matrices
+#print axioms log_two_gain
+#check corollary_two
+#check pure_witness
+#check mixed_witness
+#check counterexample_dimensions
+#check qutrit_invertible
+#check corollary_three
+#check corollary_four
+#check corollary_four_correlated
+#check corollary_five_local
+#check corollary_five_fixed
+#check corollary_five
+#check retained_two_kl
+#check qubit_input_reference
+#check log_two_gain
