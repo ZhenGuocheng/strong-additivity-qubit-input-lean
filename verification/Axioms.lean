@@ -713,3 +713,39 @@ run_cmd do
 #check Regulation.Samples.LinkActions.transport
 #check Regulation.Samples.UniformActions.transport
 #check Regulation.Samples.uniform_transport
+#print axioms IntegralProbe.scales
+#print axioms IntegralProbe.row_form
+#print axioms IntegralProbe.col_form
+#print axioms IntegralProbe.row_unit
+#print axioms IntegralProbe.col_unit
+#print axioms IntegralProbe.row_ok
+#print axioms IntegralProbe.col_ok
+#print axioms IntegralProbe.weighted_sq
+#print axioms IntegralProbe.density_mass
+#print axioms IntegralProbe.root_mass
+#print axioms IntegralProbe.penalty_tail
+#print axioms IntegralProbe.ordered_lower
+#print axioms IntegralProbe.probe_mass
+#print axioms IntegralProbe.test_integrable
+#print axioms IntegralProbe.exact_integrate
+#print axioms IntegralProbe.product_integral
+#print axioms IntegralProbe.fee_identity
+#print axioms IntegralProbe.test_identity
+#print axioms IntegralProbe.comparison
+#print axioms IntegralProbe.slack_exists
+#print axioms IntegralProbe.Slack.control
+#print axioms IntegralProbe.test_fast
+#print axioms IntegralProbe.average_exact
+#print axioms IntegralProbe.average_mass
+#print axioms IntegralProbe.split
+#print axioms IntegralProbe.dominated
+#print axioms IntegralProbe.near
+#print axioms IntegralProbe.shares
+#print axioms IntegralProbe.Maximizing.adaptive
+#print axioms IntegralProbe.scaled_mass
+#print axioms IntegralProbe.truncations
+#check IntegralProbe.objective
+#check IntegralProbe.Maximizing
+#check IntegralProbe.split
+#check IntegralProbe.truncations
+#check IntegralProbe.test_fast

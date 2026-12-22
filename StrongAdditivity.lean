@@ -42,3 +42,7 @@ import StrongAdditivity.ModuliCone
 import StrongAdditivity.SignExample
 import StrongAdditivity.RankThreeExample
 import StrongAdditivity.UniformTransport
+import StrongAdditivity.TestControl
+import StrongAdditivity.WeightedComm
+import StrongAdditivity.AverageBounds
+import StrongAdditivity.IntegralMaximizers
