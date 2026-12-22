@@ -59,3 +59,5 @@ import StrongAdditivity.DerivativeTable
 import StrongAdditivity.SmallCommutator
 import StrongAdditivity.IntegralLogLaws
 import StrongAdditivity.StageBounds
+import StrongAdditivity.CutCycle
+import StrongAdditivity.LogBins

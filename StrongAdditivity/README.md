@@ -320,6 +320,24 @@ The convention in [`transform`](./FourierBeta.lean#L16) uses angular frequency. 
 
 [`Bounds`](./ProbeStage.lean#L38) and [`Conclusions`](./ProbeStage.lean#L64) state the hypotheses and joint estimates for a single finite-dimensional instance. [`bracket_exists`](./ContinuousScale.lean#L28) puts a comparison scale between `M⁻³` and `M⁻²`. [`uniform_estimates`](./StageBounds.lean#L34) transfers both lemmas to all sufficiently large real `M` with a common accuracy requirement for all dimensions.
 
+### Section S6. Transport on a path and the two uses of the cycle
+
+[`FrequencyPath`](./LinkPaths.lean#L27) records a path of a fixed length. Every edge has its own bounded sequence of real frequencies. [`reverse`](./LinkPaths.lean#L43) and [`shift`](./LinkPaths.lean#L56) reverse a path and shift all frequencies by a common amount. [`FrequencyPath.pathest`](./PathNorms.lean#L36) proves both operator norm estimates by multiplying the relative factors.
+
+[`Compatible.representatives`](./ActionRepresentatives.lean#L32) selects the row and column actions, preserving the chosen source action exactly. [`step_action`](./PathTransport.lean#L18) invokes the Fourier transport lemma. [`FrequencyPath.transport`](./PathTransport.lean#L41) composes these weighted identities and [`FrequencyPath.action`](./PathTransport.lean#L57) gives the estimate on a path. [`FrequencyPath.loopcomm`](./FrequencyLoops.lean#L19) uses the single closing equation first with its own matrix and then with the first loop as the action. This works at any root and for independently varying bounded frequencies. [`FrequencyPath.shifted_inverse`](./FrequencyLoops.lean#L29) supplies the second loop used in the trace argument.
+
+### Section S6. Commutation with the square root
+
+[`loop_formula`](./LoopTrace.lean#L51) expands the trace of the commutator with the reversed and shifted loop. [`FrequencyPath.trace_fast`](./LoopBounds.lean#L19) applies the two-loop result and the complex Cauchy–Schwarz inequality. [`deriv_series`](./LoopSeries.lean#L20) differentiates the finite spectral sum. [`weighted_log_sq`](./LogSquare.lean#L30) and [`second_weight`](./LoopCurvature.lean#L22) bound the second derivative by two inverse moments. [`FrequencyPath.cross_term`](./LoopBounds.lean#L30) controls each moment by the path estimate, independently of the shift.
+
+[`taylor_step`](./TaylorStep.lean#L11) bounds the first derivative using a positive step and the curvature bound. [`first_sign`](./LoopSign.lean#L20) gives its signed spectral expansion, and [`first_lower`](./LoopSign.lean#L32) bounds four times the square of the Hilbert–Schmidt commutator by its norm. [`FrequencyPath.commroot`](./LoopRoot.lean#L23) applies these estimates with every even inverse power of `M` as step size.
+
+### Section S6. Local bases and the truncated log gap
+
+[`cut_tree`](./CutCycle.lean#L66) constructs the zero-frequency paths for the pair and the hexagon. [`cut_factor`](./TreeGauge.lean#L59) makes the polar unitaries equal to the identity on all but the omitted bipartite edge. [`factor`](./TreeGauge.lean#L69) gives the transformed matrices. [`closing_path`](./TreeGauge.lean#L34) realizes the remaining unitary by the zero-frequency cycle. [`mixed_path`](./GlobalComm.lean#L22) follows a path at the common frequency and returns at zero frequency. [`globalcomm`](./GlobalComm.lean#L51) applies square-root commutation to both kinds of loop at every vertex. [`globalcomp`](./GlobalComparison.lean#L35) gives both Gram comparisons with a common exponent.
+
+[`flow_diag`](./TreeSpectral.lean#L37) identifies the eigenvalues in the chosen coordinates. [`integral_oscillation`](./Oscillation.lean#L25) evaluates the exact integral on `[−1,1]` in terms of the sinc function. [`truncated_gap`](./TruncatedGap.lean#L46) proves the lower bound with constant `1/6`. [`integrated_gap`](./LogEnergy.lean#L44) sums this estimate over the spectral coordinates. [`logbins`](./LogBins.lean#L23) passes from arbitrary frequency selections to one rapid majorant for the integral.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |

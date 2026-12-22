@@ -1077,3 +1077,93 @@ run_cmd do
 #check IntegralProbe.Maximizing.fourier_transport
 #check IntegralProbe.Maximizing.fourier_uniform
 #check IntegralProbe.uniform_estimates
+#print axioms powers_root
+#print axioms powers_map
+#print axioms powers_add
+#print axioms Regulation.Samples.frequencyBridge_L
+#print axioms Regulation.Samples.Compatible.representatives
+#print axioms IntegralProbe.relative_product
+#print axioms IntegralProbe.relative_flow
+#print axioms IntegralProbe.flow_compare
+#print axioms Regulation.Samples.step_action
+#print axioms Regulation.Samples.FrequencyPath.unit
+#print axioms Regulation.Samples.FrequencyPath.reverse
+#print axioms Regulation.Samples.FrequencyPath.shift
+#print axioms Regulation.Samples.FrequencyPath.relative
+#print axioms Regulation.Samples.FrequencyPath.pathest
+#print axioms Regulation.Samples.FrequencyPath.moderate
+#print axioms Regulation.Samples.FrequencyPath.transport
+#print axioms Regulation.Samples.FrequencyPath.action
+#print axioms Regulation.Samples.FrequencyPath.loopcomm
+#print axioms Regulation.Samples.FrequencyPath.shifted_inverse
+#print axioms weighted_log_sq
+#print axioms taylor_step
+#print axioms hsInner_bound_complex
+#print axioms loop_trace_bound
+#print axioms trace_bracket
+#print axioms loop_formula
+#print axioms deriv_series
+#print axioms second_norm
+#print axioms first_sign
+#print axioms first_lower
+#print axioms cell_adjoint
+#print axioms second_weight
+#print axioms second_upper
+#print axioms commroot_step
+#print axioms Regulation.Samples.FrequencyPath.trace_fast
+#print axioms Regulation.Samples.FrequencyPath.cross_term
+#print axioms Regulation.Samples.FrequencyPath.curvature
+#print axioms Regulation.Samples.FrequencyPath.commroot
+#print axioms Regulation.Samples.zero_step
+#print axioms Regulation.Samples.FrequencyPath.row_extension
+#print axioms Regulation.Samples.FrequencyPath.col_extension
+#print axioms Regulation.Samples.rightFrom_step
+#print axioms Regulation.Samples.tree_pair
+#print axioms Regulation.Samples.tree_hex
+#print axioms Regulation.Samples.cut_tree
+#print axioms Regulation.Samples.frame_undo
+#print axioms Regulation.Samples.TreeFrame.at_base
+#print axioms Regulation.Samples.TreeFrame.closing_path
+#print axioms Regulation.Samples.TreeFrame.U_unit
+#print axioms Regulation.Samples.TreeFrame.R_unit
+#print axioms Regulation.Samples.TreeFrame.cols
+#print axioms Regulation.Samples.TreeFrame.cut_factor
+#print axioms Regulation.Samples.TreeFrame.factor
+#print axioms Regulation.Samples.TreeFrame.mixed_path
+#print axioms Regulation.Samples.TreeFrame.own_flow
+#print axioms Regulation.Samples.TreeFrame.at_vertex
+#print axioms Regulation.Samples.TreeFrame.globalcomm
+#print axioms Regulation.Samples.TreeFrame.H_frame
+#print axioms Regulation.Samples.TreeFrame.H_sq
+#print axioms Regulation.Samples.TreeFrame.globalcomp
+#print axioms Regulation.Samples.TreeFrame.root_diag
+#print axioms Regulation.Samples.TreeFrame.flow_diag
+#print axioms Regulation.Samples.TreeFrame.H_hs
+#print axioms Regulation.Samples.TreeFrame.logbins
+#print axioms scaled_norm_gram
+#print axioms relative_gram
+#print axioms oscillation_cos
+#print axioms integral_oscillation
+#print axioms oscillation_small
+#print axioms small_integral
+#print axioms large_integral
+#print axioms truncated_gap
+#print axioms wave_mass
+#print axioms flowEnergy_eq
+#print axioms integrated_gap
+#print axioms logEnergy_bound
+#check Regulation.Samples.FrequencyPath.pathest
+#check Regulation.Samples.FrequencyPath.action
+#check Regulation.Samples.FrequencyPath.loopcomm
+#check loop_formula
+#check first_lower
+#check second_upper
+#check commroot_step
+#check Regulation.Samples.FrequencyPath.commroot
+#check Regulation.Samples.cut_tree
+#check Regulation.Samples.TreeFrame.factor
+#check Regulation.Samples.TreeFrame.globalcomm
+#check Regulation.Samples.TreeFrame.globalcomp
+#check Regulation.Samples.TreeFrame.logbins
+#check integral_oscillation
+#check truncated_gap
