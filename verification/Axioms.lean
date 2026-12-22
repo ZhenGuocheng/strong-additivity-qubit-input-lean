@@ -429,3 +429,16 @@ run_cmd do
 #check schmidt_number_bound
 #check cross_pure
 #check upper_of_two_rows
+#print axioms Reflection.trace_poly
+#print axioms Reflection.sum_limit
+#print axioms Reflection.diff_sum
+#print axioms Reflection.liftTrace_support
+#print axioms Reflection.max_boundary_limit
+#print axioms Reflection.pencil_max
+#print axioms Reflection.half_plane_equality
+#print axioms Reflection.cluster
+#print axioms Reflection.trace_model
+#print axioms Reflection.Touch.slope
+#print axioms Reflection.line_equality
+#check Reflection.Touch
+#check Reflection.line_equality

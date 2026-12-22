@@ -261,6 +261,17 @@ The reduction to two rows uses an exact finite-dimensional alignment. Given rect
 
 For the first marginal, [`EF_phase_bound`](./PhaseEnsemble.lean#L30) applies concavity of entropy after a local phase correction depending on the measurement outcome. [`aligned_roof`](./AlignedRoof.lean#L20) computes the averaged qubit state. In [`two_row_basis`](./SmallReduction.lean#L20) only the basis on the first pair changes in the full array. The measurement on the other pair is used solely to exhibit a decomposition of the first marginal. [`small_of_compression`](./SmallReduction.lean#L70) also covers smaller dimensions and the other ordering of the parties.
 
+### Rigidity along a reflected line
+
+[`line_equality`](./PencilRigidity.lean#L75) concerns two Hermitian pencils $A+zB$ and $C+zD$ with $C,D$ positive semidefinite. The conditions [`Touch`](./RealContact.lean#L50) are imposed in both directions. They require identical quadratic traces and a real quadratic majorant for the difference of entropy sums, with contact at the base matrix. The theorem proves equality for every real $z$.
+
+* [`trace_poly`](./PolynomialSpectrum.lean#L72) identifies polynomial sums over the roots of the characteristic polynomial. [`sum_limit`](./SpectrumLimit.lean#L35) and [`diff_sum`](./SpectralAnalytic.lean#L52) prove continuity and holomorphic dependence under scalar hypotheses on a neighborhood of the spectrum. Eigenvalues are counted with multiplicity.
+* [`liftTrace_support`](./SpectralMinorant.lean#L29) constructs a local holomorphic minorant of a regularization of the spectral sum. [`max_boundary_limit`](./LiftMaximum.lean#L61) removes the regularization by compactness. [`pencil_max`](./PencilMaximum.lean#L67) applies this comparison to the two pencils in the upper half-plane.
+* [`cluster`](./ZeroCluster.lean#L58) bounds the small eigenvalues by a constant times the size of the perturbation. [`trace_model`](./TraceModel.lean#L88) gives the two expansions with a logarithmic remainder. [`Touch.slope`](./RealContact.lean#L67) recovers the linear coefficient from the real inequality.
+* [`half_plane_equality`](./BoundaryEquality.lean#L46) compares with a Poisson kernel outside a small disk at any proposed point of strict inequality. The logarithmic barrier controls the outer semicircle. The estimate along the positive imaginary axis then rules out strict inequality.
+
+This entropy argument is used for the reflection step in the two-column problem. The underlying reflection construction is described in [Vuong, §5](https://zenodo.org/records/25179211).
+
 ## The three-dimensional skew-symmetric case
 
 | Unconditional result | Lean declaration |

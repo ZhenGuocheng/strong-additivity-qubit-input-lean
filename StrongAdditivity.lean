@@ -27,3 +27,4 @@ import StrongAdditivity.LocalRoot
 import StrongAdditivity.UnitTransport
 import StrongAdditivity.PathImage
 import StrongAdditivity.RankConsequences
+import StrongAdditivity.PencilRigidity
