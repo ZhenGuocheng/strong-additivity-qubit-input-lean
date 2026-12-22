@@ -919,3 +919,29 @@ run_cmd do
 #check IntegralProbe.repair_trace
 #check IntegralProbe.lift_total
 #check IntegralProbe.samples_from_maxima
+#print axioms IntegralProbe.Harmonic.sigmoid_substitution
+#print axioms IntegralProbe.Harmonic.shift_convolution
+#print axioms IntegralProbe.Harmonic.psi_convolution
+#print axioms IntegralProbe.Harmonic.psi_sinh
+#print axioms IntegralProbe.Harmonic.transform_beta
+#print axioms IntegralProbe.Harmonic.betaProfile_integrable
+#print axioms IntegralProbe.Harmonic.transform_bell
+#print axioms IntegralProbe.Harmonic.transform_logistic
+#print axioms IntegralProbe.Harmonic.transform_product
+#print axioms IntegralProbe.Harmonic.shift_first
+#print axioms IntegralProbe.Harmonic.first_second
+#print axioms IntegralProbe.Harmonic.second_derivative
+#print axioms IntegralProbe.Harmonic.psi_transform
+#print axioms IntegralProbe.Harmonic.second_transform
+#print axioms IntegralProbe.Harmonic.multipliers_lower
+#print axioms IntegralProbe.Harmonic.psi_even
+#print axioms IntegralProbe.Harmonic.second_even
+#print axioms IntegralProbe.Harmonic.shift_balance
+#print axioms IntegralProbe.Harmonic.psi_decay
+#print axioms IntegralProbe.Harmonic.second_decay
+#check IntegralProbe.Harmonic.shift_convolution
+#check IntegralProbe.Harmonic.first_second
+#check IntegralProbe.Harmonic.second_derivative
+#check IntegralProbe.Harmonic.psi_transform
+#check IntegralProbe.Harmonic.second_transform
+#check IntegralProbe.Harmonic.multipliers_lower

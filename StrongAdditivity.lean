@@ -53,3 +53,5 @@ import StrongAdditivity.IntegralSupremum
 import StrongAdditivity.GradientResolvent
 import StrongAdditivity.GradientBound
 import StrongAdditivity.RepairedSequence
+import StrongAdditivity.KernelRegularity
+import StrongAdditivity.FourierMultipliers

@@ -290,6 +290,12 @@ The full ordered penalty is the sum of [`link`](./PairIntegral.lean#L22) over th
 
 [`admissible_exists`](./AdmissibleScale.lean#L27) synchronizes `R = M²` with the two exponential remainders. [`repair_contraction`](./RepairTraceNorm.lean#L33) gives the factor `2/R` for the sum of trace norms. [`repair_trace`](./TotalRepair.lean#L15) uses the positive fixed-point iteration and counts row and column terms separately, including parallel links. [`lift_total`](./TotalLift.lean#L15) uses the original polar unitaries and the square-root bound. [`samples_from_maxima`](./RepairedSequence.lean#L47) supplies the sequence of exact continuous maximizers and the comparable tuples required by Section S4.
 
+### Section S5. The scalar Fourier multipliers
+
+The convention in [`transform`](./FourierBeta.lean#L16) uses angular frequency. [`sigmoid_substitution`](./LogisticFactors.lean#L55) applies the change of variables `y ↦ exp(y)/(1+exp(y))`. This combines the exponential substitution with the map from the positive half-line to the unit interval. [`shift_convolution`](./KernelConvolution.lean#L38) and [`psi_convolution`](./KernelConvolution.lean#L61) derive the two scalar convolution identities. [`shift_first`](./LogisticDerivative.lean#L36) differentiates under the integral and integrates by parts. [`first_second`](./LogisticDerivative.lean#L74) gives the convolution of two logistic densities.
+
+[`transform_beta`](./FourierBeta.lean#L58) computes the two elementary transforms by Euler’s beta integral. [`transform_bell`](./EulerMultipliers.lean#L13) and [`transform_logistic`](./EulerMultipliers.lean#L26) apply the reflection formula, including the value at zero. [`transform_product`](./TransformProduct.lean#L26) proves the convolution rule by Fubini. [`psi_transform`](./FourierMultipliers.lean#L19) and [`second_transform`](./FourierMultipliers.lean#L24) are the two identities in `mult`. [`multipliers_lower`](./FourierMultipliers.lean#L48) gives a joint lower bound on every compact frequency interval. [`psi_decay`](./KernelRegularity.lean#L53) and [`second_decay`](./KernelRegularity.lean#L57) supply the exponential majorants for cutoff removal.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |
