@@ -465,3 +465,19 @@ run_cmd do
 #print axioms Bloch.Path.curvature
 #check Bloch.hessian_bound
 #check Bloch.Path.curvature
+#print axioms Bloch.gap_root
+#print axioms Bloch.surplus_max
+#print axioms Bloch.local_stationary
+#print axioms Bloch.envelope_jet
+#print axioms Bloch.concave_envelope
+#print axioms Bloch.envelope_scale
+#print axioms Bloch.scalar_envelope
+#print axioms Bloch.separate_upper
+#print axioms Bloch.binary_envelope
+#print axioms Bloch.binary_increment
+#print axioms Bloch.binary_initial
+#print axioms Bloch.binary_stationary
+#check Bloch.concave_envelope
+#check Bloch.binary_increment
+#check Bloch.binary_initial
+#check Bloch.binary_stationary

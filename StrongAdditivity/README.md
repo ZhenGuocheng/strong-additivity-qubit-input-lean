@@ -290,6 +290,15 @@ The real coordinates in [`Q`](./BlochPlane.lean#L12) are the trace, twice the of
 * This yields [`omega_difference`](./QubitComparison.lean#L62) when the two matrix logarithms have the same off-diagonal entry. [`response_bound`](./LogResponse.lean#L46) gives the dual quadratic bound. [`column_bound`](./ColumnSquares.lean#L51) completes squares for a single column. Adding the two columns gives [`hessian_bound`](./TableHessian.lean#L30).
 * [`Moves.grad`](./LogGradient.lean#L52) and [`velocity_moves`](./ColumnDerivatives.lean#L44) compute the derivatives of the logarithm and square-root amplitudes. [`Path.variation`](./StationaryPath.lean#L34) and [`Path.curvature`](./StationaryPath.lean#L43) give the first variation and the curvature bound along affine changes of the six masses. [`slope_le`](./MonotoneSlope.lean#L59) permits singular increments, and [`slope_strict`](./AuxiliarySlope.lean#L32) gives strict decrease at a stationary point for a positive definite increment.
 
+### Concavity, separation and the two-column inequality
+
+[`optimum`](./ScalarEnvelope.lean#L9) fixes the two auxiliary diagonal entries and maximizes the trace difference on the closed interval of feasible nonnegative off-diagonal entries. [`cont_envelope`](./ScalarEnvelope.lean#L31) proves continuity after rescaling that interval to $[0,1]$.
+
+* [`gap_anti`](./GapCalculus.lean#L33) makes the logarithmic difference nonincreasing. [`surplus_max`](./GapCalculus.lean#L45) identifies a stationary point as a global maximizer. [`gap_root`](./GapRoot.lean#L58) compares the two endpoints in the positive definite regularization, including the case of equal diagonal entries.
+* [`local_stationary`](./LocalStationary.lean#L29) constructs a differentiable local choice by the implicit function theorem. [`envelope_jet`](./EnvelopeJet.lean#L16) controls the second derivative of the optimized value. [`concave_envelope`](./EnvelopeConcavity.lean#L54) takes the limit in all six masses and the regularization at once. [`envelope_scale`](./EnvelopeScale.lean#L20) proves positive homogeneity.
+* [`picture_values`](./QubitSpectrum.lean#L46) and [`spread_order`](./SpreadOrder.lean#L38) compare the spectra after phase alignment. [`scalar_envelope`](./QubitPhases.lean#L79) covers arbitrary complex scalar amplitudes. [`separate_upper`](./EnvelopeSeparation.lean#L35) separates each point above the closed hypograph by a linear bound, and [`priced`](./EnvelopePrice.lean#L29) supplies its six coefficients.
+* [`binary_increment`](./BinaryIncrement.lean#L26) is the resulting two-column inequality for any auxiliary positive semidefinite matrix. [`binary_initial`](./BinaryIncrement.lean#L43) takes zero auxiliary mass. [`binary_stationary`](./BinaryIncrement.lean#L34) applies when the auxiliary and total qubit logarithms have the same off-diagonal entry.
+
 ## The three-dimensional skew-symmetric case
 
 | Unconditional result | Lean declaration |
