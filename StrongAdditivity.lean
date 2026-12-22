@@ -40,3 +40,4 @@ import StrongAdditivity.QutritExamples
 import StrongAdditivity.ExactClassification
 import StrongAdditivity.ModuliCone
 import StrongAdditivity.SignExample
+import StrongAdditivity.RankThreeExample

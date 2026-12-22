@@ -377,6 +377,15 @@ The statements below instantiate the analytic estimates inside their proofs. The
 * [`rank_one_input_product`](./ChannelInterpretation.lean#L29) and [`rank_one_input_exact`](./ChannelInterpretation.lean#L57) give the product structure and equality at a rank-one input marginal.
 * For the two matrix units in [`two_label_matrices`](./RelativeEntropyExample.lean#L72), both marginals have zero entanglement of formation. [`log_two_gain`](./RelativeEntropyExample.lean#L82) computes the full $\log 2$ correction. [`copied_example`](./RelativeEntropyExample.lean#L58) proves the same identity with $\log n$ for $n$ equally weighted labels.
 
+### Why the retained average can fail at rank three
+
+[`counterexample`](./RankThreeExample.lean#L22) states the failure for a specified Schmidt decomposition and the validity of Theorem 1B for the same state. All registers, vectors and measurements are explicit.
+
+* [`state_definition`](./WeightAmplitudes.lean#L25) identifies the purification of the symmetric three-qubit projector. [`symmetric_support`](./SymmetricThree.lean#L54) characterizes its range by Hamming weight. [`weight_term`](./DickeWeights.lean#L33) and [`sum_contributions`](./DickeWeights.lean#L42) give the two weights $(3-i)/12$ and $(i+1)/12$. [`marginal_DF`](./ThreeFrames.lean#L51) and [`marginal_BD`](./WeightAmplitudes.lean#L41) identify both two-qubit marginals.
+* [`schmidtMate_conjugate`](./SchmidtMate.lean#L35), [`schmidtMate_inner`](./SchmidtMate.lean#L46) and [`schmidtMate_inverse`](./SchmidtMate.lean#L55) prove antiunitarity on the two supports. [`bell_mate`](./BellFrames.lean#L52) and [`bell_decomposition`](./BellFrames.lean#L57) identify the corresponding bases. [`bell_measurement`](./BellMean.lean#L36) and [`bell_average`](./BellMean.lean#L46) give three equiprobable Bell outcomes with mean entropy $\log 2$.
+* [`projection_identity`](./ThreeContraction.lean#L42) and [`contraction_attained`](./ThreeEndpoint.lean#L46) establish the sharp squared overlap $3/4$. [`minimum_BE`](./ThreeFailure.lean#L30) proves that the least entropy on the full support is $h(1/4)$. The excess in [`minimum_excess`](./ThreeFailure.lean#L39) is $\frac14\log(4096/2187)>0$ by [`entropy_gap_pos`](./ThreeEndpoint.lean#L62) and [`entropy_gap`](./ThreeEndpoint.lean#L52).
+* [`pauli_eigen`](./PauliEigenvectors.lean#L27) gives the six Pauli eigenvectors. [`pauli_expansion`](./PauliEnsemble.lean#L31) and [`pauli_projector`](./PauliEnsemble.lean#L41) prove both matrix identities for their product ensemble. Hence [`formation_DF`](./PauliEnsemble.lean#L54) gives $E_F(D:F)=0$, while [`retained_fails`](./ThreeFailure.lean#L44) uses the strictly larger Bell average.
+
 ## Qutrit examples
 
 The two states are normalized projections onto the ranges of [`first`](./QutritFrames.lean#L50) and [`second`](./QutritFrames.lean#L52). The columns are indexed from zero. The second frame orders its columns as $K_{12},K_{13},K_{23}$.

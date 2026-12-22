@@ -625,3 +625,55 @@ run_cmd do
 #check six_blocks
 #check SignExample.difference
 #check SignExample.all_positive_fails
+#print axioms coherent_coeff
+#print axioms schmidtMate_coord
+#print axioms schmidtMate_conjugate
+#print axioms schmidtMate_inner
+#print axioms schmidtMate_inverse
+#print axioms projection_shrinks
+#print axioms contraction_eigenvalue
+#print axioms RankThree.state_definition
+#print axioms RankThree.symmetric_support
+#print axioms RankThree.marginal_BDF
+#print axioms RankThree.weight_term
+#print axioms RankThree.sum_contributions
+#print axioms RankThree.no_other_term
+#print axioms RankThree.marginal_BE
+#print axioms RankThree.marginal_DF
+#print axioms RankThree.marginal_BD
+#print axioms RankThree.rank_three
+#print axioms RankThree.entropy_BD
+#print axioms RankThree.bell_mate
+#print axioms RankThree.bell_decomposition
+#print axioms RankThree.bell_coeff
+#print axioms RankThree.bell_measurement
+#print axioms RankThree.bell_average
+#print axioms RankThree.projection_identity
+#print axioms RankThree.contraction_bound
+#print axioms RankThree.spectrum_bound
+#print axioms RankThree.endpoint_mate
+#print axioms RankThree.contraction_attained
+#print axioms RankThree.endpoint_entropy
+#print axioms RankThree.entropy_gap
+#print axioms RankThree.entropy_gap_pos
+#print axioms RankThree.minimum_BE
+#print axioms RankThree.formation_lower
+#print axioms RankThree.minimum_excess
+#print axioms RankThree.retained_fails
+#print axioms RankThree.minimum_fails
+#print axioms RankThree.pauli_eigen
+#print axioms RankThree.pauli_expansion
+#print axioms RankThree.pauli_projector
+#print axioms RankThree.product_decomposition
+#print axioms RankThree.formation_DF
+#print axioms RankThree.upper_rank_BE
+#print axioms RankThree.strong_bound
+#print axioms RankThree.counterexample
+#check schmidtMate_inner
+#check RankThree.state_definition
+#check RankThree.bell_measurement
+#check RankThree.projection_identity
+#check RankThree.minimum_BE
+#check RankThree.minimum_excess
+#check RankThree.product_decomposition
+#check RankThree.counterexample
