@@ -984,3 +984,37 @@ run_cmd do
 #check IntegralProbe.derivatives
 #check IntegralProbe.lower_adjoint
 #check IntegralProbe.derivative_error
+#print axioms IntegralProbe.right_root_hs
+#print axioms IntegralProbe.left_shear_hs
+#print axioms IntegralProbe.change_shear
+#print axioms IntegralProbe.reduce_row
+#print axioms IntegralProbe.reduce_col
+#print axioms IntegralProbe.reduced_hs
+#print axioms IntegralProbe.bracket_control
+#print axioms IntegralProbe.gain_lower
+#print axioms IntegralProbe.window_control
+#print axioms IntegralProbe.tile_reduced
+#print axioms IntegralProbe.tile_residual_bound
+#print axioms IntegralProbe.rect_integral
+#print axioms IntegralProbe.window_cs
+#print axioms IntegralProbe.rect_energy
+#print axioms IntegralProbe.rect_square
+#print axioms IntegralProbe.window_estimate
+#print axioms IntegralProbe.window_average
+#print axioms IntegralProbe.choose_step
+#print axioms IntegralProbe.fast_arbitrary
+#print axioms IntegralProbe.fast_average
+#print axioms IntegralProbe.weighted_tile
+#print axioms IntegralProbe.derivative_error_cont
+#print axioms IntegralProbe.averaged_point
+#print axioms IntegralProbe.window_orient
+#print axioms IntegralProbe.probe_integrals
+#print axioms IntegralProbe.local_moderate
+#print axioms IntegralProbe.picked_comm
+#print axioms IntegralProbe.smallcomm
+#check IntegralProbe.tile_reduced
+#check IntegralProbe.window_control
+#check IntegralProbe.window_average
+#check IntegralProbe.fast_average
+#check IntegralProbe.averaged_point
+#check IntegralProbe.smallcomm

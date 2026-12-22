@@ -56,3 +56,4 @@ import StrongAdditivity.RepairedSequence
 import StrongAdditivity.KernelRegularity
 import StrongAdditivity.FourierMultipliers
 import StrongAdditivity.DerivativeTable
+import StrongAdditivity.SmallCommutator

@@ -302,6 +302,14 @@ The convention in [`transform`](./FourierBeta.lean#L16) uses angular frequency. 
 
 [`entry_formula`](./BlockDerivative.lean#L24) evaluates a mixed matrix entry by a continuous divided difference. [`scaled_gap`](./LinkMultiplier.lean#L81) computes the translated log gap. [`row_derivative`](./RowDerivative.lean#L17) includes the shear correction in the upper right entry. [`col_factor_entry`](./PolarEntry.lean#L25) and [`col_derivative`](./ColumnDerivative.lean#L17) give the column kernel. [`derivatives`](./DerivativeTable.lean#L27) proves the right derivatives at zero in both orientations, and [`lower_adjoint`](./DerivativeTable.lean#L43) puts the lower block in the adjoint convention of `derivatives`. [`derivative_error`](./DerivativeTable.lean#L35) gives the uniform quadratic estimate for the same kernels.
 
+### Section S5. From the integrated probes to the derivative commutators
+
+[`reduce_row`](./ReducedResidual.lean#L37) cancels the shear on the left, using equality of the two row actions. [`reduce_col`](./ReducedResidual.lean#L55) factors out the positive square root on the right. [`right_root_hs`](./RemoveShear.lean#L17) controls the inverse action directly by the lower Gram bound. [`tile_reduced`](./ResidualTiles.lean#L19) extracts the two corners of the transformed residual. The diagonal term containing `Ω` drops out in each corner. The calculation allows non-self-adjoint actions.
+
+[`window_control`](./ProbeWindow.lean#L42) and [`gain_lower`](./ProbeWindow.lean#L31) bound the coefficients and inverse gains on `|c| ≤ L`. [`averaged_point`](./MixingPoint.lean#L37) combines the derivative remainder with [`weighted_tile`](./WeightedResidual.lean#L40). [`rect_square`](./WindowSquare.lean#L25) integrates on `[-L,L] × [δ,2δ]`. Applying [`window_cs`](./WindowCS.lean#L16) gives [`window_average`](./MixingAverage.lean#L33) with the factor `√((δ⁻¹)³)`. The exponents in [`choose_step`](./WindowPowers.lean#L37) and [`fast_average`](./FastAverage.lean#L15) are chosen after the window and the desired error order have been fixed.
+
+[`probe_integrals`](./ChosenProbes.lean#L55) takes the row or column integral from Lemma S4 for the orientation in the objective. [`picked_comm`](./SmallCommutator.lean#L29) uses either off-diagonal block and [`window_orient`](./ChosenProbes.lean#L40) reflects the shift for the lower block. [`smallcomm`](./SmallCommutator.lean#L64) is the resulting rapid decay in `smallcomm` on every window of width `B log M` for positive integral `B`. Such widths are cofinal among the fixed positive multiples of `log M`.
+
 ## Classification of supports of upper rank at most two
 
 | Unconditional result | Lean declaration |
