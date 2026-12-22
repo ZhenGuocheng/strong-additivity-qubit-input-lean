@@ -788,3 +788,31 @@ run_cmd do
 #check IntegralProbe.Repair.probe
 #check IntegralProbe.Repair.uniform_probe
 #check IntegralProbe.Repair.uniform_transport
+#print axioms IntegralProbe.lower_on_interval
+#print axioms IntegralProbe.lower_integral
+#print axioms IntegralProbe.step_norm
+#print axioms IntegralProbe.step_integrable
+#print axioms IntegralProbe.gradient_nonneg
+#print axioms IntegralProbe.gradient_pair
+#print axioms IntegralProbe.link_variation
+#print axioms IntegralProbe.side_link
+#print axioms IntegralProbe.penalty_mono
+#print axioms IntegralProbe.band_variation
+#print axioms IntegralProbe.full_mean
+#print axioms IntegralProbe.Flat.gain
+#print axioms IntegralProbe.shear_bounds
+#print axioms IntegralProbe.adj_row_lower
+#print axioms IntegralProbe.adj_col_lower
+#print axioms IntegralProbe.mean_probe
+#print axioms IntegralProbe.Flat.pair
+#print axioms IntegralProbe.Flat.adj_pair
+#print axioms IntegralProbe.pressure_of_max
+#print axioms IntegralProbe.Pressure.phase
+#print axioms IntegralProbe.budget_exists
+#print axioms IntegralProbe.Attains.pressure
+#check IntegralProbe.gradient
+#check IntegralProbe.link_variation
+#check IntegralProbe.band_variation
+#check IntegralProbe.Flat.gain
+#check IntegralProbe.Attains.pressure
+#check IntegralProbe.Pressure.phase

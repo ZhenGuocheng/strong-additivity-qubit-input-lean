@@ -47,3 +47,4 @@ import StrongAdditivity.WeightedComm
 import StrongAdditivity.AverageBounds
 import StrongAdditivity.IntegralMaximizers
 import StrongAdditivity.RepairOptimal
+import StrongAdditivity.FixedMaximum
