@@ -23,10 +23,13 @@ variable {B E : Type} [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E]
 theorem repair_sample {j n : ℕ} (hn : RepairScale u b j n)
     (h : Attains o K C Y) (hd : CycleData u K C a) (hδ : 0 < δ) (hy : GramFloor δ Y)
     (hb : 0 < b) (hB : Budget o K C a (bestScore o K C) b)
+    (ht : bestScore o K C - objective o K C Y < Real.exp (-paramM ((u.p^n)⁻¹)))
     (hg : |bestScore o K C - objective o K C Y| ≤ (u.p^n)^j) :
     ∃ (v : u.Sample K C j) (Z : I → CMatrix v.A), Attains o K C Z ∧
       |bestScore o K C - objective o K C Z| ≤ (u.p^v.n)^j ∧
-      √(tupleMass (v.Y-Z)) ≤ (u.p^v.n)^j := by
+      √(tupleMass (v.Y-Z)) ≤ (u.p^v.n)^j ∧
+      bestScore o K C - objective o K C Z < Real.exp (-paramM ((u.p^v.n)⁻¹)) ∧
+      Real.exp (-paramM ((u.p^v.n)⁻¹)) ≤ (u.p^v.n)^j := by
   obtain ⟨hr,hc⟩ := h.tails hd hδ hy hb hB hn.lower
   rw [inv_inv] at hr hc
   have hp := pow_pos u.p_pos n
@@ -40,7 +43,7 @@ theorem repair_sample {j n : ℕ} (hn : RepairScale u b j n)
     h₂.trans (add_le_add le_rfl (by rw [sq]; exact mul_le_of_le_one_right (pow_pos hp j).le hs))
   have hm : |tupleMass W - 1| ≤ (u.p^n)^j := by rw [abs_of_nonneg (sub_nonneg.mpr hl)]; linarith
   let v : u.Sample K C j := ⟨n,hn.large,A,W,0,δ,hδ,hw,hcomp,by linarith,by linarith,hm⟩
-  exact ⟨v,Y,h,hg,Real.sqrt_le_iff.mpr ⟨(pow_pos hp j).le,h₁⟩⟩
+  exact ⟨v,Y,h,hg,Real.sqrt_le_iff.mpr ⟨(pow_pos hp j).le,h₁⟩,ht,hn.gap⟩
 
 variable [Nonempty I]
 
@@ -51,17 +54,26 @@ theorem samples_from_maxima (o : Ordering u) (hd : CycleData u K C a)
   obtain ⟨b,hb,hB⟩ := budget_exists o K C a (bestScore o K C)
   have hs (j : ℕ) : ∃ (v : u.Sample K C j) (Z : I → CMatrix v.A), Attains o K C Z ∧
       |bestScore o K C - objective o K C Z| ≤ (u.p^v.n)^j ∧
-      √(tupleMass (v.Y-Z)) ≤ (u.p^v.n)^j := by
+      √(tupleMass (v.Y-Z)) ≤ (u.p^v.n)^j ∧
+      bestScore o K C - objective o K C Z < Real.exp (-paramM ((u.p^v.n)⁻¹)) ∧
+      Real.exp (-paramM ((u.p^v.n)⁻¹)) ≤ (u.p^v.n)^j := by
     obtain ⟨n,hn⟩ := admissible_exists u hb j
     obtain ⟨d,_,Y,h,hi,hg,ht⟩ := approximate_max o hd ho (paramM ((u.p^n)⁻¹))
     obtain ⟨δ,hδ,hy⟩ := floor_exists hi
-    exact repair_sample hn h hd hδ hy hb hB (by rw [abs_of_nonneg hg]; exact ht.le.trans hn.gap)
-  choose w Y h hg he using hs
+    exact repair_sample hn h hd hδ hy hb hB ht (by rw [abs_of_nonneg hg]; exact ht.le.trans hn.gap)
+  choose w Y h hg he ht hx using hs
   refine ⟨w,Y,h,best_majorant o hd.regular.orthogonal hd.herm,fun j => (h j).unit,
-    (fast_power w).of_bound (Eventually.of_forall hg),?_⟩
-  apply (fast_power w).of_bound
-  filter_upwards with j
-  rw [distance,abs_of_nonneg (Real.sqrt_nonneg _)]
-  exact he j
+    (fast_power w).of_bound (Eventually.of_forall hg),?_,?_,?_⟩
+  · apply (fast_power w).of_bound
+    filter_upwards with j
+    rw [distance,abs_of_nonneg (Real.sqrt_nonneg _)]
+    exact he j
+  · intro j
+    rw [Real.sqrt_eq_rpow]
+    exact ht j
+  · apply (fast_power w).of_bound
+    filter_upwards with j
+    rw [abs_of_pos (Real.exp_pos _),Real.sqrt_eq_rpow]
+    exact hx j
 
 end StrongAdditivity.IntegralProbe

@@ -18,6 +18,10 @@ variable {I B E : Type} [Fintype I] [DecidableEq I] [Fintype B] [DecidableEq B] 
 structure Maximizing (w : u.Samples K C) (o : Ordering u) (c : ℝ) : Prop where
   bound : Majorant o K C c
   gap : w.scale.Fast fun j => c * tupleMass (w j).Y - objective o K C (w j).Y
+  source : ∃ Y : w.Tuples, (∀ j, tupleMass (Y j) = 1) ∧
+    w.scale.Fast (fun j => c - objective o K C (Y j)) ∧
+    w.scale.Fast (fun j => √(tupleMass ((w j).Y - Y j))) ∧
+    w.scale.Fast (fun j => Real.exp (-√((w.scale.x j)⁻¹)))
 
 def SmallGap (o : Ordering u) (c : ℝ) (d : w.Cut) : Prop :=
   ∀ᶠ j in atTop, c * tupleMass (w j).Y - objective o K C (w j).Y ≤ d.rate j ^ 62

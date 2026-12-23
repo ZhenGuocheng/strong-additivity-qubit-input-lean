@@ -23,4 +23,36 @@ theorem six_block : SixBlockEstimate := by
 
 theorem two_block_matrix : MatrixTwoBlock := twoBlock_iff_matrix.mp two_block
 
+/-- Each slot is the matrix unit at the corresponding ordered pair. -/
+theorem six_matrix_unit (s : Slot) :
+    columns sixIso s = Matrix.single (position s).1 (position s).2 1 := by
+  ext i j
+  change sixIso.matrix (i,j) s = _
+  rw [six_entry,Matrix.single_apply]
+  cases he : position s with
+  | mk a b => simp [eq_comm]
+
+/-- Lemma S1(ii) as a matrix inequality. A single maximizer works for every
+rectangular block size at the prescribed diagonal cost. -/
+def MatrixSixBlock : Prop :=
+  ∀ d : Slot → ℝ, ∃ x : PureVector Slot,
+    (∀ z : PureVector Slot, Jscalar (columns sixIso) (diagC d) z.amp ≤
+      Jscalar (columns sixIso) (diagC d) x.amp) ∧
+    ∀ {D F : Type} [Fintype D] [DecidableEq D] [Fintype F] [DecidableEq F]
+      (Y : Slot → Matrix D F ℂ), tupleMass Y = 1 →
+        J₀ (columns sixIso) (diagC d) Y ≤ Jscalar (columns sixIso) (diagC d) x.amp
+
+theorem sixBlock_iff_matrix : SixBlockEstimate ↔ MatrixSixBlock := by
+  constructor
+  · intro h d
+    obtain ⟨x,hx⟩ := scalar_maximum sixIso (diagC d)
+    refine ⟨x,hx,?_⟩
+    intro D F _ _ _ _ Y hy
+    obtain ⟨z,hz⟩ := h (pack Y hy) d
+    rw [← J₀_eq,← Jscalar_eq,blocks_pack] at hz
+    exact hz.trans (hx z)
+  · intro h D F _ _ _ _ y d
+    obtain ⟨x,_,hx⟩ := h d
+    exact ⟨x,by simpa only [J₀_eq,Jscalar_eq] using hx (blocks y) (blocks_unit y)⟩
+
 end StrongAdditivity

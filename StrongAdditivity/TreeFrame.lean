@@ -41,7 +41,8 @@ theorem rightFrom_step (w : u.Samples K C) (i k : I) (P : SeqMat w.Sizes) :
 structure TreeFrame (w : u.Samples K C) (v : I) where
   L : I → SeqMat w.Sizes
   base : L v = 1
-  path : ∀ i, ∃ n, n ≤ 5 ∧ w.FrequencyPath v i n (L i)
+  /-- Removing the closing link leaves a chain on the block indices. -/
+  path : ∀ i, ∃ n, n ≤ Fintype.card I - 1 ∧ w.FrequencyPath v i n (L i)
   rows : ∀ i, L (u.row.mate i) = L i
   columns : ∀ i, i ≠ v → u.col.mate i ≠ v →
     w.rightFrom (u.col.mate i) (L (u.col.mate i)) = w.rightFrom i (L i)

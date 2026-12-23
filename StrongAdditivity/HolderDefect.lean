@@ -1,5 +1,6 @@
 import StrongAdditivity.BlockVariation
 import StrongAdditivity.CommonReference
+import StrongAdditivity.DilationHolder
 
 /-! # Uniform Hölder estimate for the gradient of the homogeneous functional -/
 
@@ -37,27 +38,14 @@ theorem reference_trace (B : Type) [Fintype B] [DecidableEq B] (P : CMatrix D) :
   simp [Matrix.trace_kronecker, Complex.mul_re]
 
 def holderFactor (I B : Type) [Fintype I] [Fintype B] :=
-  8 * (√(Fintype.card B) + √(Fintype.card I)) * Fintype.card I
+  405 * (Fintype.card I : ℝ)^3 * √(Fintype.card B:ℝ)
 
 theorem defect_holder [Nonempty D] [Nonempty I] {K : I → Matrix B E ℂ} {q : I → ℝ}
     (hk : OrthogonalMap K q) (hq : ∀ i, q i ≤ 1) (Y Z : I → Matrix D F ℂ)
     {t : ℝ} (ht : 0 < t) (ht' : t ≤ 1) :
     HS (defect K (stepBlocks Y Z t) - defect K Y) ≤
       holderFactor I B * √(tupleMass Y + tupleMass Z + 1) * √t := by
-  obtain ⟨P,hp,htr,hy,hz,hy',hz'⟩ := common_reference K
-    (fun i => (hk.weight i).trans_le (hq i)) Y Z
-  have hp' := (PosDef.one : (1 : CMatrix B).PosDef).kronecker hp
-  have h1 := gamma_relative hp' hy' hz' ht ht'
-  rw [reference_trace, Real.sqrt_mul (by positivity)] at h1
-  let W := fun i => centered P (stepBlocks Y Z t i) - centered P (Y i)
-  have h2 (i : I) : HS (W i) ≤ 8 * √t * √P.trace.re :=
-    gamma_relative hp (hy i) (hz i) ht ht'
-  have h3 := (hk.HS_le hq W).trans (Real.sqrt_le_sqrt (tupleMass_le h2))
-  rw [Real.sqrt_mul (by positivity), Real.sqrt_sq (by positivity)] at h3
-  rw [defect_center K _ hp, defect_center K _ hp, sub_sub_sub_comm, ← combine_sub,
-    stepBlocks, combine_add, combine_smul]
-  refine (HS_sub _ _).trans ((add_le_add h1 h3).trans ?_)
-  rw [htr, Real.sqrt_mul (sq_nonneg _), Real.sqrt_sq (by positivity), holderFactor]
-  exact le_of_eq (by ring)
+  classical
+  exact Imaginary.dilation_holder hk hq Y Z ht ht'
 
 end StrongAdditivity

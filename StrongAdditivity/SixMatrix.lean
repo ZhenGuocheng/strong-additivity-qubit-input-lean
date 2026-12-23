@@ -14,14 +14,8 @@ theorem six_block_matrix (d : Slot → ℝ) :
         Jscalar (columns sixIso) (diagC d) x.amp) ∧
       ∀ {D F : Type} [Fintype D] [DecidableEq D] [Fintype F] [DecidableEq F]
         (Y : Slot → Matrix D F ℂ), tupleMass Y = 1 →
-        J₀ (columns sixIso) (diagC d) Y ≤ Jscalar (columns sixIso) (diagC d) x.amp := by
-  obtain ⟨x,hx⟩ := scalar_maximum sixIso (diagC d)
-  refine ⟨x,hx,?_⟩
-  intro D F _ _ _ _ Y hy
-  obtain ⟨z,hz⟩ := six_block (pack Y hy) d
-  apply le_trans _ (hx z)
-  rw [← J₀_eq,← Jscalar_eq,blocks_pack] at hz
-  exact hz
+        J₀ (columns sixIso) (diagC d) Y ≤ Jscalar (columns sixIso) (diagC d) x.amp :=
+  sixBlock_iff_matrix.mp six_block d
 
 variable {D F I : Type} [Fintype D] [DecidableEq D] [Fintype F] [DecidableEq F]
   [Fintype I] [DecidableEq I]

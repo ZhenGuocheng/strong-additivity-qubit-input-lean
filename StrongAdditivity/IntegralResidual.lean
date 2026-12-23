@@ -1,3 +1,5 @@
+import StrongAdditivity.ResidualProbes
+import StrongAdditivity.SmoothProbeBound
 import StrongAdditivity.TestIntegralBound
 import StrongAdditivity.FixedActions
 
@@ -27,10 +29,9 @@ theorem Maximizing.probe (hl : w.LinkActions N W) (i : I) :
     (i ∈ o.cols → w.scale.Fast fun j =>
       iterated (colSquare (w j).Y (fun l => N l j) i (u.col.mate i))) := by
   obtain ⟨v,hv⟩ := prescribed hl i
-  obtain ⟨s⟩ := tests_exist v h ha hm
   have he (j) : (fun l => N l j) = v.N j := (funext (hv j)).symm
   simp only [he]
   exact ⟨fun j => ⟨finite_row v j h.regular.pos ha i,finite_col v j h.regular.pos ha i⟩,
-    s.row_integral ha, s.col_integral ha⟩
+    residual_probes v h ha hm i⟩
 
 end StrongAdditivity.IntegralProbe

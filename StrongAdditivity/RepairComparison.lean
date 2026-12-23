@@ -26,6 +26,8 @@ structure Repair (w : u.Samples K C) (o : Ordering u) (c : ℝ) (Y : w.Tuples) :
   unit : ∀ j, tupleMass (Y j) = 1
   gap : w.scale.Fast (fun j => c - objective o K C (Y j))
   close : w.scale.Fast (distance w Y)
+  initial : ∀ j, c - objective o K C (Y j) < Real.exp (-√((w.scale.x j)⁻¹))
+  tolerance : w.scale.Fast (fun j => Real.exp (-√((w.scale.x j)⁻¹)))
 
 variable (hr : Repair w o c Y)
 

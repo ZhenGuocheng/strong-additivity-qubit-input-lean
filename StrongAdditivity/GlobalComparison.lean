@@ -32,9 +32,10 @@ theorem A_base (j : ℕ) : T.A v j = w.block v j * (w.block v j)ᴴ := by
   rw [← T.H_sq,T.at_base]
   exact leftRoot_sq _
 
+/-- The exponent is twice the diameter of the cut chain. -/
 theorem globalcomp (i : I) (j : ℕ) :
     let M := √((w.scale.x j)⁻¹)
-    T.A i j ≤ (M^5)^2 • T.A v j ∧ T.A v j ≤ (M^5)^2 • T.A i j := by
+    T.A i j ≤ (M^(Fintype.card I - 1))^2 • T.A v j ∧ T.A v j ≤ (M^(Fintype.card I - 1))^2 • T.A i j := by
   obtain ⟨n,hn,hp⟩ := T.path i
   have hM : 1 ≤ √((w.scale.x j)⁻¹) := by
     rw [Real.one_le_sqrt]

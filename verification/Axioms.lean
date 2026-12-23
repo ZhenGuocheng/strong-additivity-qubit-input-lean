@@ -1533,3 +1533,130 @@ run_cmd do
 #check full_local_cases
 #check upper_via_classification
 #check strong_star
+
+/- Section S3. Spectral separation and growth in a kernel direction. -/
+#print axioms IntegralProbe.emerging_bounds
+#print axioms IntegralProbe.schur_identity
+#print axioms IntegralProbe.schur_coefficient
+#print axioms SVDBasis.schur_coefficient
+#print axioms IntegralProbe.rank_one_coefficient
+#print axioms IntegralProbe.window_growth
+#print axioms IntegralProbe.rank_one_link
+#check IntegralProbe.window_growth
+#check IntegralProbe.rank_one_link
+
+/- Section S4. Uniform estimates, regularization and averaged variational identities. -/
+#print axioms Imaginary.dilation_holder
+#print axioms Imaginary.singular_lipschitz
+#print axioms Imaginary.quotient_bound
+#print axioms Imaginary.path_lipschitz
+#print axioms Imaginary.gamma_scale
+#print axioms Imaginary.defect_total
+#print axioms Shear.resolvent_bound
+#print axioms Shear.fourth_bound
+#print axioms Shear.integrate_fourth
+#print axioms GainMap.expansion_fourth
+#print axioms GainMap.flux_fourth
+#print axioms IntegralProbe.Maximizing.exact_level
+#print axioms IntegralProbe.real_level
+#print axioms IntegralProbe.gap_after_repair
+#print axioms integral_kernelTail_half
+#print axioms kernel_integral_half
+#print axioms GainMap.profile_half
+#print axioms GainMap.Fit.cutoff_profile
+#print axioms IntegralProbe.sign_gram_bounds
+#print axioms IntegralProbe.sign_loss
+#print axioms IntegralProbe.smoothed_exact
+#print axioms IntegralProbe.smoothed_change
+#print axioms Comparison.smooth_error
+#print axioms IntegralProbe.smoothed_functional
+#print axioms IntegralProbe.smooth_dominated
+#print axioms IntegralProbe.smooth_near
+#print axioms IntegralProbe.smooth_truncations
+#print axioms IntegralProbe.averaged_gradient_bound
+#print axioms IntegralProbe.SmoothProblem.gradient_norm
+#print axioms IntegralProbe.SmoothProblem.first_pair
+#print axioms IntegralProbe.left_replacement
+#print axioms IntegralProbe.residual_pair
+#print axioms IntegralProbe.SmoothProblem.station_norm
+#print axioms IntegralProbe.smooth_discrepancy_bound
+#print axioms RelativeLog.log_coeff
+#print axioms RelativeLog.row_log
+#print axioms RelativeLog.col_log
+#print axioms RelativeLog.log_difference
+#print axioms IntegralProbe.Directions.coefficient_bound
+#print axioms IntegralProbe.Directions.coefficient_integrable
+#print axioms Shear.integrate_profile
+#print axioms IntegralProbe.UniformExpansion.integrate_profile
+#print axioms IntegralProbe.Directions.omega_first
+#print axioms IntegralProbe.Directions.omega_second
+#print axioms IntegralProbe.Directions.half_exponential
+#print axioms IntegralProbe.Directions.omega_bound
+#print axioms IntegralProbe.Directions.kernel_identity
+#print axioms IntegralProbe.Directions.integrate_lower
+#print axioms IntegralProbe.Directions.second_moment_lower
+#print axioms IntegralProbe.SmoothProblem.omega_lower
+#print axioms IntegralProbe.SmoothProblem.residual_small
+#print axioms IntegralProbe.squared_probe
+#print axioms IntegralProbe.residual_probes
+#check Imaginary.dilation_holder
+#check Shear.integrate_fourth
+#check IntegralProbe.Maximizing.exact_level
+#check IntegralProbe.smoothed_functional
+#check IntegralProbe.SmoothProblem.gradient_norm
+#check IntegralProbe.SmoothProblem.station_norm
+#check IntegralProbe.Directions.second_moment_lower
+#check IntegralProbe.SmoothProblem.residual_small
+#check IntegralProbe.residual_probes
+
+/- Section S6. Sizes of the two cut chains. -/
+#print axioms Regulation.Samples.pair_card
+#print axioms Regulation.Samples.hex_card
+#check Regulation.Samples.pair_card
+#check Regulation.Samples.hex_card
+
+/- The one-dimensional partners and the first qutrit example. -/
+#print axioms EC_unit_partner
+#print axioms blockEF_unit_partner
+#print axioms EC_unit
+#print axioms EC_single
+#print axioms blockChi_unit_partner
+#print axioms capacity_unit_partner
+#print axioms capacity_unit
+#print axioms StrongChannel.capacity_eq
+#print axioms Qutrit.triangular_schur
+#check EC_unit_partner
+#check capacity_unit_partner
+#check Qutrit.triangular_schur
+
+/- The rectangular version of S1(ii) and the rank-one endpoint of (kl). -/
+#print axioms six_matrix_unit
+#print axioms sixBlock_iff_matrix
+#print axioms rank_one_kl_exact
+#print axioms retained_kl_rank_two
+#print axioms rank_one_retained_exact
+#print MatrixSixBlock
+#check rank_one_kl_exact
+#check retained_kl_rank_two
+
+/- The averaged signed spectral measure in Section S4. -/
+#print axioms IntegralProbe.measurable_spectral
+#print axioms IntegralProbe.MomentRule.exp_integrable
+#print axioms IntegralProbe.MomentRule.integral
+#print axioms IntegralProbe.MomentRule.variation_estimate
+#print axioms IntegralProbe.MomentRule.difference_integral
+#print axioms IntegralProbe.Directions.omega_integral
+#print axioms IntegralProbe.Directions.omega_integrable
+#print axioms IntegralProbe.Directions.expmoment
+#print axioms IntegralProbe.Directions.measured_bound
+#print axioms IntegralProbe.Directions.mass_zero
+#print axioms IntegralProbe.Directions.first_integral
+#print axioms IntegralProbe.Directions.second_integral
+#print axioms IntegralProbe.Directions.shift_integral
+#check IntegralProbe.Directions.omega_integral
+#check IntegralProbe.Directions.omega_integrable
+#check IntegralProbe.Directions.expmoment
+#check IntegralProbe.Directions.mass_zero
+#check IntegralProbe.Directions.first_integral
+#check IntegralProbe.Directions.second_integral
+#check IntegralProbe.Directions.shift_integral

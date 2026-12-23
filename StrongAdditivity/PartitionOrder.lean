@@ -61,7 +61,7 @@ theorem partition_hi : w.scale.SquareLE (T.H v) (T.partition t).rounded := by
     fun j => (T.partition_square t j).2⟩
 
 theorem compare_root (i : I) : w.scale.SquareLE (T.H i) (T.H v) := by
-  refine ⟨T.H_self i,T.H_self v,_,((DecayScale.Moderate.inv_scale w.scale).sqrt.pow 5).pow 2,
+  refine ⟨T.H_self i,T.H_self v,_,((DecayScale.Moderate.inv_scale w.scale).sqrt.pow (Fintype.card I - 1)).pow 2,
     fun _ => sq_nonneg _,fun j => ?_⟩
   rw [T.H_sq,T.H_sq]
   exact (T.globalcomp i j).1

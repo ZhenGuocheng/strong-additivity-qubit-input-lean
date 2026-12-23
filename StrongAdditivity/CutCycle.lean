@@ -14,14 +14,34 @@ variable {I B E : Type} [Fintype I] [Fintype B] [DecidableEq B] [Fintype E]
 variable {v d e f g : I} {n : ℕ}
 variable {r : I}
 
+theorem pair_card (p : PairOrbit u.row u.col v d) : Fintype.card I = 2 := by
+  classical
+  have hn : v ≠ d := (show d ≠ v from p.r₀ ▸ u.row.ne v).symm
+  have h : [v,d].toFinset = Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    intro i
+    simpa using p.covers i
+  rw [Fintype.card,← h,List.toFinset_card_of_nodup (by simp [hn])]
+  rfl
+
+theorem hex_card (p : HexOrbit u.row u.col v d e f g r) : Fintype.card I = 6 := by
+  classical
+  have h : [v,d,e,f,g,r].toFinset = Finset.univ := by
+    apply Finset.eq_univ_of_forall
+    intro i
+    simpa using p.covers i
+  rw [Fintype.card,← h,List.toFinset_card_of_nodup p.nodup]
+  rfl
+
 theorem tree_pair (w : u.Samples K C) (p : PairOrbit u.row u.col v d) :
     Nonempty (w.TreeFrame v) := by
+  have nc := pair_card p
   have h := FrequencyPath.nil (w := w) v
   refine ⟨⟨fun _ => 1,rfl,?_,fun _ => rfl,?_⟩⟩
   · intro i
     rcases p.covers i with rfl|rfl
-    · exact ⟨0,by decide,h⟩
-    · exact ⟨1,by decide,h.row_extension p.r₀⟩
+    · exact ⟨0,by omega,h⟩
+    · exact ⟨1,by omega,h.row_extension p.r₀⟩
   · intro i hi hk
     rcases p.covers i with rfl|rfl
     · exact (hi rfl).elim
@@ -29,6 +49,7 @@ theorem tree_pair (w : u.Samples K C) (p : PairOrbit u.row u.col v d) :
 
 theorem tree_hex (w : u.Samples K C) (p : HexOrbit u.row u.col v d e f g r) :
     Nonempty (w.TreeFrame v) := by
+  have nc := hex_card p
   let X := w.connector .col e d * 1
   let Y := w.connector .col g f * X
   obtain ⟨L,h₀,h₁,h₂,h₃,h₄,h₅⟩ := p.glue (V := fun _ => SeqMat w.Sizes) 1 1 X X Y Y
@@ -40,12 +61,12 @@ theorem tree_hex (w : u.Samples K C) (p : HexOrbit u.row u.col v d e f g r) :
   refine ⟨⟨L,h₀,?_,?_,?_⟩⟩
   · intro i
     rcases p.covers i with rfl|rfl|rfl|rfl|rfl|rfl
-    · rw [h₀]; exact ⟨0,by decide,.nil _⟩
-    · rw [h₁]; exact ⟨1,by decide,hd⟩
-    · rw [h₂]; exact ⟨2,by decide,he⟩
-    · rw [h₃]; exact ⟨3,by decide,hf⟩
-    · rw [h₄]; exact ⟨4,by decide,hg⟩
-    · rw [h₅]; exact ⟨5,by decide,hr⟩
+    · rw [h₀]; exact ⟨0,by omega,.nil _⟩
+    · rw [h₁]; exact ⟨1,by omega,hd⟩
+    · rw [h₂]; exact ⟨2,by omega,he⟩
+    · rw [h₃]; exact ⟨3,by omega,hf⟩
+    · rw [h₄]; exact ⟨4,by omega,hg⟩
+    · rw [h₅]; exact ⟨5,by omega,hr⟩
   · intro i
     rcases p.covers i with rfl|rfl|rfl|rfl|rfl|rfl
     · rw [p.r₀,h₀,h₁]

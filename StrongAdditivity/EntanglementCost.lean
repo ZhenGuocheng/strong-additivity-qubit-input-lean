@@ -46,12 +46,53 @@ theorem regularized_single {u : ℕ → ℝ} {a c : ℝ}
 variable {B E D F : Type} [Fintype B] [DecidableEq B] [Fintype E] [DecidableEq E]
   [Fintype D] [DecidableEq D] [Fintype F] [DecidableEq F]
 
-theorem EC_single (ρ : State (B × E)) (h : StrongAt ρ) : EC ρ = EF ρ :=
-  regularized_single (EC_limit ρ) (blockEF_single ρ h)
-
 theorem EC_add (ρ : State (B × E)) (h : StrongAt ρ) (σ : State (D × F)) :
     EC (pairProd ρ σ) = EF ρ + EC σ :=
   regularized_add (EC_limit _) (EC_limit _) (blockEF_add ρ h σ)
+
+/-- Tensoring each copy with a one-dimensional pair changes no formation cost,
+even in the presence of an arbitrary tail. -/
+theorem unit_partner_tail (ρ : State (B × E)) (n : ℕ) :
+    ∀ {G H : Type} [Fintype G] [DecidableEq G] [Fintype H] [DecidableEq H] (τ : State (G × H)),
+      EF (pairProd ((pairProd ρ unitPair).tensorPowerBipartite n) τ) =
+        EF (pairProd (ρ.tensorPowerBipartite n) τ) := by
+  induction n with
+  | zero =>
+    intro G H _ _ _ _ τ
+    rw [power_tail_zero, power_tail_zero]
+  | succ n ih =>
+    intro G H _ _ _ _ τ
+    rw [power_tail_succ, power_tail_succ, EF_pairProd_assoc ρ unitPair,
+      EF_exchange ρ unitPair, EF_unit_left, EF_exchange ρ, ih, EF_exchange ρ]
+
+theorem blockEF_unit_partner (ρ : State (B × E)) (n : ℕ) :
+    blockEF (pairProd ρ unitPair) n = blockEF ρ n := by
+  have he := unit_partner_tail ρ n unitPair
+  rw [EF_unit_right, EF_unit_right] at he
+  exact he
+
+theorem EC_unit_partner (ρ : State (B × E)) :
+    EC (pairProd ρ unitPair) = EC ρ := by
+  apply tendsto_nhds_unique (EC_limit _)
+  exact (EC_limit ρ).congr' (Eventually.of_forall fun n =>
+    congrArg (fun x : ℝ => x / (n : ℝ)) (blockEF_unit_partner ρ n).symm)
+
+theorem blockEF_unit (n : ℕ) : blockEF unitPair n = 0 := by
+  induction n with
+  | zero =>
+    rw [blockEF, unitPair_zero]
+    exact EF_unit
+  | succ n ih =>
+    change EF (pairProd unitPair (unitPair.tensorPowerBipartite n)) = _
+    rw [EF_unit_left]
+    exact ih
+
+theorem EC_unit : EC unitPair = 0 :=
+  regularized_single (u := blockEF unitPair) (EC_limit _) fun n => by rw [blockEF_unit, mul_zero]
+
+/-- Specialize the product formula to a one-dimensional partner. -/
+theorem EC_single (ρ : State (B × E)) (h : StrongAt ρ) : EC ρ = EF ρ := by
+  rw [← EC_unit_partner ρ, EC_add ρ h, EC_unit, add_zero]
 
 theorem EC_correlated (ω : State ((B × E) × (D × F))) (h : StrongAt ω.marginalA) :
     EF ω.marginalA + EC ω.marginalB ≤ EC (groupPairs ω) :=

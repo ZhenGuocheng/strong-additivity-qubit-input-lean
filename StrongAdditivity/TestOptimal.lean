@@ -65,6 +65,6 @@ theorem test_fast (h : Truncations d F M) {z : ℕ → ℝ}
   filter_upwards [hg,hn] with j hj hj'
   rw [abs_of_nonneg hj']
   exact (trial v d j (z j)).upper (h.dominated j) (h.exact j) (h.herm j)
-    (d.pos j) (d.small j) hb rfl rfl hj
+    (d.pos j) (d.small j) hb rfl rfl rfl hj
 
 end StrongAdditivity.IntegralProbe

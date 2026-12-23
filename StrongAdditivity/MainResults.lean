@@ -22,11 +22,60 @@ theorem retained_two (V : ReferenceIsometry (Fin 2) (B × E))
     EF (V.applyPureVector y).state.marginalA + retained y ≤ jointEnt V y :=
   rank_two_retained two_block V y hr
 
-/-- The stronger form with classical relative entropy. -/
+theorem rank_one_retained_exact (y : PureVector (A × (D × F)))
+    (hr : y.state.marginalA.matrix.rank ≤ 1) :
+    retained y = EF y.state.marginalB := by
+  obtain ⟨a,u,he⟩ := factor_rank_one y hr
+  have hu : y.state.marginalB = u.state := by rw [he,PureVector.prod_state,prod_right]
+  rw [hu,EF_pure,retained]
+  refine Eq.trans ?_ ((outcome y).mean_const _)
+  apply Finset.sum_congr rfl
+  intro i _
+  rcases ((outcome y).nonneg i).eq_or_lt with hi | hi
+  · rw [← hi,zero_mul,zero_mul]
+  have hm := (outcome y).ket_mem_mix (branch y) hi
+  rw [branch_ensemble,hu] at hm
+  rw [pure_eq_of_mem hm]
+
+/-- In a rank-one marginal the penalty vanishes on its only pure state.
+The retained average then gives equality. -/
+theorem rank_one_kl_exact (V : ReferenceIsometry A (B × E)) (y : PureVector (A × (D × F)))
+    (hp : ∀ i, 0 < outcome y i) (hr : y.state.marginalA.matrix.rank ≤ 1) :
+    klRoof V.outputChannel (outcome y) y.state.marginalA + retained y = jointEnt V y := by
+  obtain ⟨a,u,he⟩ := factor_rank_one y hr
+  have hw : y.state.marginalA = a.state := by rw [he,PureVector.prod_state,prod_left]
+  have hd : diagProb a.state = outcome y := by rw [← hw,diag_eq_outcome]
+  have hk : klRoof V.outputChannel (outcome y) y.state.marginalA =
+      EF (V.applyPureVector y).state.marginalA := by
+    rw [apply_left,← msw_roof,hw,klRoof,outputRoof]
+    rw [roof_pure (penalized_continuous V.outputChannel hp)
+      (fun x z e => by simp only [penalized,signal,e]),
+      roof_pure (signal_continuous V.outputChannel) (fun x z e => by simp only [signal,e])]
+    rw [penalized,hd,divergence_identity _ _ hp,shannon]
+    simp
+  rw [hk,rank_one_retained_exact y hr,← apply_right V y]
+  exact pure_rank_one_equality _ (by rw [apply_left,rank_lift]; exact hr)
+
+/-- The supporting Hermitian matrix at the rank-two state yields inequality (kl)
+in every orthonormal frame of the support. -/
+theorem retained_kl_rank_two (V : ReferenceIsometry (Fin 2) (B × E))
+    (y : PureVector (Fin 2 × (D × F)))
+    (hr : (V.applyPureVector y).state.marginalA.matrix.rank = 2) :
+    klRoof V.outputChannel (outcome y) y.state.marginalA + retained y ≤ jointEnt V y := by
+  rw [apply_left,rank_lift] at hr
+  exact supported_kl V y hr (two_block V y)
+
+/-- The stronger form with classical relative entropy, including rank one
+when both probabilities are positive. -/
 theorem retained_two_kl (V : ReferenceIsometry (Fin 2) (B × E))
     (y : PureVector (Fin 2 × (D × F))) (hp : ∀ i, 0 < outcome y i) :
-    klRoof V.outputChannel (outcome y) y.state.marginalA + retained y ≤ jointEnt V y :=
-  kl_bound V y hp (two_block V y)
+    klRoof V.outputChannel (outcome y) y.state.marginalA + retained y ≤ jointEnt V y := by
+  have hr : y.state.marginalA.matrix.rank ≤ 2 :=
+    y.state.marginalA.matrix.rank_le_card_width.trans (Fintype.card_fin 2).le
+  rcases hr.eq_or_lt with h|h
+  · apply retained_kl_rank_two V y
+    rw [apply_left,rank_lift,h]
+  · exact (rank_one_kl_exact V y hp (Nat.le_of_lt_succ h)).le
 
 theorem eligible_channel (Φ : Channel A B)
     (h : Fintype.card A ≤ 2 ∨ PureOutputRankLE Φ 2) : StrongChannel Φ :=

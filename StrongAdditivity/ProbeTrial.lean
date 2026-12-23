@@ -19,6 +19,7 @@ structure Trial (I A : Type) where
   D : I → CMatrix A
   Z : I → CMatrix A
   h : ℝ
+  k : ℝ
   R : ℝ
   slack : ℝ
 
@@ -36,11 +37,11 @@ def flux (t : ℝ) := (value F (trialTuple T.Y T.D (copyScale t) T.h) -
 
 def test (S : GainMap I) :=
   T.slack + 2 * S.area T.Y T.D T.h T.R +
-    (S.value (stepBlocks T.Y T.Z T.h) - S.value T.Y) / T.h
+    (S.value (stepBlocks T.Y T.Z T.k) - S.value T.Y) / T.k
 
 def result :=
   T.slack * mass F + 2 * (∫ t in (-T.R)..T.R, T.flux F t) +
-    (value F (stepBlocks T.Y T.Z T.h) - value F T.Y) / T.h
+    (value F (stepBlocks T.Y T.Z T.k) - value F T.Y) / T.k
 
 end Trial
 

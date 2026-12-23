@@ -11,21 +11,6 @@ variable {A B C D E F : Type} [Fintype A] [DecidableEq A] [Fintype B] [Decidable
     [Fintype C] [DecidableEq C] [Fintype D] [DecidableEq D]
     [Fintype E] [DecidableEq E] [Fintype F] [DecidableEq F]
 
-theorem rank_one_retained_exact (y : PureVector (A × (D × F)))
-    (hr : y.state.marginalA.matrix.rank ≤ 1) :
-    retained y = EF y.state.marginalB := by
-  obtain ⟨a,u,he⟩ := factor_rank_one y hr
-  have hu : y.state.marginalB = u.state := by rw [he,PureVector.prod_state,prod_right]
-  rw [hu,EF_pure,retained]
-  refine Eq.trans ?_ ((outcome y).mean_const _)
-  apply Finset.sum_congr rfl
-  intro i _
-  rcases ((outcome y).nonneg i).eq_or_lt with hi | hi
-  · rw [← hi,zero_mul,zero_mul]
-  have hm := (outcome y).ket_mem_mix (branch y) hi
-  rw [branch_ensemble,hu] at hm
-  rw [pure_eq_of_mem hm]
-
 theorem rank_one_input_product (τ : State (A × D)) (hr : τ.marginalA.matrix.rank ≤ 1) :
     τ = τ.marginalA.prod τ.marginalB := by
   have he := inputPair_purification τ

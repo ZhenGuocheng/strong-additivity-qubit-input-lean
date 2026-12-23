@@ -86,12 +86,60 @@ theorem StrongChannel.blockChi_single {Φ : Channel A B} (h : StrongChannel Φ) 
 
 variable [Nonempty B] [Nonempty D]
 
-theorem StrongChannel.capacity_eq {Φ : Channel A B} (h : StrongChannel Φ) :
-    capacity Φ = chi Φ := regularized_single (capacity_limit _) h.blockChi_single
-
 theorem StrongChannel.capacity_add {Φ : Channel A B} (h : StrongChannel Φ) (Ψ : Channel C D) :
     capacity (Φ.prod Ψ) = chi Φ + capacity Ψ :=
   regularized_add (capacity_limit _) (capacity_limit _) (h.blockChi_add Ψ)
+
+omit [Nonempty B] in
+/-- The one-dimensional partner can be removed independently of the rest of
+the channel block. -/
+theorem chi_unit_partner_tail (Φ : Channel A B) (n : ℕ) :
+    ∀ {E F : Type} [Fintype E] [DecidableEq E] [Fintype F] [DecidableEq F] [Nonempty E]
+      (Θ : Channel E F), chi (((Φ.prod Channel.unit.{0,0}).tensorPower n).prod Θ) =
+        chi ((Φ.tensorPower n).prod Θ) := by
+  induction n with
+  | zero =>
+    intro E F _ _ _ _ _ Θ
+    rw [chi_tail_zero, chi_tail_zero]
+  | succ n ih =>
+    intro E F _ _ _ _ _ Θ
+    let : Nonempty (QIT.TensorPower (A × PUnit.{1}) n) := tensorPower_nonempty_of_nonempty n
+    let : Nonempty (QIT.TensorPower A n) := tensorPower_nonempty_of_nonempty n
+    rw [chi_tail_succ, chi_tail_succ, chi_assoc Φ Channel.unit.{0,0},
+      chi_exchange Φ Channel.unit.{0,0}, chi_unit_left, chi_exchange Φ, ih, chi_exchange Φ]
+
+omit [Nonempty B] in
+theorem blockChi_unit_partner (Φ : Channel A B) (n : ℕ) :
+    blockChi (Φ.prod Channel.unit.{0,0}) n = blockChi Φ n := by
+  let : Nonempty (QIT.TensorPower (A × PUnit.{1}) n) := tensorPower_nonempty_of_nonempty n
+  let : Nonempty (QIT.TensorPower A n) := tensorPower_nonempty_of_nonempty n
+  have he := chi_unit_partner_tail Φ n Channel.unit.{0,0}
+  rw [chi_unit_right, chi_unit_right] at he
+  exact he
+
+theorem capacity_unit_partner (Φ : Channel A B) :
+    capacity (Φ.prod Channel.unit.{0,0}) = capacity Φ := by
+  apply tendsto_nhds_unique (capacity_limit _)
+  exact (capacity_limit Φ).congr' (Eventually.of_forall fun n =>
+    congrArg (fun x : ℝ => x / (n : ℝ)) (blockChi_unit_partner Φ n).symm)
+
+theorem blockChi_unit (n : ℕ) : blockChi Channel.unit.{0,0} n = 0 := by
+  induction n with
+  | zero => exact chi_unit
+  | succ n ih =>
+    let : Nonempty (QIT.TensorPower PUnit.{1} n) := tensorPower_nonempty_of_nonempty n
+    change chi (Channel.unit.{0,0}.prod (Channel.unit.{0,0}.tensorPower n)) = _
+    rw [chi_unit_left]
+    exact ih
+
+theorem capacity_unit : capacity Channel.unit.{0,0} = 0 :=
+  regularized_single (u := blockChi Channel.unit.{0,0}) (capacity_limit _) fun n =>
+    by rw [blockChi_unit, mul_zero]
+
+/-- Take a one-dimensional partner in the capacity identity. -/
+theorem StrongChannel.capacity_eq {Φ : Channel A B} (h : StrongChannel Φ) :
+    capacity Φ = chi Φ := by
+  rw [← capacity_unit_partner Φ, h.capacity_add, capacity_unit, add_zero]
 
 /-- All three equalities in Corollary 5 from the channel roof inequality. -/
 theorem StrongChannel.communication {Φ : Channel A B} (h : StrongChannel Φ) (Ψ : Channel C D) :

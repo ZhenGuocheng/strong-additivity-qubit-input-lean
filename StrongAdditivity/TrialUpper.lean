@@ -47,20 +47,20 @@ theorem Trial.area_bound (hd : Dominated F C) (hf : Exact F) (hp : 0 < p) (hp' :
   linarith only [ha,hc]
 
 theorem Trial.line_bound (hd : Dominated F C) (hc : C.IsHermitian) (hp : 0 < p)
-    (hh : T.h = p^24) (hg : (blockCost C T.Y).re - value F T.Y ≤ b*p^62) :
-    (value F (stepBlocks T.Y T.Z T.h) - value F T.Y) / T.h ≤
+    (hh : T.k = p^24) (hg : (blockCost C T.Y).re - value F T.Y ≤ b*p^62) :
+    (value F (stepBlocks T.Y T.Z T.k) - value F T.Y) / T.k ≤
       2*costPair C T.Y T.Z + b*p^38 + p^24 * (blockCost C T.Z).re := by
-  have hs := hd (stepBlocks T.Y T.Z T.h)
+  have hs := hd (stepBlocks T.Y T.Z T.k)
   rw [stepBlocks,blockCost_step hc,hh] at hs
   rw [stepBlocks,hh,div_le_iff₀ (by positivity)]
   linarith only [hg,hs]
 
 theorem Trial.upper (hd : Dominated F C) (hf : Exact F) (hc : C.IsHermitian)
     (hp : 0 < p) (hp' : p ≤ 1) (hb : 0 ≤ b) (hr : T.R = window p) (hh : T.h = p^24)
-    (hg : (blockCost C T.Y).re - value F T.Y ≤ b*p^62) :
+    (hk : T.k = p^24) (hg : (blockCost C T.Y).re - value F T.Y ≤ b*p^62) :
     F T.test ≤ T.slack * mass F + 8*b*T.R*p^8 + b*p^38 + p^24 * (blockCost C T.Z).re +
       (4*T.R*(blockCost C T.D).re + 2*costPair C T.Y T.Z) := by
   rw [(hf T (hr.symm ▸ window_nonneg hp hp')).2,result]
-  linarith only [T.area_bound hd hf hp hp' hb hr hh hg, T.line_bound hd hc hp hh hg]
+  linarith only [T.area_bound hd hf hp hp' hb hr hh hg, T.line_bound hd hc hp hk hg]
 
 end StrongAdditivity.IntegralProbe

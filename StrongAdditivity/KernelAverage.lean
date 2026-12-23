@@ -54,16 +54,16 @@ theorem test_integrable (T : Trial I A) (hr : 0 ≤ T.R) :
     integrate μ weight param S T.test = T.result (integrate μ weight param S) := by
   obtain ⟨ha,_,hb⟩ := area_integrable hs hw hp T hr
   have hv := value_integrable hs hw hp T.Y
-  have ht := value_integrable hs hw hp (stepBlocks T.Y T.Z T.h)
+  have ht := value_integrable hs hw hp (stepBlocks T.Y T.Z T.k)
   have h₁ : Integrable (fun x => weight x * T.slack +
       2 * (weight x * (S (param x)).area T.Y T.D T.h T.R)) μ :=
     (hw.mul_const T.slack).add (ha.const_mul 2)
-  have h₂ : Integrable (fun x => (weight x * (S (param x)).value (stepBlocks T.Y T.Z T.h) -
-      weight x * (S (param x)).value T.Y) / T.h) μ := (ht.sub hv).div_const T.h
+  have h₂ : Integrable (fun x => (weight x * (S (param x)).value (stepBlocks T.Y T.Z T.k) -
+      weight x * (S (param x)).value T.Y) / T.k) μ := (ht.sub hv).div_const T.k
   have he (x : X) : weight x * T.test (S (param x)) =
       weight x * T.slack + 2 * (weight x * (S (param x)).area T.Y T.D T.h T.R) +
-        (weight x * (S (param x)).value (stepBlocks T.Y T.Z T.h) -
-          weight x * (S (param x)).value T.Y) / T.h := by
+        (weight x * (S (param x)).value (stepBlocks T.Y T.Z T.k) -
+          weight x * (S (param x)).value T.Y) / T.k := by
     unfold Trial.test
     ring
   constructor

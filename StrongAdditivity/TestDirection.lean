@@ -17,7 +17,7 @@ def direction (N W Q D : I → CMatrix A) (R : ℝ) :=
 
 def experiment (Y N W : I → CMatrix A) (p z : ℝ) : Trial I A :=
   let D := act N Y
-  ⟨Y,D,direction N W (omegaBlocks Y D) D (window p),p^24,window p,z⟩
+  ⟨Y,D,direction N W (omegaBlocks Y D) D (window p),p^24,p^24,window p,z⟩
 
 variable {u : Regulation I} {Y N W : I → CMatrix A} {r : ℝ}
 

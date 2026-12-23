@@ -73,14 +73,61 @@ theorem first_complement_minor :
     norm_num [firstComplementIndices,triangularTest,ppt_entry,complement_columns,first_columns,firstBasis,
       Matrix.mul_apply,Tri,Fin.sum_univ_succ] <;> ring_nf <;> norm_num [invRoot_sq]
 
+/-- The Schur complement of the leading block of the input partial transpose. -/
+theorem triangular_schur (V : ReferenceIsometry (Fin 2) (Tri × Tri))
+    (h : columns V 0 = invRoot 3 • (1 : CMatrix Tri))
+    (hp : (pptMatrix V.outputChannel).PosSemidef) :
+    (schurDifference (columns V 1)).PosSemidef := by
+  let T := columns V 1
+  let A : CMatrix Tri := (3 : ℂ)⁻¹ • (1 : CMatrix Tri)
+  let U : CMatrix Tri := invRoot 3 • T
+  let f : Tri ⊕ Tri → Fin 2 × Tri := Sum.elim (fun i => (0,i)) (fun i => (1,i))
+  have hA : A.PosDef := by
+    have hc : (3 : ℂ)⁻¹ = ((3 : ℝ)⁻¹ : ℝ) := by norm_num
+    dsimp only [A]
+    rw [hc, Complex.coe_smul]
+    exact PosDef.one.smul (by norm_num)
+  let _ := hA.isUnit.invertible
+  have hi : A⁻¹ = (3:ℂ) • (1 : CMatrix Tri) := by
+    apply Matrix.inv_eq_left_inv
+    dsimp only [A]
+    rw [Matrix.smul_mul,Matrix.one_mul,smul_smul,mul_inv_cancel₀ (by norm_num),one_smul]
+  have hu : Uᴴ = invRoot 3 • Tᴴ := by rw [show U = invRoot 3 • T from rfl,
+    Matrix.conjTranspose_smul,star_invRoot]
+  have hb : (pptMatrix V.outputChannel).submatrix f f =
+      Matrix.fromBlocks A U Uᴴ (T * Tᴴ) := by
+    rw [hu]
+    ext (i|i) (j|j)
+    · exact (triangular_blocks V h i j).1
+    · exact (triangular_blocks V h i j).2.1
+    · exact (triangular_blocks V h i j).2.2.1
+    · exact (triangular_blocks V h i j).2.2.2
+  have hP := hp.submatrix f
+  rw [hb,PosDef.fromBlocks₁₁ U _ hA,hi,hu] at hP
+  have hU : invRoot 3 • Tᴴ * ((3 : ℂ) • (1 : CMatrix Tri)) * U = Tᴴ * T := by
+    dsimp only [U]
+    simp only [Matrix.smul_mul, Matrix.mul_smul, Matrix.mul_one, smul_smul]
+    rw [mul_left_comm, ← sq, invRoot_sq]
+    norm_num
+  rw [hU] at hP
+  exact hP
+
 theorem first_npt :
     ¬ (pptMatrix first.outputChannel).PosSemidef ∧
     ¬ (pptMatrix (complement first).outputChannel).PosSemidef := by
   constructor
   · intro h
-    exact triangular_negative (first_minor ▸ h.submatrix firstIndices)
+    have hP := triangular_schur first first_identity h
+    have hh := (hP.diag_nonneg (i := 2)).1
+    rw [first_columns,schur_diagonals.1] at hh
+    norm_num at hh
   · intro h
-    exact triangular_negative (first_complement_minor ▸ h.submatrix firstComplementIndices)
+    have he : columns (complement first) 0 = invRoot 3 • (1 : CMatrix Tri) := by
+      rw [complement_columns,first_columns,first_identity,transpose_smul,transpose_one]
+    have hP := triangular_schur (complement first) he h
+    have hh := (hP.diag_nonneg (i := 0)).1
+    rw [complement_columns,first_columns,schur_diagonals.2] at hh
+    norm_num at hh
 
 theorem first_not_breaking :
     ¬ EntanglementBreaking first.outputChannel ∧

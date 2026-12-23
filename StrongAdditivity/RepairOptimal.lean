@@ -1,4 +1,5 @@
 import StrongAdditivity.RepairComparison
+import StrongAdditivity.RepairGap
 import StrongAdditivity.IntegralTransport
 import StrongAdditivity.UniformResidual
 
@@ -16,27 +17,47 @@ variable {I B E : Type} [Fintype I] [DecidableEq I] [Fintype B] [DecidableEq B] 
     {o : Ordering u} {c a : ℝ}
     [DecidableEq E] [Nonempty I] {Y : w.Tuples}
     (h : CycleData u K C a) (ha : a ≤ 1/2) (hr : Repair w o c Y)
+
+include hr in
+omit [DecidableEq I] [DecidableEq E] in
+/-- Equation (chooseell) for the actual sequence and any compatible direction. -/
+theorem Repair.paper_level (v : w.Probe) :
+    ∃ d : Level w.scale, CutData v Y o c d ∧
+      ∀ᶠ j in atTop, cutoff (d.rate j) = jointError v Y j := by
+  obtain ⟨d,hd⟩ := choose_level v Y hr.unit hr.gap hr.close hr.tolerance
+  exact ⟨d,hd,hd.exact v Y hr.initial⟩
+
+include h ha in
+theorem maximizing_of_rapid (hb : Majorant o K C c) (hu : ∀ j, tupleMass (Y j) = 1)
+    (hg : w.scale.Fast (fun j => c - objective o K C (Y j)))
+    (hc : w.scale.Fast (distance w Y)) (ht : w.scale.Fast (floorError w.scale)) :
+    Maximizing w o c := by
+  refine ⟨hb,?_,Y,hu,hg,hc,ht⟩
+  let e := fun j => max (floorError w.scale j + distance w Y j) (c - objective o K C (Y j))
+  have hl (j) : floorError w.scale j ≤ e j :=
+    (le_add_of_nonneg_right (Real.sqrt_nonneg _)).trans (le_max_left _ _)
+  have hf : w.scale.Fast e := by
+    intro n
+    filter_upwards [(ht.add hc) n,hg n] with j h₁ h₂
+    rw [abs_of_nonneg ((Real.exp_pos _).le.trans (hl j))]
+    exact max_le ((le_abs_self _).trans h₁) ((le_abs_self _).trans h₂)
+  obtain ⟨d,hd,_⟩ := real_level e hf hl
+  apply ((DecayScale.Moderate.const w.scale |expense o B C c|).mul_fast
+    (d.fast_rate.pow (by decide : 0 < 112))).of_bound
+  filter_upwards [hd] with j hj
+  rw [abs_of_nonneg (sub_nonneg.mpr (hb _))]
+  have hm := (smooth_change (C := C) (c := c) (w j).Y o h.regular.orthogonal
+    (d.pos j) (d.small j)).1
+  apply (sub_nonneg.mp hm).trans
+  apply gap_after_repair o h ha (d.pos j) (d.small j) (hu j)
+  · exact (le_add_of_nonneg_left (Real.exp_pos _).le).trans
+      ((le_max_left _ _).trans_eq hj.symm)
+  exact (le_max_right _ _).trans_eq hj.symm
+
 include h ha hr
 
-theorem Repair.maximizing : Maximizing w o c := by
-  refine ⟨hr.bound,?_⟩
-  obtain ⟨d,hg,hd⟩ := hr.adaptive
-  have hf := (DecayScale.Moderate.const w.scale
-    (1 + u.ε * Fintype.card I * 16 * (64/31))).mul_fast (d.fast_rate.pow (by decide : 0 < 62))
-  have hc := (DecayScale.Moderate.const w.scale (chargeBound o C c * 5)).mul_fast hr.close
-  apply ((hf.add hc).add (hr.value_change h ha d hd).abs).of_bound
-  filter_upwards [hg,hr.small] with j hj hw
-  rw [abs_of_nonneg (sub_nonneg.mpr (hr.bound _))]
-  have ht := near o h.regular.orthogonal (d.pos j) (d.small j) (Y j)
-    (by rw [hr.unit]; norm_num) hj
-  have he := split o h.regular.orthogonal (C := C) (c := c) (d.pos j) (w j).Y
-  have hp := mul_nonneg u.pos.le (penalty_tail u (w j).Y (d.pos j) (d.small j)).1
-  have hv := (abs_le.mp (adjusted_change o c (d.pos j) h.herm
-    (Y := Y j) (by rw [hr.unit]; norm_num) hw)).2
-  have hg' := neg_le_abs (value (average o h.regular.orthogonal (d.rate j)) (w j).Y -
-    value (average o h.regular.orthogonal (d.rate j)) (Y j))
-  unfold distance
-  linarith only [he,hp,ht,hv,hg']
+theorem Repair.maximizing : Maximizing w o c :=
+  maximizing_of_rapid h ha hr.bound hr.unit hr.gap hr.close hr.tolerance
 
 theorem Repair.probe {N W : w.Operators} (hl : w.LinkActions N W) (i : I) :
     (∀ j, FiniteIntegral (rowSquare (w j).Y (fun l => N l j) i (u.row.mate i)) ∧
