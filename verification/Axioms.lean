@@ -1415,3 +1415,121 @@ run_cmd do
 #check IntegralProbe.scalar_error
 #check IntegralProbe.remove_regulation
 #check IntegralProbe.rectangular
+#print axioms support_cone
+#print axioms full_state_pos
+#print axioms shift_by_full
+#print axioms state_from_pd
+#print axioms selfPart_herm
+#print axioms selfPart_state
+#print axioms traceRe_state
+#print axioms hull_state
+#print axioms roofCone_line
+#print axioms roofCone_interior
+#print axioms roof_support
+#print axioms kl_support
+#print axioms logCharge_herm
+#print axioms logCharge_value
+#print axioms logCharge_scalar
+#print axioms logCharge_blocks
+#print axioms supported_kl
+#print axioms supported_retained
+#print axioms Six.ratio_lower
+#print axioms Six.ratio_upper
+#print axioms Six.shifted_ratio
+#print axioms Six.ratio_limit
+#print axioms Six.primitiveA_limit
+#print axioms Six.primitiveB_limit
+#print axioms Six.derivativeA
+#print axioms Six.derivativeB
+#print axioms Six.integralA
+#print axioms Six.integralB
+#print axioms Six.xlogx
+#print axioms Six.det_basis
+#print axioms Six.det_shift
+#print axioms Six.det_shift_pos
+#print axioms Six.diag_trace
+#print axioms Six.kernel_diag
+#print axioms Six.logdet_integral
+#print axioms Six.det_ratio
+#print axioms Six.det_expand
+#print axioms Six.OffDiagonal.norm_eq
+#print axioms Six.OffDiagonal.paired
+#print axioms Six.OffDiagonal.trace_eq
+#print axioms Six.OffDiagonal.shift
+#print axioms Six.OffDiagonal.cyclic_eq
+#print axioms Six.OffDiagonal.det_gap
+#print axioms Six.OffDiagonal.det_le
+#print axioms Six.OffDiagonal.entry
+#print axioms Six.OffDiagonal.quadratic
+#print axioms Six.OffDiagonal.positive
+#print axioms Six.shift_limit
+#print axioms Six.OffDiagonal.gain
+#print axioms Six.OffDiagonal.gain_psd
+#print axioms Six.common_column
+#print axioms Six.gram_off
+#print axioms Six.optimal_shift
+#print axioms Six.optimal_phases
+#check roof_support
+#check kl_support
+#check logCharge_scalar
+#check logCharge_blocks
+#check supported_kl
+#check supported_retained
+#check Six.xlogx
+#check Six.det_ratio
+#check Six.OffDiagonal.det_gap
+#check Six.OffDiagonal.positive
+#check Six.OffDiagonal.gain
+#check Six.gram_off
+#check Six.optimal_shift
+#check Six.optimal_phases
+
+/- Section S2. The logarithmic mean, the column estimate and the two support cases. -/
+#print axioms Six.Axes.omega_L
+#print axioms Six.Axes.L_omega
+#print axioms Six.Axes.log_integral
+#print axioms Six.Axes.differential_integral
+#print axioms Six.Axes.omega_integral
+#print axioms Six.Axes.kappa_pos
+#print axioms Six.Axes.skew_hessian
+#print axioms Six.Axes.skew
+#print axioms Six.mean_geometric
+#print axioms Six.Axes.logmean
+#print axioms Six.Axes.wedge_eq
+#print axioms Six.Axes.wedge
+#print axioms Six.Axes.wedge_cs
+#print axioms Six.Axes.column_augmented
+#print axioms Six.Axes.column
+#print axioms Six.Axes.hessian_bound
+#print axioms Six.Axes.curvature_nonpos
+#print axioms Six.Moving.curv
+#print axioms Six.interior_concave
+#print axioms Six.closed_concave
+#print axioms Six.support_gain
+#print axioms Six.supporting_scalar
+#print axioms Six.positive_approximation
+#print axioms Six.closed_matrix
+#print axioms Six.prescribed_moduli
+#print axioms six_from_blocks
+#print axioms local_support
+#print axioms restrict_local
+#print axioms UnitaryCross.cross
+#print axioms corner_two_rows
+#print axioms mixed_star
+#print axioms full_local_cases
+#print axioms upper_via_classification
+#print axioms strong_star
+#check Six.Axes.kappa_pos
+#check Six.Axes.skew
+#check Six.Axes.column_augmented
+#check Six.Axes.curvature_nonpos
+#check Six.closed_concave
+#check Six.supporting_scalar
+#check Six.prescribed_moduli
+#check local_support
+#check restrict_local
+#check corner_two_rows
+#check mixed_star
+#check full_local_cases
+#check upper_via_classification
+#check strong_star

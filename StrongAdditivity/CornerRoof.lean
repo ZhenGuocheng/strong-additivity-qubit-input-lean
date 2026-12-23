@@ -29,13 +29,4 @@ theorem corner_roof (ρ : State (Tri × (B × E)))
   rw [← lift_mix, he] at hb
   exact hb
 
-theorem corner_pure (h₆ : SixBlockEstimate)
-    (z : PureVector ((Tri × (B × E)) × (D × F)))
-    (hs : ∀ x ∈ supp z.state.marginalA, CornerProduct x) :
-    PureBound ((register corner.frame B E).applyPureVector z) := by
-  have h := corner_bound h₆ (withRegisters z)
-  rw [FilteredBound, register_prob] at h
-  rw [PureBound, apply_left, apply_right, register_joint]
-  exact (add_le_add (corner_roof _ hs) (register_retained z)).trans h
-
 end StrongAdditivity

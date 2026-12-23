@@ -51,9 +51,7 @@ theorem shifted_comparison (x : PureVector Slot) {ε : ℝ} (hε : 0 ≤ ε) :
 
 theorem shifted_phase (x : PureVector Slot) {ε : ℝ} (hε : 0 ≤ ε) :
     g ((triangleState x).matrix + ε • (1 : CMatrix Tri)) ≤
-      g ((triangleState (signedPartner x)).matrix + ε • (1 : CMatrix Tri)) := by
-  rw [g_shifted _ hε, g_shifted _ hε]
-  exact sub_le_sub_left (mul_le_mul_of_nonneg_left
-    (entropy_of_moments _ _ fun n => ((shifted_comparison x hε).pow n).trace) (by positivity)) _
+      g ((triangleState (signedPartner x)).matrix + ε • (1 : CMatrix Tri)) :=
+  Six.optimal_shift x hε
 
 end StrongAdditivity

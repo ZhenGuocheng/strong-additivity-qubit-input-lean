@@ -16,6 +16,8 @@ theorem two_row_compression : TwoRowCompression := by
   rw [table_entropy,table_offset,table_vector] at h
   linarith
 
+theorem cross_pure : CrossPure := cross_of_rows two_row_compression
+
 theorem small_pure : OneSmallPure :=
   small_of_compression two_row_compression
 
@@ -30,6 +32,11 @@ theorem strong_upper_two (ω : State ((B × E) × (D × F)))
     (hu : UpperRankLE (supp ω.marginalA) 2) :
     EF ω.marginalA + EF ω.marginalB ≤ EF (groupPairs ω) :=
   strongAt_upper_two upper_two_pure ω.marginalA hu ω rfl
+
+/-- The correlated row-and-column bound with arbitrary finite ancillary registers. -/
+theorem strong_star (ω : State ((B × E) × (D × F)))
+    (h : UnitaryCross (supp ω.marginalA)) : StrongBound ω :=
+  mixed_star two_row_compression ω h
 
 /-- Both alternatives of Theorem 1. -/
 theorem strong_eligible (ω : State ((B × E) × (D × F))) (h : Eligible ω.marginalA) :

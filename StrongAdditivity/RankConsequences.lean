@@ -1,7 +1,7 @@
 import StrongAdditivity.CycleClosure
 import StrongAdditivity.Capacity
 import StrongAdditivity.Witness
-import StrongAdditivity.SmallReduction
+import StrongAdditivity.ClassifiedReduction
 
 /-! # The rank-two marginal, qubit inputs and the cases supplied by the six-cycle -/
 
@@ -54,9 +54,7 @@ theorem schmidt_number_bound (Φ : Channel A B) (Ψ : Channel C D)
 
 theorem six_bound (y : PureVector (Slot × (D × F))) : SixBound y := six_from_blocks six_block y
 
-theorem cross_pure : CrossPure := cross_of_six six_block
-
 theorem upper_of_two_rows (hc : TwoRowCompression) : UpperTwoPure :=
-  upper_two_of_compression hc six_block
+  upper_via_classification hc six_block
 
 end StrongAdditivity

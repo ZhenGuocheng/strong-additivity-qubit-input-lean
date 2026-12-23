@@ -1,4 +1,4 @@
-import StrongAdditivity.Scalar
+import StrongAdditivity.AffineKL
 import StrongAdditivity.RankOne
 
 /-!
@@ -22,7 +22,7 @@ theorem rank_two_retained (h : TwoBlockEstimate)
     (hr : (V.applyPureVector y).state.marginalA.matrix.rank = 2) :
     EF (V.applyPureVector y).state.marginalA + retained y ≤ jointEnt V y := by
   rw [apply_left, rank_lift] at hr
-  exact retained_bound V y (positive_outcome_of_full_rank y hr) (h V y)
+  exact supported_retained V y hr (h V y)
 
 /-- The rank-one case is independent of the analytic estimate. For rank two,
 a spectral frame gives an expansion in precisely two rectangular blocks. -/

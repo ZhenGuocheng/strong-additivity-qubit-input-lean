@@ -1,4 +1,4 @@
-import StrongAdditivity.EntryComparison
+import StrongAdditivity.PhaseMinimum
 import StrongAdditivity.PowerComparison
 
 /-! # Entropy at the alternating choice of phases -/
@@ -7,11 +7,7 @@ noncomputable section
 namespace StrongAdditivity
 open QIT
 
-theorem signed_phase_minimum : phaseMinimum := by
-  intro x
-  simp only [signal, output_eq_left, ← liftKet_state]
-  exact entropy_of_moments (triangleState x) (triangleState (signedPartner x))
-    (fun n => ((triangle_comparison x).pow n).trace)
+theorem signed_phase_minimum : phaseMinimum := Six.optimal_phases
 
 theorem scaled_from_comparisons (hs : SixBlockEstimate) (hc : SixConcavity)
     {D F : Type} [Fintype D] [DecidableEq D] [Fintype F] [DecidableEq F]

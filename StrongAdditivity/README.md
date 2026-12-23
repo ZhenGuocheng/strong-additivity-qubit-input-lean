@@ -58,6 +58,10 @@ All names below are in `StrongAdditivity`. Each link opens the proof.
 4. [`rank_two_retained`](./RankTwo.lean#L20) removes the nonnegative KL term. [`strong_of_pure`](./Strong.lean#L74) lifts a pure-state estimate to a mixed-state estimate.
 5. [`Parallel.lean`](./Parallel.lean) transports the state inequality through two Stinespring isometries on arbitrary joint inputs.
 
+### The supporting cost in Section S1
+
+[`support_cone`](./SupportingCone.lean#L16) applies the Riesz extension theorem to a homogeneous epigraph. [`shift_by_full`](./RoofInterior.lean#L23) proves the interior condition by shifting each Hermitian direction by a multiple of the full-rank state. [`roof_support`](./RoofSupporting.lean#L45) obtains the supporting functional at the minimum of the convex roof. [`kl_support`](./LogCharge.lean#L14) represents it by a Hermitian matrix $H$. [`logCharge`](./LogCharge.lean#L27) uses $-H-\operatorname{diag}(\log p)$, and [`logCharge_scalar`](./LogCharge.lean#L40) and [`logCharge_blocks`](./LogCharge.lean#L46) compute the two objectives for that cost. [`supported_kl`](./AffineKL.lean#L14) applies Lemma S1(i) to this pair. [`supported_retained`](./AffineKL.lean#L23) drops the nonnegative relative entropy in the roof.
+
 ## Matrix formulation of Lemma S1
 
 The matrix proof uses $g(P)=\operatorname{Tr}(P\log P)$ via continuous functional calculus for $t\log t$ and $G(X)=g(XX^*)$. With $\mathcal K Y=\sum_i K_i\otimes Y_i$, the objective is
@@ -459,6 +463,10 @@ The real coordinates in [`Q`](./BlochPlane.lean#L12) are the trace, twice the of
 | Concavity of the gain on the closed six-coordinate probability simplex | [`gain_concave`](./SixJensen.lean#L19), [`six_concavity`](./SixJensen.lean#L29) |
 
 [`scaled_of_blocks`](./SixJensen.lean#L41) reduces the scaled skew-symmetric case to [`SixBlockEstimate`](./SixReduction.lean#L13), the scalar comparison in Lemma S1(ii). The reduction uses [`diagonal_ensemble`](./DiagonalTests.lean#L57) to turn the comparison for arbitrary diagonal costs into an ensemble with the prescribed probabilities.
+
+### Optimal phases in Section S2
+
+[`xlogx`](./EntropyIntegral.lean#L54) integrates two one-signed terms, with the zero eigenvalue included. [`det_ratio`](./LogDeterminant.lean#L45) sums the identity in a spectral basis and cancels the equal trace terms. [`det_gap`](./CyclicDeterminant.lean#L61) isolates the two cyclic products of the three by three determinant. [`positive`](./PhasePositive.lean#L39) proves positivity under every choice of off-diagonal phases by taking entrywise moduli of the test vector. [`gain`](./PhaseDeterminant.lean#L36) integrates the resulting nonnegative log ratio and [`gain_psd`](./PhaseDeterminant.lean#L45) takes the limit of positive shifts. [`gram_off`](./TrianglePhases.lean#L18) uses the unique common column of each pair of rows. [`optimal_phases`](./PhaseMinimum.lean#L19) and [`optimal_shift`](./PhaseMinimum.lean#L13) apply the same comparison to the original and shifted matrices.
 
 ### Proof of concavity
 
