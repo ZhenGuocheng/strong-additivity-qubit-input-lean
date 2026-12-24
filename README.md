@@ -1,8 +1,14 @@
 # Strong additivity of minimum output von Neumann entropy for all qubit-input channels
 
-**Guocheng Zhen and Xin Wang**
+**Guocheng Zhen** and **Xin Wang**
 
-[Paper](https://github.com/ZhenGuocheng/strong-additivity-qubit-input-paper/blob/1896737e3988c3fc31ac5ea7eaac58ae81072f94/paper/Strong-Additivity.tex) · [Lean proof guide](./StrongAdditivity/README.md) · [Paper index](./StrongAdditivity/PaperIndex.md) · [Statement checks](./verification/Statements.lean)
+[arXiv:2612.35180](https://arxiv.org/abs/2612.35180) · [Paper repository](https://github.com/ZhenGuocheng/strong-additivity-qubit-input-paper) · [PDF with supplement](https://github.com/ZhenGuocheng/strong-additivity-qubit-input-paper/blob/main/paper/Strong-Additivity.pdf) · [Citation](https://github.com/ZhenGuocheng/strong-additivity-qubit-input-paper#citation)
+
+This is the Lean 4 companion to the [paper and supplement](https://github.com/ZhenGuocheng/strong-additivity-qubit-input-paper#reading-guide). Start with the [formal statements](./StrongAdditivity/PaperStatements.lean) of Theorem 1 and Corollaries 2–5, or follow Sections S1–S6 in the [proof guide](./StrongAdditivity/README.md). The [paper index](./StrongAdditivity/PaperIndex.md) connects individual formulas in a [fixed revision of the LaTeX source](https://github.com/ZhenGuocheng/strong-additivity-qubit-input-paper/blob/1896737e3988c3fc31ac5ea7eaac58ae81072f94/paper/Strong-Additivity.tex) to the corresponding Lean declarations.
+
+[Results](#results) · [Proof structure](#proof-structure) · [Verification](#verification)
+
+## Main result
 
 For every channel $\Phi$ with a qubit input and every finite-dimensional partner $\Psi$, [`qubit_minimum`](./StrongAdditivity/RankConsequences.lean#L28) proves
 
@@ -42,7 +48,14 @@ Theorem 1 concerns the support of one marginal. Section S1 treats supports of di
 
 ## Verification
 
-Install [elan](https://github.com/leanprover/elan) and run the following commands in the repository root.
+Install [elan](https://github.com/leanprover/elan), then clone this repository.
+
+```sh
+git clone https://github.com/ZhenGuocheng/strong-additivity-qubit-input-lean.git
+cd strong-additivity-qubit-input-lean
+```
+
+From the repository root, build the proofs and run the four checks.
 
 ```sh
 lake exe cache get
