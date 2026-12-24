@@ -325,4 +325,72 @@ example (h : CycleData u K C a) (ha : a ≤ 1/2) (hb : Majorant o K C c)
 
 end UniformEstimates
 
+section ExpandedStatements
+
+open StrongAdditivity.IntegralProbe StrongAdditivity.RelativeLog
+open scoped Matrix.Norms.L2Operator
+
+variable {A B D E F I : Type} [Fintype A] [DecidableEq A] [Fintype B] [DecidableEq B]
+    [Fintype D] [DecidableEq D] [Fintype E] [DecidableEq E] [Fintype F] [DecidableEq F]
+    [Fintype I] [DecidableEq I]
+
+example (ω : State ((B × E) × (D × F))) (h : Paper.ranks ω.marginalA) :
+    sInf (Paper.formationValues ω.marginalA) + sInf (Paper.formationValues ω.marginalB) ≤
+    sInf (Paper.formationValues (ω.reindex (Equiv.prodProdProdComm B E D F))) :=
+  Paper.theorem_one ω h
+
+example {X Y : CMatrix A} (hx : 0 ≤ X) (hy : 0 ≤ Y) :
+    0 ≤ g (X+Y) - g X - g Y ∧
+      g (X+Y) - g X - g Y ≤ phi (X.trace.re + Y.trace.re) - phi X.trace.re - phi Y.trace.re :=
+  Paper.exact_mix hx hy
+
+example (ρ σ : State (B × D)) :
+    let δ := ρ.normalizedTraceDistance σ
+    |conditional ρ - conditional σ| ≤ 2*δ*Real.log (Fintype.card B) +
+      2*(1+δ)*(binaryEntropy (δ/(1+δ))*Real.log 2) :=
+  Paper.conditional_continuity ρ σ
+
+example (u : Regulation I) (U : I → BasisU A) (H : I → CMatrix A)
+    (hh : ∀ i, 0 ≤ H i) {R : ℝ} (hR : 2 < R) :
+    let f := repairStep u.row.mate u.col.mate U H R⁻¹
+    ∃ Z, f Z = Z ∧ Tendsto (fun n : ℕ => totalNorm (f^[n] 0 - Z)) atTop (𝓝 0) := by
+  obtain ⟨_,Z,_,he,_,hl⟩ := Paper.repair_trace_rate u U H hh hR
+  exact ⟨Z,he,hl⟩
+
+example {i k : I} (h : i ≠ k) (z : Parameter) {a : ℝ} (ha : 0 ≤ a) (ha' : a ≤ 1/2) :
+    Lower (rowMap h z).K a ∧ Lower (colMap h z).K a :=
+  Paper.probe_lower h z ha ha'
+
+-- Both cycles used by the proof, without assuming gaps on any of the five components.
+example (V : ReferenceIsometry (Fin 2) (B × E)) {C : CMatrix (Fin 2)}
+    (hc : C.IsHermitian) {a t : ℝ} (ha : 0 < a) (ha' : a ≤ 1) (ht : 0 < t) :
+    AllEstimates (pair_data V hc ha ha' ht) :=
+  component_estimates (pair_data V hc ha ha' ht)
+
+example (d : Slot → ℝ) {a t : ℝ} (ha : 0 < a) (ha' : a ≤ 1) (ht : 0 < t) :
+    AllEstimates (six_data d ha ha' ht) :=
+  component_estimates (six_data d ha ha' ht)
+
+-- Explicit exponents, scale and normalization on both sides.
+example (u : Regulation I) (S : GainMap I) (Y : I → CMatrix A) {s a b M l c : ℝ}
+    (h : Estimates u S s a b M l c Y) :
+    let V := s • combine S.K Y
+    let q := base I a b * (M^2)⁻¹ * l^3 * Real.exp (-|c|)
+    let d := 1 + Real.log M + |Real.log l| + |c|
+    (∃ R : S.B → CMatrix A, Respects S.K (reference u.row Y) R ∧
+      q • restricted S.K R ≤ V * Vᴴ ∧ V * Vᴴ ≤ upper I • restricted S.K R) ∧
+    (∃ T : S.E → CMatrix A, Respects (adjBlocks S.K) (reference u.col (adjBlocks Y)) T ∧
+      q • restricted (adjBlocks S.K) T ≤ Vᴴ * V ∧ Vᴴ * V ≤ upper I • restricted (adjBlocks S.K) T) ∧
+    ∀ Z : I → CMatrix A,
+      HS (logLeft V * (s • combine S.K Z) -
+        s • combine S.K (fun i => logLeft (Y i) * Z i)) ≤
+          2 * logConstant I a b * d * √(tupleMass Z) ∧
+      HS ((s • combine S.K Z) * logRight V -
+        s • combine S.K (fun i => Z i * logRight (Y i))) ≤
+          2 * logConstant I a b * d * √(tupleMass Z) := by
+  obtain ⟨⟨R,hR,_,hr⟩,⟨T,hT,_,ht⟩,hz⟩ := h
+  exact ⟨⟨R,hR,hr⟩,⟨T,hT,ht⟩,hz⟩
+
+end ExpandedStatements
+
 end Verification

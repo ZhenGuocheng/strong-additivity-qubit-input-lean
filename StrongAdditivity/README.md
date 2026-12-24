@@ -22,6 +22,8 @@ For $K=\operatorname{supp}\omega_{BE}$, [`Eligible`](./Support.lean#L120) means 
 
 ## Foundations
 
+[`Paper.formation_min`](./PaperStatements.lean#L26) and [`Paper.fixed_max`](./PaperStatements.lean#L112) give the extrema over the finite ensembles in the paper. [`Paper.ensemble_bijection`](./PositiveEnsembles.lean#L41) proves exact transport after dropping zero-weight labels. The restriction preserves every weighted objective. [`Paper.theorem_one`](./PaperStatements.lean#L61) restates the main inequality using the matrix range and the spectral definition of entropy.
+
 The Lean declarations belong to the namespace `StrongAdditivity`. Each link points to a definition or proof.
 
 | Mathematical statement | Lean declaration |
@@ -175,12 +177,14 @@ Homogeneity forces the intercept of an upper supporting affine functional to van
 
 ### Lemma S3 with arbitrary signs and rectangular blocks
 
-[`six_block_matrix`](./SixMatrix.lean#L11) gives the scalar maximum in Lemma S1(ii). For Lemma S3, [`six_blocks`](./SixSigns.lean#L36) takes the original block matrix $Z$ and any real matrix $L$ with the prescribed moduli and opposite weak signs in each column. [`matrixEntropy`](./SixMatrix.lean#L24) uses normalized squared singular values and assigns value zero to a zero block. [`six_blocks_row_phase`](./MatrixInvariance.lean#L35) allows an additional unit phase on each row.
+[`six_block_matrix`](./SixMatrix.lean#L11) gives the scalar maximum in Lemma S1(ii). For Lemma S3, [`six_blocks`](./SixSigns.lean#L36) takes the original block matrix $Z$ and any real matrix $L$ with the prescribed moduli and opposite weak signs in each column. [`matrixEntropy`](./SixMatrix.lean#L24) uses normalized squared singular values and assigns value zero to a zero block. [`six_blocks_row_phase`](./MatrixInvariance.lean#L35) allows an additional unit phase on each row. [`Paper.six_blocks_dependent`](./BlockPadding.lean#L71) uses separate finite types for each row and column, including empty types, and pads the full matrix by two isometries.
 
 * [`ColumnSigns.gram`](./SignedGram.lean#L59) proves independence of $LL^*$ from the column sign choices. [`signed_max_moduli`](./ModuliCone.lean#L36) compares all complex matrices of those moduli at arbitrary scale.
 * [`roots_M`](./SignSpectrum.lean#L28) and [`roots_P`](./SignSpectrum.lean#L35) give the spectra $\{3,3,0\}$ and $\{4,1,1\}$. [`difference`](./SignSpectrum.lean#L50) computes the entropy difference $\frac13\log(16/27)$. For $Z=M/\sqrt6$, [`equality`](./SignExample.lean#L47) proves equality with signed norms, while [`all_positive_fails`](./SignExample.lean#L52) gives a strict violation with all six positive norms.
 
 ## S3. Maximizers and repair
+
+[`Paper.exact_mix`](./MixingBounds.lean#L19) proves the two-trace mixing bound including zero masses. [`Paper.tail_from_mix`](./PaperEntropy.lean#L32) gives the logarithmic tail. [`Paper.objective_from_mix`](./PaperEntropy.lean#L63) combines the finite mixture, the common marginal and the operator norm of the cost. [`Paper.probe_lower`](./ParameterRanges.lean#L17) covers every $0\le a\le 1/2$.
 
 [`pair_data`](./CycleData.lean#L23) and [`six_data`](./CycleData.lean#L37) give the two choices of coefficient and cost matrices. In both choices the row and column matchings form a single cycle. [`pair_cycle`](./Orbits.lean#L27) counts the two parallel links separately, and [`hex_cycle`](./Orbits.lean#L33) handles the six off-diagonal entries.
 
@@ -188,7 +192,7 @@ Homogeneity forces the intercept of an upper supporting affine functional to van
 
 The compact singular value decompositions of the coefficients give [`CoefficientFrame.flagged_factorization`](./SVDFlag.lean#L35). The common dimension is the sum of the ranks by [`CoefficientFrame.frame_dimension`](./FrameSizes.lean#L36). Both frame Grams dominate $aI$ by [`CoefficientFrame.both_frames`](./SVDFlag.lean#L22). [`CoefficientFrame.inverse_bounds`](./SVDFlag.lean#L27) controls their left inverses. [`CoefficientFrame.invertible_on_ranges`](./SVDFlag.lean#L41) proves invertibility on the coefficient ranges when the blocks are invertible.
 
-For estimates on the full spaces, [`CoefficientFrame.half_flag`](./FrameFactor.lean#L59) expresses the flagged map in terms of the frames. [`CoefficientFrame.flagged_lower`](./FlagFloor.lean#L69) gives the lower bounds used by [`OrthogonalMap.regular_flag`](./FlagRegular.lean#L38). [`OrthogonalMap.flag_uniform`](./FlagUniform.lean#L40) controls the error from removing the flags in [`IntegralProbe.full_error`](./UniformRegulation.lean#L39).
+For estimates on the full spaces, [`CoefficientFrame.half_flag`](./FrameFactor.lean#L59) expresses the flagged map in terms of the frames. [`CoefficientFrame.flagged_lower`](./FlagFloor.lean#L69) gives the lower bounds used by [`OrthogonalMap.regular_flag`](./FlagRegular.lean#L38). [`OrthogonalMap.flag_uniform`](./FlagUniform.lean#L38) controls the error from removing the flags in [`IntegralProbe.full_error`](./UniformRegulation.lean#L39).
 
 ### The continuous regularized objective
 
@@ -228,11 +232,13 @@ The full ordered penalty is the sum of [`link`](./PairIntegral.lean#L22) over th
 
 [`active_exact`](./PositiveSupport.lean#L48) and [`minorant`](./PositiveSupport.lean#L54) give the maximizing projection formula. [`trace_lipschitz`](./TraceEnvelope.lean#L21), [`tau_ac`](./TraceEnvelope.lean#L34) and [`tau_derivative`](./TraceEnvelope.lean#L43) justify differentiation with the projection fixed. [`integrate_slope`](./TailIntegration.lean#L28) integrates the inequality with an exponential factor, which also works where the trace is zero. [`IntegralProbe.exponential_tau`](./ExponentialTail.lean#L31) bounds $\operatorname{Tr}(E/R-D)_+$ exponentially in $R^{1/64}$. Multiplication by $R$ gives the tail bound in the paper. [`Attains.tails`](./MaximizerTail.lean#L40) applies its normalized version to both orientations of every link.
 
-[`admissible_exists`](./AdmissibleScale.lean#L27) synchronizes `R = M²` with the two exponential remainders. [`repair_contraction`](./RepairTraceNorm.lean#L33) gives the factor `2/R` for the sum of trace norms. [`repair_trace`](./TotalRepair.lean#L15) uses the positive fixed-point iteration and counts row and column terms separately, including parallel links. [`lift_total`](./TotalLift.lean#L15) uses the original polar unitaries and the square-root bound. [`samples_from_maxima`](./RepairedSequence.lean#L50) supplies the sequence of exact continuous maximizers and the comparable tuples required by Section S4.
+[`admissible_exists`](./AdmissibleScale.lean#L27) synchronizes `R = M²` with the two exponential remainders. [`repair_contraction`](./RepairTraceNorm.lean#L33) gives the factor `2/R` for the sum of trace norms. [`Paper.repair_trace_rate`](./TraceRepairRate.lean#L13) gives geometric convergence from zero for every $R>2$. [`repair_trace`](./TotalRepair.lean#L15) uses the positive fixed-point iteration and counts row and column terms separately, including parallel links. [`lift_total`](./TotalLift.lean#L15) uses the original polar unitaries and the square-root bound. [`samples_from_maxima`](./RepairedSequence.lean#L50) supplies the sequence of exact continuous maximizers and the comparable tuples required by Section S4.
 
 [`IntegralProbe.Repair`](./RepairComparison.lean#L24) records the initial tuple, its gap from the supremum and its distance to the repaired tuple. The proof of [`IntegralProbe.Repair.maximizing`](./RepairOptimal.lean#L59) uses [`IntegralProbe.gap_after_repair`](./RepairGap.lean#L21) at a level chosen using these errors. In S4 the direction of variation also enters the choice of level.
 
 ## S4. Two-copy variations
+
+[`IntegralProbe.smooth_split_error`](./LogarithmicError.lean#L194) bounds the truncation and binary sign terms separately. With $\ell=p^{128}$, the two scales are $(2+|\log \ell|)p^{126}$ and $p^{-2}h(\ell)$. [`IntegralProbe.smooth_seven_eighths`](./LogarithmicError.lean#L213) bounds their contribution by a constant times $\ell^{7/8}$ on a fixed ball.
 
 The gradient controls a sum over all maps. Lemma S4 needs a bound for each probe separately. The second variation yields an integral of squared norms, from which we can retain any one of the nonnegative terms.
 
@@ -258,7 +264,11 @@ The parameter in Lean is $p=\ell^{1/128}$. With $\alpha=1/64$, the mass is $O(p^
 
 ### Two uses of the first variation
 
-[`RelativeLog.output_lower`](./GramSandwichLabels.lean#L55) and [`RelativeLog.output_upper`](./GramSandwichLabels.lean#L26) compare the output Grams with repeated row and column Grams. The estimates [`RelativeLog.row_log`](./SharedLog.lean#L34) and [`RelativeLog.col_log`](./SharedColumn.lean#L15) concern differences of logarithms. On unused orthogonal complements the reference and the output can be extended by the same positive operator. This keeps the bounds independent of the smallest nonzero singular value of the tuple.
+The reference on a row is the sum of the two incident Grams, repeated on the used labels. The column reference uses the adjoint tuple. [`RelativeLog.edge_compare`](./ReferenceGrams.lean#L23) has factor $1/(1+M^2)$, with $x=M^{-2}$. [`RelativeLog.restricted`](./ReferenceGrams.lean#L19) extends this reference by zero off the coefficient range. [`CoefficientFrame.flag_gaps`](./FlagCoefficientGaps.lean#L79), [`IntegralProbe.probe_gaps`](./CoefficientGaps.lean#L105) and [`IntegralProbe.sign_gaps`](./CoefficientGaps.lean#L123) supply the gaps for the compact flag frames, the two probes and the signed pairs.
+
+For all five components [`IntegralProbe.component_estimates`](./ComponentEstimates.lean#L111) proves [`IntegralProbe.AllEstimates`](./ComponentEstimates.lean#L44). Its constants precede the block dimension, scale and probe variables. In [`RelativeLog.Estimates`](./PaperComparison.lean#L26) the lower coefficient for both Grams is $b_1 M^{-2}\ell^3 e^{-|c|}$. The input scale is two for the original probes and one for the other components. [`RelativeLog.supported_norm`](./SupportSandwich.lean#L85) completes the null space with the reference itself. [`RelativeLog.range_log`](./RangeLog.lean#L62) inserts the reference logarithm, and [`RelativeLog.both_sides`](./PaperComparison.lean#L69) gives the two inequalities of (rel).
+
+[`IntegralProbe.station_size`](./LogarithmicMoment.lean#L102) bounds the integrated factor using the first absolute moment of the probe density. The proof of [`IntegralProbe.active_logs`](./ActiveLogs.lean#L33) also needs a common bound over an abstract class of coefficient maps with arbitrarily small gaps. [`RelativeLog.uniform_row`](./RangeLog.lean#L88) and [`RelativeLog.uniform_col`](./RangeLog.lean#L101) use the range estimate when it fits that bound and the [`RelativeLog.weighted_log`](./WeightedLog.lean#L17) refinement otherwise. The latter keeps the coefficient logarithm separate. Neither estimate depends on a uniform lower eigenvalue of the input blocks.
 
 [`IntegralProbe.first_row`](./FirstActions.lean#L21) and [`IntegralProbe.first_col`](./FirstActions.lean#L32) express the same gradient using left and right logarithms. [`IntegralProbe.left_replacement`](./FirstActions.lean#L44) estimates the error in replacing $YW$ by $D$. Subtracting gives [`IntegralProbe.SmoothProblem.station_norm`](./StationNorm.lean#L21) for the averaged adjoint of the residual $E_S=\mathcal L_S SD-S\Omega D$. Pairing the second expression with $D$ gives [`IntegralProbe.SmoothProblem.first_pair`](./SmoothStationarity.lean#L73).
 
@@ -329,7 +339,7 @@ The convention in [`transform`](./FourierBeta.lean#L16) uses angular frequency. 
 
 ### Uniformity in the dimension and the comparison scale
 
-[`Bounds`](./ProbeStage.lean#L38) and [`Conclusions`](./ProbeStage.lean#L64) state the hypotheses and joint estimates for a single finite-dimensional instance. [`bracket_exists`](./ContinuousScale.lean#L28) puts a comparison scale between `M⁻³` and `M⁻²`. [`uniform_estimates`](./StageBounds.lean#L34) transfers both lemmas to all sufficiently large real `M` with a common accuracy requirement for all dimensions. In particular, for each fixed polynomial bound on the action norms and each desired error $M^{-q}$, a single initial tolerance $M^{-k}$ suffices for all the conclusions.
+[`Bounds`](./ProbeStage.lean#L38) and [`Conclusions`](./ProbeStage.lean#L64) state the hypotheses and joint estimates for a single finite-dimensional instance. [`bracket_exists`](./ContinuousScale.lean#L28) puts a comparison scale between `M⁻³` and `M⁻²`. [`uniform_estimates`](./StageBounds.lean#L34) transfers both lemmas to all sufficiently large real `M` with a common accuracy requirement for all dimensions. In particular, for each fixed polynomial bound on the action norms and each desired error $M^{-q}$, a single initial tolerance $M^{-k}$ suffices for all the conclusions. [`Paper.real_scales`](./UniformScales.lean#L20) allows the index set of a family of tests to vary with real $M$.
 
 ## S6. A common basis
 
@@ -381,7 +391,7 @@ $$
 
 ### Uniform approximation and removal of both parameters
 
-[`OrthogonalMap.flag_inner_combine`](./FlagOverlap.lean#L49) computes the overlap with the common-flag embedding. [`OrthogonalMap.flag_distance`](./FlagDistance.lean#L40) gives the distance bound $\sqrt{2a}$. [`OrthogonalMap.flag_uniform`](./FlagUniform.lean#L40) compares conditional entropies with the same untouched marginal. Lean-QIT's conditional entropy continuity theorem uses the common-state binary mixture and gives a modulus in the fixed flagged output dimension. [`full_error`](./UniformRegulation.lean#L39) includes the two continuous regularizers, the zero tuple and the homogeneous mass factor.
+[`OrthogonalMap.flag_inner_combine`](./FlagOverlap.lean#L49) computes the overlap with the common-flag embedding. [`OrthogonalMap.flag_distance`](./FlagDistance.lean#L40) gives the distance bound $\sqrt{2a}$. [`OrthogonalMap.flag_uniform`](./FlagUniform.lean#L38) compares conditional entropies with the same untouched marginal. [`Paper.common_state`](./PaperContinuity.lean#L54) uses the normalized positive and negative parts of the difference. Applying [`Paper.binary_conditional`](./PaperContinuity.lean#L38) to the two decompositions gives [`Paper.conditional_continuity`](./PaperContinuity.lean#L96) with the factor $2(1+\delta)$ multiplying the binary entropy in nats. [`full_error`](./UniformRegulation.lean#L39) includes the two continuous regularizers, the zero tuple and the homogeneous mass factor.
 
 [`delta`](./UniformDelta.lean#L22) is the supremum over unit tuples of every finite square size. [`delta_bounds`](./UniformDelta.lean#L38) and [`totalError_limit`](./UniformRegulation.lean#L21) control it jointly as both parameters tend to zero. [`scalar_error`](./ScalarError.lean#L37) applies this bound at the given tuple and at the size-one maximum. [`remove_regulation`](./RemoveRegulation.lean#L20) takes the joint limit. [`rectangular`](./RemoveRegulation.lean#L43) pads arbitrary rectangular blocks. [`two_block`](./CycleClosure.lean#L11) and [`six_block`](./CycleClosure.lean#L18) supply the two choices of coefficient map, cost and cycle from Lemma S1.
 

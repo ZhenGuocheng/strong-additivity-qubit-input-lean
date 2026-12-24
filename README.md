@@ -25,6 +25,8 @@ The same conclusion holds when every pure input to $\Phi$ gives an output of ran
 
 Entropies and rates are in nats unless stated otherwise. [`Preparation.operational_eq`](./StrongAdditivity/PreparationLimit.lean#L51) identifies LOCC preparation cost with [`EC`](./StrongAdditivity/Powers.lean#L103), the regularized entanglement of formation. [`Preparation.singlet_nats`](./StrongAdditivity/SingletCost.lean#L63) gives the conversion from ebits. The [comparison for arbitrary marginals](./StrongAdditivity/MarginalCost.md) is proved separately from Corollary 4. [`capacity_limit`](./StrongAdditivity/Capacity.lean#L26) uses Lean-QIT's coding theorem for operational classical capacity.
 
+The [statement module](./StrongAdditivity/PaperStatements.lean) gives the spectral and ensemble formulations of Theorem 1 and Corollaries 2–5. [`Paper.ensemble_bijection`](./StrongAdditivity/PositiveEnsembles.lean#L41) specifies transport on positive-weight labels. [`Paper.six_blocks_dependent`](./StrongAdditivity/BlockPadding.lean#L71) permits different row and column block sizes.
+
 ## Proof structure
 
 Theorem 1 concerns the support of one marginal. Section S1 treats supports of dimension at most two. Section S2 assumes that every vector in the support has Schmidt rank at most two and classifies the possible supports. Both cases use Lemma S1. Its two-block and six-block inequalities follow from a common continuous argument in Sections S3–S6.
@@ -33,9 +35,9 @@ Theorem 1 concerns the support of one marginal. Section S1 treats supports of di
 | --- | --- |
 | S1 · Two-block and six-block scalar reduction, supporting cost and retained average | [`two_block_matrix`](./StrongAdditivity/CycleClosure.lean#L24) · [`six_block_matrix`](./StrongAdditivity/SixMatrix.lean#L11) · [`retained_two_kl`](./StrongAdditivity/MainResults.lean#L70) · [`retained_matrices`](./StrongAdditivity/FrameRetention.lean#L53) |
 | S2 · Support classification and the signed six-block inequality | [`support_classification`](./StrongAdditivity/ExactClassification.lean#L71) · [`six_blocks`](./StrongAdditivity/SixSigns.lean#L36) |
-| S3 · Maximizers and simultaneous repair | [`IntegralProbe.samples_from_maxima`](./StrongAdditivity/RepairedSequence.lean#L50) |
-| S4 · Variations on two copies and the integrated commutator estimate | [`IntegralProbe.Repair.paper_level`](./StrongAdditivity/RepairOptimal.lean#L24) · [`IntegralProbe.Repair.uniform_probe`](./StrongAdditivity/RepairOptimal.lean#L73) |
-| S5 · Fourier transport in both orientations | [`IntegralProbe.Repair.uniform_transport`](./StrongAdditivity/RepairOptimal.lean#L79) · [`IntegralProbe.uniform_estimates`](./StrongAdditivity/StageBounds.lean#L34) |
+| S3 · Maximizers and simultaneous repair | [`IntegralProbe.samples_from_maxima`](./StrongAdditivity/RepairedSequence.lean#L50) · [`Paper.repair_trace_rate`](./StrongAdditivity/TraceRepairRate.lean#L13) |
+| S4 · Variations on two copies and the integrated commutator estimate | [`IntegralProbe.Repair.paper_level`](./StrongAdditivity/RepairOptimal.lean#L24) · [`IntegralProbe.Repair.uniform_probe`](./StrongAdditivity/RepairOptimal.lean#L73) · [`IntegralProbe.component_estimates`](./StrongAdditivity/ComponentEstimates.lean#L111) |
+| S5 · Fourier transport in both orientations | [`IntegralProbe.Repair.uniform_transport`](./StrongAdditivity/RepairOptimal.lean#L79) · [`IntegralProbe.uniform_estimates`](./StrongAdditivity/StageBounds.lean#L34) · [`Paper.real_scales`](./StrongAdditivity/UniformScales.lean#L20) |
 | S6 · One cycle, a common diagonal basis and removal of the regularizations | [`Regulation.Samples.diagonal_gauge`](./StrongAdditivity/DiagonalGauge.lean#L20) · [`IntegralProbe.best_eq_fixed`](./StrongAdditivity/ContinuousScalar.lean#L32) · [`IntegralProbe.rectangular`](./StrongAdditivity/RemoveRegulation.lean#L43) |
 
 ## Verification
@@ -54,6 +56,6 @@ lake env lean -DautoImplicit=false --run verification/Replay.lean
 The [toolchain](./lean-toolchain) selects Lean 4.34.0. The [manifest](./lake-manifest.json) pins [Lean-QIT](https://github.com/QuAIR/Lean-QIT/tree/8a931d4bda61ba503cfc0728704cfef5dedf2cff) and [Mathlib](https://github.com/leanprover-community/mathlib4/tree/5ed2965256430c3649e86755f9576b54eca72435).
 
 - [Statements](./verification/Statements.lean) checks the results against separately written theorem types.
-- [ProofRoute](./verification/ProofRoute.lean) follows references in elaborated proofs and definitions. A second pass traces both rank cases through S3–S6 using theorem bodies alone. The [index](./StrongAdditivity/PaperIndex.md) links these steps to the TeX source.
-- [Axioms](./verification/Axioms.lean) checks the transitive axioms of every declaration in the project. It counts repeated equation and congruence lemmas once per name and allows only `propext`, `Classical.choice` and `Quot.sound`.
+- [ProofRoute](./verification/ProofRoute.lean) follows references in elaborated proofs and definitions. The [index](./StrongAdditivity/PaperIndex.md) links these steps to the TeX source.
+- [Axioms](./verification/Axioms.lean) checks the transitive axioms of every declaration in the project. It allows only `propext`, `Classical.choice` and `Quot.sound`.
 - [Replay](./verification/Replay.lean) starts with the external dependencies and rechecks the project declarations in import order using Lean’s kernel.

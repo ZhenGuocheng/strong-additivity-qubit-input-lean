@@ -1,3 +1,4 @@
+import StrongAdditivity.MixingBounds
 import StrongAdditivity.PenaltyTails
 import StrongAdditivity.PenaltyFamily
 import StrongAdditivity.KernelAverage
@@ -21,13 +22,25 @@ def mixInt (s : Set ℝ) := ∫ t in s, density t * mixing m i Y t
 
 omit [Fintype I] [DecidableEq I] in
 theorem mix_nonneg {t : ℝ} (ht : 0 ≤ t) : 0 ≤ mixing m i Y t :=
-  mixGain_nonneg (rowG_pos _ _) (smul_nonneg ht (rowG_pos _ _))
+  (Paper.exact_mix (rowG_pos Y i) (smul_nonneg ht (rowG_pos Y (m.mate i)))).1
 
 omit [DecidableEq I] in
 theorem mix_bound {t : ℝ} (ht : t ∈ Ioc (0:ℝ) 1) :
     |mixing m i Y t| ≤ 4*tupleMass Y*√t := by
   rw [abs_of_nonneg (mix_nonneg m i Y ht.1.le)]
-  apply (mixGain_le (rowG_pos Y i) (rowG_pos Y (m.mate i)) ht.1 ht.2).trans
+  refine (Paper.logarithmic_mix (rowG_pos Y i) (rowG_pos Y (m.mate i)) ht.1 ht.2).trans ?_
+  have hl : 1 ≤ Real.log 4 := by
+    have h := Real.log_le_sub_one_of_pos (by norm_num : 0 < (2 : ℝ)⁻¹)
+    rw [Real.log_inv] at h
+    rw [show (4 : ℝ) = 2^2 by norm_num,Real.log_pow]
+    norm_num at h ⊢
+    linarith
+  have hb : t * (1 + |Real.log t|) ≤ 2 * √t := by
+    rw [abs_of_nonpos (Real.log_nonpos ht.1.le ht.2),← sub_eq_add_neg]
+    exact (mul_le_mul_of_nonneg_left (sub_le_sub hl (le_refl (Real.log t))) ht.1.le).trans
+      (log_budget ht.1 ht.2)
+  refine (mul_le_mul_of_nonneg_right hb
+    (add_nonneg (hsSq_nonneg (Y i)) (hsSq_nonneg (Y (m.mate i))))).trans ?_
   change 2 * √t * (hsSq (Y i) + hsSq (Y (m.mate i))) ≤ _
   linarith only [mul_le_mul_of_nonneg_left (hsSq_le_mass Y i) (Real.sqrt_nonneg t),
     mul_le_mul_of_nonneg_left (hsSq_le_mass Y (m.mate i)) (Real.sqrt_nonneg t)]

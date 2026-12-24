@@ -1,5 +1,5 @@
 import StrongAdditivity.SmoothedFunctional
-import StrongAdditivity.SharedColumn
+import StrongAdditivity.RangeLog
 import StrongAdditivity.LogFactor
 
 /-! # Dimension-independent logarithm bounds on all active components -/
@@ -39,13 +39,13 @@ theorem active_logs [Nonempty I] {Y : I → CMatrix A} {δ x : ℝ}
   have h₀ := ((Matrix.PosDef.one : (1 : CMatrix A).PosDef).smul hδ).isStrictlyPositive
   constructor
   · rintro S ⟨b,hs⟩ D
-    apply (row_log (Y := Y) S hs.weak (mul_pos ha (cutoff_pos hp))
+    apply (uniform_row (Y := Y) S hs.weak (mul_pos ha (cutoff_pos hp))
       ((mul_le_of_le_one_right ha.le (cutoff_small hp hp')).trans ha')
       (fun i => Matrix.isStrictlyPositive_iff_posDef.mp (h₀.of_le (hf i).1))
       hx hx' hm.1 hs.row D).trans
     exact mul_le_mul_of_nonneg_right (ceiling_factor hs.dimB) (Real.sqrt_nonneg _)
   rintro S ⟨b,hs⟩ D
-  apply (col_log (Y := Y) S hs.dual (mul_pos (by positivity) (cutoff_pos hp))
+  apply (uniform_col (Y := Y) S hs.dual (mul_pos (by positivity) (cutoff_pos hp))
     ((mul_le_of_le_one_right (by positivity) (cutoff_small hp hp')).trans (by linarith))
     (fun i => Matrix.isStrictlyPositive_iff_posDef.mp (h₀.of_le (hf i).2))
     hx hx' hm.2 hs.col D).trans

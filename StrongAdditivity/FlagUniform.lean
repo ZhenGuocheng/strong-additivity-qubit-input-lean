@@ -1,3 +1,4 @@
+import StrongAdditivity.PaperContinuity
 import StrongAdditivity.FlagDistance
 import StrongAdditivity.FlagLimit
 
@@ -14,7 +15,7 @@ variable {I B E D F : Type} [Fintype I] [DecidableEq I] [Fintype B] [DecidableEq
 open Filter Topology
 
 def flagError (d : ℕ) (a : ℝ) :=
-  afwContinuityModulus d (√(2*a)) * Real.log 2
+  Paper.continuityBound d (√(2*a))
 
 theorem flagError_limit (d : ℕ) :
     Tendsto (flagError d) (𝓝[>] 0) (𝓝 0) := by
@@ -26,16 +27,13 @@ theorem flagError_limit (d : ℕ) :
     · have hp : ∀ᶠ a : ℝ in 𝓝[>] 0, 0 < a := self_mem_nhdsWithin
       filter_upwards [hp] with a ha
       exact Real.sqrt_pos.mpr (mul_pos two_pos ha)
-  have he := ((tendsto_afwContinuityModulus_nhdsWithin_zero_right d).comp ht).mul_const (Real.log 2)
-  rw [zero_mul] at he
-  exact he
+  exact (Paper.continuity_limit d).comp ht
 
 theorem conditional_change (ρ σ : State (B × D)) {t : ℝ}
     (ht : ρ.normalizedTraceDistance σ ≤ t) :
-    |conditional ρ - conditional σ| ≤ afwContinuityModulus (Fintype.card B) t * Real.log 2 := by
-  rw [conditional_bits,conditional_bits,← sub_mul,abs_mul,abs_of_pos (Real.log_pos one_lt_two)]
-  exact mul_le_mul_of_nonneg_right (State.alickiFannesWinter_conditionalEntropy _ _ _ ht)
-    (Real.log_pos one_lt_two).le
+    |conditional ρ - conditional σ| ≤ Paper.continuityBound (Fintype.card B) t := by
+  exact (Paper.conditional_continuity ρ σ).trans
+    (Paper.continuity_mono _ (State.normalizedTraceDistance_nonneg ρ σ) ht)
 
 theorem OrthogonalMap.flag_uniform (hk : OrthogonalMap K (fun _ => 1))
     (ha : 0 ≤ a) (ha' : a ≤ 1) (C : CMatrix I) {Y : I → Matrix D F ℂ}

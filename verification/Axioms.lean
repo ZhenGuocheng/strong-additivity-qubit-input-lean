@@ -1947,3 +1947,29 @@ run_cmd do
 #check Preparation.operational_limit
 #check corollary_four_operational
 #check corollary_four_correlated_operational
+
+#print axioms Paper.theorem_one
+#print axioms Paper.cor_two
+#print axioms Paper.cor_two_witness
+#print axioms Paper.cor_three
+#print axioms Paper.cor_four
+#print axioms Paper.cor_four_extension
+#print axioms Paper.cor_five_local
+#print axioms Paper.cor_five_all
+#print axioms Paper.cor_five
+#print axioms Paper.ensemble_bijection
+#print axioms Paper.six_blocks_dependent
+#print axioms Paper.exact_mix
+#print axioms Paper.tail_from_mix
+#print axioms Paper.objective_from_mix
+#print axioms Paper.conditional_continuity
+#print axioms Paper.probe_lower
+#print axioms Paper.repair_all
+#print axioms Paper.repair_trace_rate
+#print axioms IntegralProbe.smooth_split_error
+#print axioms IntegralProbe.smooth_seven_eighths
+#print axioms CoefficientFrame.flag_gaps
+#print axioms RelativeLog.both_sides
+#print axioms IntegralProbe.component_estimates
+#print axioms IntegralProbe.station_size
+#print axioms Paper.real_scales

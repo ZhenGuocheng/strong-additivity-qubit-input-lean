@@ -81,3 +81,13 @@ import StrongAdditivity.CostProduct
 import StrongAdditivity.OperationalResults
 import StrongAdditivity.SingletCost
 import StrongAdditivity.KrausSteps
+import StrongAdditivity.PaperStatements
+import StrongAdditivity.PositiveEnsembles
+import StrongAdditivity.BlockPadding
+import StrongAdditivity.PaperEntropy
+import StrongAdditivity.PaperContinuity
+import StrongAdditivity.TraceRepairRate
+import StrongAdditivity.ComponentEstimates
+import StrongAdditivity.LogarithmicError
+import StrongAdditivity.LogarithmicMoment
+import StrongAdditivity.UniformScales

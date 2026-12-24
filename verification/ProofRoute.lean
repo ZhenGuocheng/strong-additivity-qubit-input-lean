@@ -201,7 +201,8 @@ def checkpoints : Array Checkpoint := #[
     ``IntegralProbe.Directions.second_integral]⟩,
   ⟨``IntegralProbe.SmoothProblem.station_norm, #[
     ``IntegralProbe.SmoothProblem.gradient_norm, ``IntegralProbe.averaged_gradient_bound,
-    ``Imaginary.dilation_holder, ``RelativeLog.row_log, ``RelativeLog.col_log]⟩,
+    ``Imaginary.dilation_holder, ``RelativeLog.uniform_row, ``RelativeLog.uniform_col,
+    ``RelativeLog.range_log, ``RelativeLog.row_log]⟩,
   ⟨``IntegralProbe.Directions.second_moment_lower, #[
     ``IntegralProbe.Directions.signed_shift_lower, ``IntegralProbe.Directions.signed_scale,
     ``IntegralProbe.Directions.expmoment, ``kernel_integral_half]⟩,
@@ -488,6 +489,61 @@ def separateResults : Array Name := #[
 to the two-copy variation, and its applications in the main text. Each path
 here must consist entirely of theorems. -/
 def theoremPaths : Array Checkpoint := #[
+  ⟨``strong_eligible, #[
+    ``Paper.conditional_continuity, ``RelativeLog.support_log, ``RelativeLog.sandwich]⟩,
+  ⟨``Paper.theorem_one, #[
+    ``strong_eligible, ``Paper.ranks_iff, ``Paper.formation_min]⟩,
+  ⟨``Paper.cor_two, #[
+    ``corollary_two, ``Paper.min_eq]⟩,
+  ⟨``Paper.cor_two_witness, #[
+    ``necessary_ranks]⟩,
+  ⟨``Paper.cor_three, #[
+    ``corollary_three, ``Paper.form_eq]⟩,
+  ⟨``Paper.cor_four, #[
+    ``corollary_four_operational]⟩,
+  ⟨``Paper.cor_four_extension, #[
+    ``corollary_four_correlated_operational]⟩,
+  ⟨``Paper.cor_five_local, #[
+    ``corollary_five_local, ``Paper.fixed_max]⟩,
+  ⟨``Paper.cor_five, #[
+    ``corollary_five, ``Paper.one_use]⟩,
+  ⟨``Paper.cor_five_all, #[
+    ``eligible_channel, ``Paper.fixed_eq]⟩,
+  ⟨``Paper.ensemble_bijection, #[
+    ``pullback_ensemble, ``Paper.positive_mix, ``Paper.positive_mean, ``Paper.lift_ket_injective]⟩,
+  ⟨``Paper.six_blocks_dependent, #[
+    ``six_blocks, ``Paper.part_eq, ``Paper.paddedEntropy, ``Paper.paddedNorm]⟩,
+  ⟨``Paper.objective_from_mix, #[
+    ``Paper.entropy_mixture, ``Paper.exact_mix, ``Paper.combined_gap, ``Paper.operator_cost]⟩,
+  ⟨``OrthogonalMap.flag_uniform, #[
+    ``Paper.conditional_continuity, ``Paper.common_state, ``Paper.binary_gap,
+    ``Paper.binary_conditional]⟩,
+  ⟨``IntegralProbe.mix_bound, #[
+    ``Paper.logarithmic_mix, ``Paper.exact_mix]⟩,
+  ⟨``Paper.repair_all, #[
+    ``repair_distance]⟩,
+  ⟨``Paper.repair_trace_rate, #[``Paper.repair_all, ``IntegralProbe.repair_contraction]⟩,
+  ⟨``IntegralProbe.smooth_seven_eighths, #[
+    ``IntegralProbe.smooth_split_error, ``IntegralProbe.penalty_tail_log,
+    ``IntegralProbe.sign_total_binary, ``Paper.tail_from_mix, ``Paper.exact_mix,
+    ``IntegralProbe.sign_entropy]⟩,
+  ⟨``IntegralProbe.component_estimates, #[
+    ``CoefficientFrame.flag_floor, ``CoefficientFrame.flag_gaps, ``CoefficientFrame.both_frames,
+    ``CoefficientFrame.decoder_bound, ``IntegralProbe.sign_gaps, ``IntegralProbe.probe_gaps,
+    ``IntegralProbe.amplitude_floor, ``IntegralProbe.all_cutoffs, ``RelativeLog.both_sides]⟩,
+  ⟨``RelativeLog.both_sides, #[
+    ``RelativeLog.range_log, ``RelativeLog.factor_bound, ``RelativeLog.lower_eq,
+    ``RelativeLog.left_adj]⟩,
+  ⟨``RelativeLog.range_log, #[
+    ``RelativeLog.sandwich, ``RelativeLog.edge_log_exact, ``RelativeLog.support_log,
+    ``RelativeLog.supported_norm, ``RelativeLog.op_compare]⟩,
+  ⟨``RelativeLog.sandwich, #[
+    ``RelativeLog.reference_bounds, ``RelativeLog.output_lower, ``RelativeLog.output_upper]⟩,
+  ⟨``IntegralProbe.station_size, #[
+    ``IntegralProbe.laplace_first, ``IntegralProbe.probe_first, ``IntegralProbe.probe_complexity,
+    ``IntegralProbe.density_mass]⟩,
+  ⟨``Paper.real_scales, #[
+    ``IntegralProbe.uniform_estimates]⟩,
   ⟨``strong_eligible, #[``two_block, ``six_block, ``supported_kl, ``support_classification]⟩,
   ⟨``strong_rank_two, #[``two_block, ``supported_kl]⟩,
   ⟨``strong_upper_two, #[``six_block, ``support_classification, ``Six.prescribed_moduli]⟩,
