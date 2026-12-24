@@ -1,7 +1,7 @@
-import StrongAdditivity.ObjectiveModulus
+import StrongAdditivity.UniformObjective
 import StrongAdditivity.ObjectiveDirect
 
-/-! # Dimension independent continuity along convergent sequences of tuples -/
+/-! # Convergence of the objective through the uniform continuity proved in Section S4 -/
 
 noncomputable section
 namespace StrongAdditivity.IntegralProbe
@@ -44,20 +44,14 @@ theorem objective_convergence [Nonempty I] (o : Ordering u) (h : CycleData u K C
   have hh : Tendsto (fun j => objective o K C (W j) - objective o K C (Y j)) atTop (𝓝 0) := by
     apply Metric.tendsto_nhds.mpr
     intro ε hε
-    have ht := (changeTail_limit u).eventually (gt_mem_nhds (half_pos hε))
-    have hp : ∀ᶠ p : ℝ in 𝓝[>] 0, 0 < p := self_mem_nhdsWithin
-    obtain ⟨p,hp',h₁,hl⟩ := (hp.and ((eventually_nhdsWithin_of_eventually_nhds
-      (gt_mem_nhds zero_lt_one)).and ht)).exists
-    have hx := he.sqrt.const_mul (changeConstant o h.regular.orthogonal C p)
-    rw [Real.sqrt_zero,mul_zero] at hx
-    filter_upwards [hm.eventually (lt_mem_nhds zero_lt_one),
-      hm.eventually (gt_mem_nhds (by norm_num : (1:ℝ) < 2)),he.eventually (gt_mem_nhds zero_lt_one),
+    obtain ⟨δ,hδ,hclose⟩ := uniform_objective o h ha 2 ε hε
+    have hd := he.sqrt
+    rw [Real.sqrt_zero] at hd
+    filter_upwards [hm.eventually (gt_mem_nhds (by norm_num : (1:ℝ) < 2)),
       (mass_convergence hm he).eventually (gt_mem_nhds (by norm_num : (1:ℝ) < 2)),
-      hx.eventually (gt_mem_nhds (half_pos hε))] with j hy hb hd hw hq
+      hd.eventually (gt_mem_nhds hδ)] with j hy hw hδj
     rw [Real.dist_eq,sub_zero]
-    apply (change_estimate o h ha hp' (le_of_lt h₁) hy (le_of_lt hb) (le_of_lt hw)
-      (le_of_lt hd)).trans_lt
-    exact (add_lt_add hq hl).trans_eq (add_halves ε)
+    exact hclose (Y j) (W j) (le_of_lt hy) (le_of_lt hw) (le_of_lt hδj)
   simpa only [sub_add_cancel,zero_add] using hh.add hv
 
 end StrongAdditivity.IntegralProbe

@@ -1,4 +1,4 @@
-import StrongAdditivity.MeasuredMoments
+import StrongAdditivity.ShiftIntegration
 import StrongAdditivity.ExponentialMoment
 
 /-! # The lower bound on the signed second moment from scale integration -/
@@ -19,8 +19,9 @@ def tailError (I : Type) [Fintype I] (p r m : ℝ) :=
 
 namespace Directions
 variable (h : Directions P Y D T r p) (hf : Functional P F) (hl : LogBounds P Y l m)
-include h hf hl
+include h hf
 
+include hl in
 theorem scale_integral :
     |integralOmega F Y D (kernelIntegral (fullWindow p)) -
       (integralOmega F Y D (fun z => z^2)/2 + fullWindow p * integralOmega F Y D id)| ≤
@@ -33,14 +34,32 @@ theorem scale_integral :
   rw [fullWindow_tail h.pos] at hw
   exact hw
 
+theorem signed_scale :
+    |(∫ᵛ z, kernelIntegral (fullWindow p) z ∂<•(h.omega hf)) -
+      ((∫ᵛ z, z^2 ∂<•(h.omega hf))/2 + fullWindow p * (∫ᵛ z, z ∂<•(h.omega hf)))| ≤
+      tailError I p r (IntegralProbe.mass F) := by
+  have hr := fullWindow_nonneg h.pos h.small
+  have hi := h.omega_integrable hf
+  have hk := integrable_half_test hi (continuous_kernelIntegral _) (kernel_envelope hr)
+  have hg := integrable_half_test hi (continuous_polynomial _) (polynomial_envelope (fullWindow p))
+  rw [← quadratic_integral hi (h.mass_zero hf),← VectorMeasure.integral_fun_sub hk hg]
+  have hw := signed_estimate hi
+    ((continuous_kernelIntegral (fullWindow p)).sub (continuous_polynomial (fullWindow p)))
+    (kernel_integral_half hr)
+  rw [fullWindow_tail h.pos] at hw
+  apply hw.trans
+  rw [tailError,mul_assoc (24*p^4)]
+  exact mul_le_mul_of_nonneg_left (h.expmoment hf) (by positivity)
+
+include hl in
+/-- Integrating the shift inequality leaves the first two signed moments. -/
 theorem second_moment_lower (he : Exact F) (hd : Dominated F C)
     (hb : 0 ≤ b) (hg : (blockCost C Y).re - value F Y ≤ b*p^112) :
     -(2 * fullWindow p * (secondError p r b (IntegralProbe.mass F) + pairingError F C Y D) +
-      tailError I p r (IntegralProbe.mass F) + fullWindow p * integralOmega F Y D id) ≤
-      integralOmega F Y D (fun z => z^2)/2 := by
-  have he' := h.integrate_lower hf hl he hd hb hg
-  rw [← h.kernel_identity hl hf] at he'
-  linarith only [he',(abs_le.mp (h.scale_integral hf hl)).2]
+      tailError I p r (IntegralProbe.mass F) + fullWindow p * (∫ᵛ z, z ∂<•(h.omega hf))) ≤
+      (∫ᵛ z, z^2 ∂<•(h.omega hf))/2 := by
+  have he' := h.signed_shift_lower hf hl he hd hb hg
+  linarith only [he',(abs_le.mp (h.signed_scale hf)).2]
 
 end Directions
 

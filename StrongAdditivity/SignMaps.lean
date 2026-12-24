@@ -1,4 +1,4 @@
-import StrongAdditivity.SignFactor
+import StrongAdditivity.SignGramSpectrum
 
 /-! # Regularized row and column maps on the clipped interval -/
 
@@ -65,8 +65,8 @@ theorem sign_adj_control (l : Segment) (m : Matching I) (i : I) (t : Segment)
   refine Lower.control ?_ ha
   refine right_lower (R := (signFactor l)ᴴ) (m.ne i).symm (spot_zero _ _) ha.le ?_
     (sign_slot_gram l.property _ _) (sign_slot_gram l.property _ _)
-  rw [conjTranspose_conjTranspose,sign_factor l.property]
-  exact le_trans (smul_le_smul_of_nonneg_right ha' zero_le_one) (sign_gram_bounds hl).1
+  rw [conjTranspose_conjTranspose]
+  exact le_trans (smul_le_smul_of_nonneg_right ha' zero_le_one) (sign_spectral_floor l.property hl)
 
 theorem sign_ok (u : Regulation I) (B E : Type) [Fintype B] [Fintype E] (i : I)
     {a : ℝ} (ha : 0 < a) (ha' : a ≤ 1) (l t : Segment) :

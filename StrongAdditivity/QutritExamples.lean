@@ -18,7 +18,8 @@ omit [Nonempty D] in
 theorem minimum_equalities (Ψ : Channel C D) :
     Smin (first.outputChannel.prod Ψ) = Smin first.outputChannel + Smin Ψ ∧
     Smin (second.outputChannel.prod Ψ) = Smin second.outputChannel + Smin Ψ :=
-  ⟨first_channel.minimum Ψ,second_channel.minimum Ψ⟩
+  ⟨corollary_two _ Ψ (Or.inl (Fintype.card_fin 2).le),
+    corollary_two _ Ψ (Or.inr ((upperRank_image_top_iff second 2).mp second_upper))⟩
 
 theorem communication_equalities (Ψ : Channel C D) :
     let Φ := first.outputChannel
@@ -27,7 +28,8 @@ theorem communication_equalities (Ψ : Channel C D) :
       capacity (Φ.prod Ψ) = chi Φ + capacity Ψ) ∧
     (chi (Θ.prod Ψ) = chi Θ + chi Ψ ∧ capacity Θ = chi Θ ∧
       capacity (Θ.prod Ψ) = chi Θ + capacity Ψ) :=
-  ⟨first_channel.communication Ψ,second_channel.communication Ψ⟩
+  ⟨corollary_five _ Ψ (Or.inl (Fintype.card_fin 2).le),
+    corollary_five _ Ψ (Or.inr ((upperRank_image_top_iff second 2).mp second_upper))⟩
 
 /-- Each of the four normalized Choi outputs is entangled. -/
 theorem entangled_outputs :

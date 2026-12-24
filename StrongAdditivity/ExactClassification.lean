@@ -1,7 +1,5 @@
-import StrongAdditivity.ProperAlternating
-import StrongAdditivity.ReducedSpace
+import StrongAdditivity.SkewBases
 import StrongAdditivity.UnitaryCross
-import StrongAdditivity.UpperOneCross
 
 /-! # Exact classification for full local supports (Lemma S2) -/
 
@@ -52,21 +50,22 @@ theorem full_alternating (K : Submodule ℂ (B × E → ℂ)) (hr : Reduced K)
     by_contra hv
     exact hn (proper_image_cross K P R.matrix him hv)
 
+theorem EquivalentAlternating.unitary {K : Submodule ℂ (B × E → ℂ)}
+    (h : EquivalentAlternating K) : FullScaledSkew K := by
+  obtain ⟨hb,he,P,Q,hp,hq,hm⟩ := h
+  obtain ⟨L,R,d,hd,hs⟩ := alternating_bases P Q hp hq
+  exact ⟨hb,he,L,R,d,onto_three L hb,onto_three R he,hd,fun M => (hm M).trans (hs M)⟩
+
 /-- Lemma S2 in subspace form. -/
 theorem reduced_classification (K : Submodule ℂ (B × E → ℂ))
     (hb : 3 ≤ Fintype.card B) (he : 3 ≤ Fintype.card E)
     (hr : Reduced K) (hu : UpperRankLE K 2) : UnitaryCross K ∨ FullScaledSkew K := by
   let : Nonempty B := Fintype.card_pos_iff.mp (by omega)
   let : Nonempty E := Fintype.card_pos_iff.mp (by omega)
-  by_cases hc : Cross (supportMatrix K)
+  obtain ⟨hl,hk⟩ := (reduced_iff_kernel K).mp hr
+  rcases reduced_rank_cases K hb he hl hk hu with hc|hs
   · exact Or.inl (unitary_cross K hc)
-  right
-  rcases local_classification K hu with h1|hl|hr'|h|hs
-  · exact (hc (upper_one_cross K h1)).elim
-  · exact (hr.1.not_small hb hl).elim
-  · exact (hr.2.not_small he hr').elim
-  · exact (hc h).elim
-  · exact full_alternating K hr hs hc
+  · exact Or.inr hs.unitary
 
 /-- Lemma S2 for the actual support of a state with both local supports full. -/
 theorem support_classification (ρ : State (B × E))

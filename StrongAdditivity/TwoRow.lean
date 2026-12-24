@@ -1,6 +1,6 @@
 import StrongAdditivity.AllColumns
 import StrongAdditivity.VectorTable
-import StrongAdditivity.RankConsequences
+import StrongAdditivity.RankBranches
 
 /-! # Unconditional two-row entropy compression and the upper-rank branch -/
 

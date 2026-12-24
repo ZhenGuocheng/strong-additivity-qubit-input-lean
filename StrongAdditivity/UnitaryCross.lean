@@ -1,4 +1,4 @@
-import StrongAdditivity.CrossReduction
+import StrongAdditivity.CrossHyperplane
 
 /-! # Unitary coordinates for the row and column alternative -/
 
@@ -34,15 +34,16 @@ def UnitaryCross (K : Submodule ℂ (B × E → ℂ)) : Prop :=
 
 theorem unitary_cross [Nonempty B] [Nonempty E] (K : Submodule ℂ (B × E → ℂ))
     (h : Cross (supportMatrix K)) : UnitaryCross K := by
-  obtain ⟨u,v,he⟩ := normalize_cross K h
+  obtain ⟨u,v,_,_,he⟩ := cross_hyperplane K h
   obtain ⟨L,a,hl⟩ := ket_axis u
   obtain ⟨R,b,hr⟩ := ket_axis v
-  refine ⟨L,R,a,b,?_⟩
-  intro x hx i j hi hj
-  obtain ⟨m,s,hs⟩ := he x hx
-  have ht : coeff x = vecMulVec u.amp s + vecMulVec m v.amp := Matrix.ext hs
-  rw [ht,Matrix.mul_add,Matrix.add_mul,mul_vecMulVec,mul_vecMulVec,vecMulVec_mul,
-    vecMulVec_mul,Matrix.add_apply,vecMulVec_apply,vecMulVec_apply,hl _ hi,
-    vecMul_transpose,vecMul_transpose,hr _ hj,zero_mul,mul_zero,zero_add]
+  refine ⟨L,R,a,b,fun x hx i j hi hj => ?_⟩
+  have hj' : (R : CMatrix E) j ∈ (rowFunctional v).ker := by
+    change v.amp ⬝ᵥ (R : CMatrix E) j = 0
+    rw [dotProduct_comm]
+    exact hr j hj
+  obtain ⟨c,hc⟩ := he x hx _ hj'
+  change (((L : CMatrix B) * coeff x) *ᵥ (R : CMatrix E) j) i = 0
+  rw [← Matrix.mulVec_mulVec,hc,Matrix.mulVec_smul,Pi.smul_apply,hl i hi,smul_zero]
 
 end StrongAdditivity

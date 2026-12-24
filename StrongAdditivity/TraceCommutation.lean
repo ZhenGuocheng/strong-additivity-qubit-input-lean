@@ -1,6 +1,6 @@
 import StrongAdditivity.LogBins
 import StrongAdditivity.RelativeGap
-import StrongAdditivity.WeightedGap
+import StrongAdditivity.LogRatioIdentities
 
 /-! # The trace commutator and both weights on the remaining polar unitary -/
 
@@ -37,16 +37,18 @@ theorem weighted_logbins (h : CycleData u K C a) (ha : a ≤ 1/2)
     w.scale.Fast (fun j => logEnergy (T.basis v j) (logs w v j) (T.H v j * T.U j)) := by
   have he : w.scale.Fast (fun j => HS (commMat (T.H v j) (T.U j))) :=
     (T.globalcomm h ha hm hc v v BoundedFreq.zero).1
-  have hh := (DecayScale.Moderate.const w.scale 16).mul_fast (he.mul he)
+  have hh := (DecayScale.Moderate.const w.scale 32).mul_fast (he.mul he)
   constructor
   · apply hh.of_bound
     refine Eventually.of_forall fun j => ?_
     rw [abs_of_nonneg (logEnergy_nonneg _ _ _),← sq]
-    exact logEnergy_right (eig_pos (w.block_unit v j)) (T.root_diag v j) _
+    exact (le_add_of_nonneg_right (logEnergy_nonneg _ _ _)).trans
+      (logEnergy_pair (eig_pos (w.block_unit v j)) (T.root_diag v j) (T.U j))
   · apply hh.of_bound
     refine Eventually.of_forall fun j => ?_
     rw [abs_of_nonneg (logEnergy_nonneg _ _ _),← sq]
-    exact logEnergy_left (eig_pos (w.block_unit v j)) (T.root_diag v j) _
+    exact (le_add_of_nonneg_left (logEnergy_nonneg _ _ _)).trans
+      (logEnergy_pair (eig_pos (w.block_unit v j)) (T.root_diag v j) (T.U j))
 
 end TreeFrame
 

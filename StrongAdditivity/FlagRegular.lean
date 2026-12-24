@@ -1,4 +1,4 @@
-import StrongAdditivity.PrivateProjection
+import StrongAdditivity.SVDFlag
 
 /-! # Left and right Gram bounds for private flags -/
 
@@ -37,13 +37,13 @@ theorem flag_lower (K : I → Matrix B E ℂ) (ha : 0 ≤ a) (ha' : a ≤ 1) :
 
 theorem OrthogonalMap.regular_flag (hk : OrthogonalMap K (fun _ => 1)) (ha : 0 < a) (ha' : a ≤ 1) :
     RegularCoefficients (flagged a K) a := by
-  refine ⟨ha,hk.flag ha.le ha',flag_lower K ha.le ha',?_⟩
+  refine ⟨ha,hk.flag ha.le ha',CoefficientFrame.flagged_lower K ha.le ha',?_⟩
   have he : adjBlocks (flagged a K) = flagged a (adjBlocks K) := by
     funext i
     rw [adjBlocks,flagged,Matrix.conjTranspose_kronecker,flag_self]
     rfl
   rw [he]
   intro D F _ Y i
-  exact flag_lower (adjBlocks K) ha.le ha' Y i
+  exact CoefficientFrame.flagged_lower (adjBlocks K) ha.le ha' Y i
 
 end StrongAdditivity

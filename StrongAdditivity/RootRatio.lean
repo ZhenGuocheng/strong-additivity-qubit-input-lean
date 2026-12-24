@@ -12,20 +12,42 @@ variable {x y : ℝ}
 
 def rootRatio (x y : ℝ) := (√x-√y)/(√x+√y)
 
+theorem rootRatio_tanh {x y : ℝ} (hx : 0 < x) (hy : 0 < y) :
+    rootRatio x y = tanh (log (x/y) / 4) := by
+  let r := log (x/y) / 4
+  have ht : exp r * exp r = √x / √y := by
+    rw [← exp_add,show r+r = log √x - log √y by
+      rw [log_sqrt hx.le,log_sqrt hy.le]
+      unfold r
+      rw [log_div hx.ne' hy.ne']
+      ring,exp_sub,exp_log (sqrt_pos.mpr hx),exp_log (sqrt_pos.mpr hy)]
+  rw [Real.tanh_eq]
+  change rootRatio x y = (exp r - exp (-r)) / (exp r + exp (-r))
+  rw [← mul_div_mul_right _ _ (exp_pos r).ne',sub_mul,add_mul,← exp_add (-r),neg_add_cancel,
+    exp_zero,ht,rootRatio]
+  field_simp
+
+theorem tanh_control {s : ℝ} (hs : 0 ≤ s) : (tanh s)^2 ≤ (2*s)^2 := by
+  have he : tanh s = (1-exp (-s-s))/(1+exp (-s-s)) := by
+    rw [Real.tanh_eq,← div_div_div_cancel_right₀ (show exp s ≠ 0 from (exp_pos _).ne'),
+      sub_div,add_div,div_self (exp_pos s).ne',← exp_sub]
+  have hp := exp_pos (-s-s)
+  have hh := exp_le_one_iff.mpr (show -s-s ≤ 0 by linarith)
+  rw [he]
+  apply pow_le_pow_left₀ (div_nonneg (sub_nonneg.mpr hh) (by positivity))
+  refine (div_le_self (sub_nonneg.mpr hh) (by linarith : 1 ≤ 1+exp (-s-s))).trans ?_
+  linarith only [Real.add_one_le_exp (-s-s)]
+
 theorem rootRatio_gap (hx : 0 < x) (hy : 0 < y) :
     (rootRatio x y)^2 ≤ min 1 ((log x - log y)^2) := by
-  have hn := sqrt_pos.mpr hx
-  have hm := sqrt_pos.mpr hy
-  have h := log_root_bound hn hm
-  rw [sq_sqrt hx.le,sq_sqrt hy.le] at h
-  have he : x-y = (√x-√y)*(√x+√y) := by
-    rw [mul_comm,← sq_sub_sq,sq_sqrt hx.le,sq_sqrt hy.le]
-  rw [he] at h
-  rw [rootRatio,div_pow]
-  refine le_min ((div_le_iff₀ (by positivity)).mpr ?_) ((div_le_iff₀ (by positivity)).mpr ?_)
-  · nlinarith only [mul_nonneg hn.le hm.le]
-  · nlinarith only [h,sq_nonneg ((√x+√y)*(log x - log y) - (√x-√y)),
-      sq_nonneg (√x-√y)]
+  rw [rootRatio_tanh hx hy,log_div hx.ne' hy.ne']
+  refine le_min (Real.tanh_sq_lt_one _).le ?_
+  let t := (log x - log y)/4
+  have hh : (tanh t)^2 ≤ (2*t)^2 := by
+    rcases le_total 0 t with h|h
+    · exact tanh_control h
+    · simpa only [tanh_neg,neg_sq,mul_neg] using tanh_control (neg_nonneg.mpr h)
+  exact hh.trans (by unfold t; nlinarith only [sq_nonneg (log x - log y)])
 
 theorem weighted_gap_right (hx : 0 < x) (hy : 0 < y) :
     min 1 ((log x-log y)^2) * y ≤ 16 * (√x-√y)^2 := by

@@ -1,4 +1,4 @@
-import StrongAdditivity.TwoRow
+import StrongAdditivity.SchmidtBounds
 import StrongAdditivity.Counterexamples
 
 /-! # Necessary conditions on witnesses in Corollary 2 -/
@@ -17,8 +17,11 @@ theorem pure_witness (V : ReferenceIsometry A (B × E)) (W : ReferenceIsometry C
     Module.finrank ℂ (supp z.state.marginalA) = Module.finrank ℂ (supp z.state.marginalB) ∧
     3 ≤ schmidtRank z.amp ∧
     ¬ UpperRankLE (imageSpace V (supp z.state.marginalA)) 2 ∧
-    ¬ UpperRankLE (imageSpace W (supp z.state.marginalB)) 2 :=
-  necessary_pure two_block upper_two_pure V W z h
+    ¬ UpperRankLE (imageSpace W (supp z.state.marginalB)) 2 := by
+  obtain ⟨he,hs,hl,hr⟩ := necessary_ranks V W z h
+  rw [← rank_eq_dim,rank_left] at hs
+  rw [← upperRank_le,← upperRank_le]
+  exact ⟨he,hs,not_le.mpr hl,not_le.mpr hr⟩
 
 theorem mixed_witness (Φ : Channel A B) (Ψ : Channel C D) (τ : State (A × C))
     (h : Violation Φ Ψ τ) : ¬ SchmidtNumberLE τ 2 :=
@@ -39,8 +42,12 @@ theorem witness_dimensions (V : ReferenceIsometry A (B × E)) (W : ReferenceIsom
 theorem counterexample_dimensions [Nonempty A] [Nonempty C]
     (V : ReferenceIsometry A (B × E)) (W : ReferenceIsometry C (D × F))
     (h : Smin (V.outputChannel.prod W.outputChannel) ≠ Smin V.outputChannel + Smin W.outputChannel) :
-    LargeDilation V ∧ LargeDilation W :=
-  failure_dimensions two_block upper_two_pure V W h
+    LargeDilation V ∧ LargeDilation W := by
+  obtain ⟨z,hz⟩ := (failure_iff _ _).mp h
+  obtain ⟨he,hs,hl,hr⟩ := pure_witness V W z hz
+  have hd : 3 ≤ Module.finrank ℂ (supp z.state.marginalA) := by
+    rwa [← rank_eq_dim,rank_left]
+  exact ⟨dimensions_of_high_rank V _ hd hl,dimensions_of_high_rank W _ (hd.trans_eq he) hr⟩
 
 theorem counterexample_choi [Nonempty A] [Nonempty C] (Φ : Channel A B) (Ψ : Channel C D)
     (h : Smin (Φ.prod Ψ) ≠ Smin Φ + Smin Ψ) :
@@ -57,7 +64,8 @@ theorem full_support_of_rank (ρ : State A) (h : Fintype.card A ≤ ρ.matrix.ra
 theorem qutrit_witness (V : ReferenceIsometry (Fin 3) (B × E)) (W : ReferenceIsometry C (D × F))
     (z : PureVector (Fin 3 × C)) (h : Violation V.outputChannel W.outputChannel z.state) :
     schmidtRank z.amp = 3 ∧ supp z.state.marginalA = ⊤ ∧ ¬ UpperRankLE (imageSpace V ⊤) 2 := by
-  obtain ⟨⟨hl, hu⟩, _⟩ := witness_supports V W z.state h
+  obtain ⟨_,hl,hu,_⟩ := pure_witness V W z h
+  rw [← rank_left z] at hl
   have hs := full_support_of_rank _ ((Fintype.card_fin 3).trans_le hl)
   rw [hs] at hu
   rw [← rank_left]

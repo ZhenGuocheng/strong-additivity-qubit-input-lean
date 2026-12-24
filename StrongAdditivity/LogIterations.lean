@@ -13,18 +13,22 @@ open scoped Matrix.Norms.L2Operator
 variable {U : Type} [TopologicalSpace U] {X L : Type} [Fintype X] [DecidableEq X]
     [Fintype L] [DecidableEq L] {V Z : Matrix X L ℂ} {r : ℝ}
 
-def logIter (V Z : Matrix X L ℂ) : ℕ → Matrix X L ℂ
-  | 0 => Z
-  | n+1 => logDiff V (logIter V Z n)
+def logIter (V Z : Matrix X L ℂ) : ℕ → Matrix X L ℂ :=
+  Nat.rec Z (fun _ T => logDiff V T)
+
+theorem logIter_zero (V Z : Matrix X L ℂ) : logIter V Z 0 = Z := rfl
+
+theorem logIter_succ (V Z : Matrix X L ℂ) (n : ℕ) :
+    logIter V Z (n+1) = logDiff V (logIter V Z n) := rfl
 
 theorem logIter_embed (s : SVDBasis V) (h : RelativeGram V Z r) (n : ℕ) :
     logIter V Z n = s.embed (Matrix.of fun i j => ((s.freq i j ^ n : ℝ) : ℂ) * s.coord Z i j) := by
   induction n with
   | zero =>
-    simp only [logIter,pow_zero,Complex.ofReal_one,one_mul]
+    simp only [logIter_zero,pow_zero,Complex.ofReal_one,one_mul]
     exact (s.embed_coord h).symm
   | succ n ih =>
-    rw [logIter,ih,logDiff,s.left_mul,s.right_mul]
+    rw [logIter_succ,ih,logDiff,s.left_mul,s.right_mul]
     rw [show ∀ W T, s.embed W - s.embed T = s.embed (W-T) from
       fun W T => by simp only [SVDBasis.embed,Matrix.mul_sub,Matrix.sub_mul]]
     congr 1
@@ -60,6 +64,6 @@ theorem approximate_logIter {V Z : U → Matrix X L ℂ}
         ((hf k).matrix_mul (continuous_cut_cfc (hv.matrix_conjTranspose.matrix_mul hv)
           (fun _ => (posSemidef_conjTranspose_mul_self _).isHermitian) k))
     filter_upwards [he x,log_exact (V x * (V x)ᴴ),log_exact ((V x)ᴴ * V x)] with k hk hl hr
-    rw [hk,hl,hr,logIter,logDiff,logLeft,logRight]
+    rw [hk,hl,hr,logIter_succ,logDiff,logLeft,logRight]
 
 end StrongAdditivity.IntegralProbe

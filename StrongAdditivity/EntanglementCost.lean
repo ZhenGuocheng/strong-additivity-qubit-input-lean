@@ -3,9 +3,9 @@ import StrongAdditivity.Peeling
 /-!
 # Corollary 4
 
-Here `EC` is the regularized entanglement of formation. The identification with
-an operational LOCC preparation cost is the Hayden–Horodecki–Terhal theorem,
-outside this development.
+The finite-copy inequalities imply the formulas for regularized formation
+cost in nats. `Preparation.operational_eq` and `Preparation.singlet_nats`
+identify this quantity with the cost of local preparation.
 -/
 
 noncomputable section

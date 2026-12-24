@@ -13,20 +13,26 @@ set_option maxHeartbeats 4000000 in
 run_cmd do
   let env ← getEnv
   let allowed := #[`propext, `Classical.choice, `Quot.sound]
-  let mut decls : Nat := 0
+  -- Separate modules can generate the same equation or congruence lemma.
+  -- Count each name once, while inspecting every module entry.
+  let mut names : NameSet := {}
+  let mut entries : Nat := 0
   let mut proofs : Nat := 0
   let mut files : Nat := 0
   for mod in env.header.moduleNames, data in env.header.moduleData do
     unless (`StrongAdditivity).isPrefixOf mod do continue
     files := files + 1
     for c in data.constants do
-      decls := decls + 1
-      if c.isTheorem && !c.name.isInternal then proofs := proofs + 1
+      entries := entries + 1
+      unless names.contains c.name do
+        names := names.insert c.name
+        if c.isTheorem && !c.name.isInternal then proofs := proofs + 1
       for ax in ← collectAxioms c.name do
         unless allowed.contains ax do
           throwError "Unexpected axiom {ax} in {c.name} ({mod})"
   if proofs == 0 then throwError "No project theorems found"
-  logInfo m!"Checked {decls} declarations in {files} modules, including {proofs} named theorems."
+  logInfo m!"Checked {names.size} distinct declarations in {files} modules ({entries} entries)."
+  logInfo m!"The total includes {proofs} distinct non-internal theorem names."
 
 #print axioms entropy_spectral
 #print axioms roof_attained
@@ -1660,3 +1666,284 @@ run_cmd do
 #check IntegralProbe.Directions.first_integral
 #check IntegralProbe.Directions.second_integral
 #check IntegralProbe.Directions.shift_integral
+
+#print axioms CoefficientFrame.select
+#print axioms CoefficientFrame.slot_isometry
+#print axioms CoefficientFrame.slot_disjoint
+#print axioms CoefficientFrame.entry
+#print axioms CoefficientFrame.overlap
+#print axioms CoefficientFrame.pair
+#print axioms CoefficientFrame.gram
+#print axioms CoefficientFrame.lower
+#print axioms CoefficientFrame.piece
+#print axioms CoefficientFrame.half_eq
+#print axioms CoefficientFrame.half_right
+#print axioms CoefficientFrame.half_flag
+#print axioms CoefficientFrame.factor
+#print axioms CoefficientFrame.wide_mono
+#print axioms CoefficientFrame.gram_floor
+#print axioms CoefficientFrame.restriction
+#print axioms CoefficientFrame.cut
+#print axioms CoefficientFrame.cut_other
+#print axioms CoefficientFrame.half_part
+#print axioms CoefficientFrame.frame_lower
+#print axioms CoefficientFrame.column_iso
+#print axioms CoefficientFrame.flagged_lower
+#print axioms CoefficientFrame.fill_mul
+#print axioms CoefficientFrame.fill_other
+#print axioms CoefficientFrame.middle_mul
+#print axioms CoefficientFrame.sum_fill
+#print axioms CoefficientFrame.middle_one
+#print axioms CoefficientFrame.middle_inverse
+#print axioms CoefficientFrame.decode
+#print axioms CoefficientFrame.decoder_bound
+#print axioms CoefficientFrame.decode_copies
+#print axioms CoefficientFrame.decode_adjoint
+#print axioms CoefficientFrame.compress_assemble
+#print axioms CoefficientFrame.inverse_compressed
+#print axioms CoefficientFrame.cancellation
+#print axioms CoefficientFrame.compact_dimension
+#print axioms CoefficientFrame.frame_dimension
+#print axioms CoefficientFrame.uniform_weights
+#print axioms CoefficientFrame.both_frames
+#print axioms CoefficientFrame.inverse_bounds
+#print axioms CoefficientFrame.flagged_factorization
+#print axioms CoefficientFrame.invertible_on_ranges
+#print axioms CoefficientFrame.flagged_cancellation
+#print axioms Reset.InCross.split
+#print axioms Reset.Split.support
+#print axioms Reset.Split.pair
+#print axioms Reset.Split.gram
+#print axioms Reset.Split.remainder
+#print axioms Reset.Split.contraction
+#print axioms Reset.Split.single
+#print axioms Reset.Split.output
+#print axioms Reset.InCross.channel
+#print axioms Reset.lift_split
+#print axioms Reset.remainder_gram
+#print axioms Reset.representation
+#print axioms Reset.equal_channel
+#print axioms Reset.characterization
+#print axioms Reset.InCross.strong
+#print axioms Reset.strong
+#print axioms Reset.minimum
+#print axioms IntegralProbe.amplitude_floor
+#print axioms IntegralProbe.coefficient_floors
+#print axioms IntegralProbe.label_inverse
+#print axioms IntegralProbe.three_inverses
+#print axioms IntegralProbe.sign_column
+#print axioms IntegralProbe.sign_units
+#print axioms IntegralProbe.left_divide
+#print axioms IntegralProbe.right_divide
+#print axioms IntegralProbe.diag_times
+#print axioms IntegralProbe.probe_cancellation
+#print axioms IntegralProbe.scaled_times
+#print axioms IntegralProbe.signed_cancellation
+#print axioms supportRanks_bounded
+#print axioms upperRank_attained
+#print axioms upperRank_state
+#print axioms upperRank_le
+#print axioms upperRank_mono
+#print axioms eligible_iff_ranks
+#print axioms outputRanks_bounded
+#print axioms maxOutputRank_attained
+#print axioms maxOutputRank_le
+#print axioms maxOutputRank_image
+#print axioms minimum_le_lift_formation
+#print axioms lifted_joint_entropy
+#print axioms lifted_schmidt_supports
+#print axioms pure_lift_lower
+#print axioms pure_support_criterion
+#print axioms necessary_ranks
+#print axioms global_pure_minimum
+#print axioms minimum_by_supports
+#check CoefficientFrame.frame_dimension
+#check CoefficientFrame.gram
+#check CoefficientFrame.flagged_factorization
+#check CoefficientFrame.inverse_bounds
+#check CoefficientFrame.invertible_on_ranges
+#check CoefficientFrame.flagged_cancellation
+#check CoefficientFrame.flagged_lower
+#check IntegralProbe.coefficient_floors
+#check IntegralProbe.three_inverses
+#check IntegralProbe.sign_units
+#check IntegralProbe.probe_cancellation
+#check IntegralProbe.signed_cancellation
+#check Reset.InCross.channel
+#check Reset.representation
+#check Reset.characterization
+#check Reset.minimum
+#check upperRank_state
+#check eligible_iff_ranks
+#check maxOutputRank_attained
+#check maxOutputRank_image
+#check minimum_le_lift_formation
+#check lifted_joint_entropy
+#check lifted_schmidt_supports
+#check pure_support_criterion
+#check necessary_ranks
+#check minimum_by_supports
+
+#print axioms Qutrit.mem_scaledSpace
+#print axioms Qutrit.alternatingFrame_injective
+#print axioms Qutrit.scaledSpace_dim
+#print axioms Qutrit.scaledSpace_constant
+#print axioms Qutrit.scaledSpace_upper
+#print axioms Qutrit.scaledSpace_edge
+#print axioms Qutrit.fullRange_of_columns
+#print axioms Qutrit.scaledSpace_reduced
+#print axioms upperRank_of_local_dimension
+#print axioms upperRank_of_cross
+#print axioms UnitaryCross.upperRank_le_two
+#print axioms exact_support_frame
+#print axioms full_of_reduced
+#print axioms reduced_iff_full
+#print axioms Qutrit.scaledSpace_state
+#print axioms Qutrit.strict_extension
+#print axioms Qutrit.rankPair.numeric
+#print axioms Qutrit.second_scaledSpace
+#print axioms Qutrit.example_ranks
+#print axioms Qutrit.channel_maxima
+#print axioms SchmidtExpansion.conjugate_adjoint
+#print axioms SchmidtExpansion.expansion_iff
+#print axioms schmidt_expansion
+#print axioms SchmidtExpansion.factor
+#print axioms SchmidtExpansion.card
+#print axioms SchmidtExpansion.left
+#print axioms SchmidtExpansion.right
+#print axioms SchmidtExpansion.range_comp
+#print axioms SchmidtExpansion.images
+#print axioms minimum_on_separable
+#print axioms Violation.entangled
+#print axioms failure_iff_entangled
+#print axioms upperRank_le_min
+#print axioms previous_output_bound
+#print axioms previous_strong
+#print axioms previous_communication
+#print axioms cost_product_of_eligible
+#print axioms IntegralProbe.signBasis_square
+#print axioms IntegralProbe.sign_diagonal
+#print axioms IntegralProbe.sign_eigenvalues
+#print axioms IntegralProbe.average_quotient
+#print axioms IntegralProbe.average_derivative
+#print axioms IntegralProbe.slopeBound_nonneg
+#print axioms IntegralProbe.smooth_lip_pos
+#print axioms IntegralProbe.smooth_lip
+#print axioms IntegralProbe.objective_sandwich
+#print axioms IntegralProbe.objective_modulus
+#print axioms IntegralProbe.cost_derivative
+#print axioms IntegralProbe.smooth_derivative
+#print axioms IntegralProbe.uniform_objective
+#check failure_iff_entangled
+#check Qutrit.strict_extension
+#check Qutrit.channel_maxima
+#check previous_output_bound
+#check previous_communication
+#check cost_product_of_eligible
+#check schmidt_expansion
+#check SchmidtExpansion.images
+#check IntegralProbe.sign_eigenvalues
+#check IntegralProbe.smooth_derivative
+#check IntegralProbe.objective_modulus
+#check IntegralProbe.uniform_objective
+
+#print axioms oscillation_integral_pos
+#print axioms oscillation_quadratic_error
+#print axioms oscillation_at_zero
+#print axioms oscillation_at_infinity
+#print axioms rootRatio_tanh
+#print axioms weighted_log_gap
+#check oscillation_at_zero
+#check oscillation_at_infinity
+#check rootRatio_tanh
+#check weighted_log_gap
+
+#print axioms EquivalentAlternating.unitary
+#print axioms RankSpace.upper_one_dichotomy
+#print axioms ranges_transpose_iff
+#print axioms reduced_iff_kernel
+#print axioms RankSpace.CommonLine.dimension
+#print axioms Reduced.upper_two
+#print axioms FullRange.three
+#print axioms equivalent_alternating
+#print axioms reduced_rank_cases
+#print axioms skew_congruent
+#print axioms skew_congruence
+#print axioms square_factor_unit
+#print axioms onto_three
+#print axioms alternating_bases
+#check reduced_iff_kernel
+#check RankSpace.upper_one_dichotomy
+#check Reduced.upper_two
+#check reduced_rank_cases
+#check skew_congruence
+#check alternating_bases
+#check EquivalentAlternating.unitary
+
+#print axioms amp_ne_zero
+#print axioms row_codimension
+#print axioms cross_hyperplane
+#check cross_hyperplane
+
+#print axioms product_ensemble_separable
+#print axioms copy_separable
+#print axioms copied_marginals
+#print axioms RankThree.separable_DF
+#print axioms RankThree.first_minimum
+#print axioms RankThree.second_minimum
+#print axioms RankThree.product_minimum
+#check copied_marginals
+#check RankThree.separable_DF
+#check RankThree.product_minimum
+
+#print axioms combined_matrix_entropy
+#print axioms rank_two_in_frame
+#print axioms retained_matrices
+#check rank_two_in_frame
+#check retained_matrices
+
+#print axioms IntegralProbe.quadratic_integral
+#print axioms IntegralProbe.Directions.integrated_shifts
+#print axioms IntegralProbe.Directions.signed_shift_lower
+#print axioms IntegralProbe.Directions.signed_scale
+#check IntegralProbe.Directions.integrated_shifts
+#check IntegralProbe.Directions.signed_shift_lower
+#check IntegralProbe.Directions.signed_scale
+
+#print axioms IntegralProbe.choose_level
+#print axioms IntegralProbe.CutData.exact
+#print axioms IntegralProbe.Repair.paper_level
+#print axioms IntegralProbe.maximizing_of_rapid
+#print axioms IntegralProbe.Selection.floor_fast
+#print axioms IntegralProbe.sign_spectral_floor
+#print axioms tanh_control
+#print axioms logEnergy_pair
+#check IntegralProbe.Repair.paper_level
+#check IntegralProbe.sign_spectral_floor
+#check logEnergy_pair
+
+#print axioms MarginalCost.convex
+#print axioms MarginalCost.Scheme.rate
+#print axioms MarginalCost.identical
+#print axioms cost_product
+#check cost_product
+
+#print axioms Preparation.steers_kraus_iff
+#print axioms Preparation.LOCC.formation_le
+#print axioms Preparation.formation_continuity
+#print axioms Preparation.Achievable.lower
+#print axioms Preparation.prepare_mixed
+#print axioms Preparation.Source.approximation
+#print axioms Preparation.direct_at_limit
+#print axioms Preparation.operational_eq
+#print axioms Preparation.singlets_state
+#print axioms Preparation.singlet_rate_iff
+#print axioms Preparation.singlet_least
+#print axioms Preparation.singlet_nats
+#print axioms corollary_four_operational
+#print axioms corollary_four_correlated_operational
+#print axioms cost_product_operational
+#check Preparation.singlet_least
+#check Preparation.operational_limit
+#check corollary_four_operational
+#check corollary_four_correlated_operational

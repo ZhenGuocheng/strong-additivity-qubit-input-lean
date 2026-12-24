@@ -56,27 +56,28 @@ theorem omega_linear :
 
 theorem omega_lower :
     ∃ e, w.scale.Fast e ∧ ∀ᶠ j in atTop,
-      -(e j) ≤ integralOmega (F j) (w j).Y (v.D j) (fun z => z^2)/2 := by
+      -(e j) ≤ -(F j (fun S => hsSq (S.residual (w j).Y (v.D j))) +
+        2 * F j (fun S => ip (combine S.K (v.Q j)) (S.residual (w j).Y (v.D j))))/2 := by
   obtain ⟨b,hb,hg⟩ := h.gap
   have hu := moderate_fullWindow d.moderate_window
   have hd := ((DecayScale.Moderate.const w.scale 2).mul hu).mul_fast
     ((h.coefficient_small b).add h.first_pair)
-  refine ⟨_,(hd.add h.tail_small).add (hu.mul_fast h.omega_linear),?_⟩
+  refine ⟨_,(hd.add h.tail_small).add (hu.mul_fast h.first_moment.neg),?_⟩
   filter_upwards [h.active_directions,h.linear,hg] with j hs hj ht
-  exact hs.second_moment_lower hj (h.logs j) (h.exact j) (h.dominated j) hb ht
+  have hm := hs.second_moment_lower hj (h.logs j) (h.exact j) (h.dominated j) hb ht
+  rw [hs.first_integral hj (h.logs j),hs.second_integral hj (h.logs j)] at hm
+  exact hm
 
 /-- The integral of the squared residual on the entire regularized family. -/
 theorem residual_small :
     w.scale.Fast fun j => F j (fun S => hsSq (S.residual (w j).Y (v.D j))) := by
   obtain ⟨e,he,hl⟩ := h.omega_lower
   apply ((DecayScale.Moderate.const w.scale 2).mul_fast (he.sub h.cross_moment)).of_bound
-  filter_upwards [hl,h.active_directions,h.linear] with j ht hd hj
+  filter_upwards [hl,h.linear] with j ht hj
   have h₀ := hj.mono (Test.const _ 0) ((h.logs j).square_test (v.D j))
     (fun _ _ => hsSq_nonneg _)
   rw [hj.const,zero_mul] at h₀
   rw [abs_of_nonneg h₀]
-  rw [hd.omega_second hj (h.logs j)] at ht
-  unfold Probe.Q
   linarith only [ht]
 
 end SmoothProblem

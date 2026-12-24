@@ -1,4 +1,4 @@
-import StrongAdditivity.TwoRow
+import StrongAdditivity.SchmidtBounds
 
 /-! # The two alternatives in Theorem 1 and Corollaries 2–5 -/
 
@@ -13,7 +13,7 @@ variable {A B C D E F : Type} [Fintype A] [DecidableEq A] [Fintype B] [Decidable
 /-- A joint-rank or upper-Schmidt-rank condition on a single marginal
 suffices for every four-party extension of that marginal. -/
 theorem strong_at (ρ : State (B × E)) (h : Eligible ρ) : StrongAt ρ :=
-  strongAt_of_eligible two_block upper_two_pure ρ h
+  fun ω he => strong_eligible ω (he.symm ▸ h)
 
 /-- The inequality retaining the average in the chosen orthonormal frame. -/
 theorem retained_two (V : ReferenceIsometry (Fin 2) (B × E))
@@ -78,14 +78,22 @@ theorem retained_two_kl (V : ReferenceIsometry (Fin 2) (B × E))
   · exact (rank_one_kl_exact V y hp (Nat.le_of_lt_succ h)).le
 
 theorem eligible_channel (Φ : Channel A B)
-    (h : Fintype.card A ≤ 2 ∨ PureOutputRankLE Φ 2) : StrongChannel Φ :=
-  h.elim (strongChannel_qubit two_block Φ) (strongChannel_output_rank upper_two_pure Φ)
+    (h : Fintype.card A ≤ 2 ∨ PureOutputRankLE Φ 2) : StrongChannel Φ := by
+  have he (ρ : State A) : Eligible (liftState Φ.krausStinespring ρ) := by
+    apply (eligible_lift_iff _ _).mpr
+    rcases h with h|h
+    · exact Or.inl (ρ.matrix.rank_le_card_width.trans h)
+    · right
+      rw [upperRank_image_iff,Channel.krausStinespring_outputChannel]
+      exact fun x _ => h x
+  have hh := strongChannel_of_lift Φ.krausStinespring (fun ρ => strong_at _ (he ρ))
+  rwa [Channel.krausStinespring_outputChannel] at hh
 
 /-- Corollary 2. The partner has unrestricted finite dimensions. -/
 theorem corollary_two [Nonempty A] [Nonempty C] (Φ : Channel A B) (Ψ : Channel C D)
     (h : Fintype.card A ≤ 2 ∨ PureOutputRankLE Φ 2) :
     Smin (Φ.prod Ψ) = Smin Φ + Smin Ψ :=
-  (eligible_channel Φ h).minimum Ψ
+  minimum_by_supports Φ Ψ (h.imp_right (maxOutputRank_le Φ 2).mpr)
 
 /-- Corollary 3. -/
 theorem corollary_three (ρ : State (B × E)) (h : Eligible ρ) (σ : State (D × F)) :
@@ -95,12 +103,12 @@ theorem corollary_three (ρ : State (B × E)) (h : Eligible ρ) (σ : State (D �
 /-- Corollary 4, including an arbitrary second factor. -/
 theorem corollary_four (ρ : State (B × E)) (h : Eligible ρ) (σ : State (D × F)) :
     EC ρ = EF ρ ∧ EC (pairProd ρ σ) = EF ρ + EC σ :=
-  EC_eligible two_block upper_two_pure ρ h σ
+  ⟨EC_single ρ (strong_at ρ h),EC_add ρ (strong_at ρ h) σ⟩
 
 /-- Corollary 4 for correlated states. -/
 theorem corollary_four_correlated (ω : State ((B × E) × (D × F))) (h : Eligible ω.marginalA) :
     EF ω.marginalA + EC ω.marginalB ≤ EC (groupPairs ω) :=
-  EC_correlated_eligible two_block upper_two_pure ω h
+  EC_correlated ω (strong_at _ h)
 
 /-- The fixed-average inequality with the mutual information term. -/
 theorem fixed_with_mutual (V : ReferenceIsometry A (B × E)) (Ψ : Channel C D)
@@ -108,8 +116,11 @@ theorem fixed_with_mutual (V : ReferenceIsometry A (B × E)) (Ψ : Channel C D)
     (h : τ.marginalA.matrix.rank ≤ 2 ∨ UpperRankLE (imageSpace V (supp τ.marginalA)) 2) :
     fixedChi (V.outputChannel.prod Ψ) τ ≤
       fixedChi V.outputChannel τ.marginalA + fixedChi Ψ τ.marginalB -
-        mutualNats ((V.outputChannel.prod Ψ).applyState τ) :=
-  fixedChi_on_support two_block upper_two_pure V Ψ τ h
+        mutualNats ((V.outputChannel.prod Ψ).applyState τ) := by
+  have hh := fixedChi_strong V Ψ.krausStinespring τ
+    (strong_at _ ((eligible_lift_iff V τ.marginalA).mpr h) _
+      (lift_left V Ψ.krausStinespring τ))
+  rwa [Channel.krausStinespring_outputChannel] at hh
 
 /-- Corollary 5, local to the support of the given average input. -/
 theorem corollary_five_local (V : ReferenceIsometry A (B × E)) (Ψ : Channel C D)

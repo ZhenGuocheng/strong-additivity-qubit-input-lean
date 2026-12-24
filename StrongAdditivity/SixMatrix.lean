@@ -1,4 +1,4 @@
-import StrongAdditivity.RankConsequences
+import StrongAdditivity.RankBranches
 import StrongAdditivity.BlockForm
 
 /-! # Normalized matrix entropies and the six-block scalar maximum -/
